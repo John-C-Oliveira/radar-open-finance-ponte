@@ -1,0 +1,300 @@
+momento,vertical,categoria,instituicao,kind,unit,periodicidade,valor,sourcePath,classificacao,dataQuality
+DEPOIS,conta,Cartões,ASA SOCIEDADE DE CREDITO FINANCIAMENTO E INVESTIMENTO S.A.,fee,R$,sem periodicidade informada,10000,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,fee,R$,sem periodicidade informada,1500,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,Itaú Unibanco,fee,R$,1_faixa,1200,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Cartões,Banco Sofisa,fee,R$,sem periodicidade informada,920,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,fee,R$,sem periodicidade informada,805,fees.services[0].minimum.value,tarifa,valid
+DEPOIS,conta,Cartões,PICPAY,fee,R$,sem periodicidade informada,588,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,PICPAY,fee,R$,sem periodicidade informada,588,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,BCO DO ESTADO DO RS S.A.,fee,R$,sem periodicidade informada,450,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,Banco do Brasil,fee,R$,sem periodicidade informada,408,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,fee,R$,sem periodicidade informada,400,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,fee,R$,sem periodicidade informada,385,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,fee,R$,sem periodicidade informada,380,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,BCO DO ESTADO DO RS S.A.,fee,R$,sem periodicidade informada,340,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,Itaú Unibanco,fee,R$,1_faixa,300,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Cartões,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,fee,R$,sem periodicidade informada,297,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,fee,R$,sem periodicidade informada,297,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,BCO DO ESTADO DO RS S.A.,fee,R$,sem periodicidade informada,260,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,BCO CITIBANK S.A.,fee,R$,sem periodicidade informada,250,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,BCO CITIBANK S.A.,fee,R$,sem periodicidade informada,250,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,BCO CITIBANK S.A.,fee,R$,sem periodicidade informada,250,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,BCO CITIBANK S.A.,fee,R$,sem periodicidade informada,250,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,Itaú Unibanco,fee,R$,1_faixa,240,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Cartões,BCO DO ESTADO DO RS S.A.,fee,R$,sem periodicidade informada,240,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,Banco do Brasil,fee,R$,sem periodicidade informada,238.92,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,Itaú Unibanco,fee,R$,1_faixa,237.37,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Cartões,BCO DO ESTADO DO RS S.A.,fee,R$,sem periodicidade informada,225,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,Itaú Unibanco,fee,R$,1_faixa,216.33,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Cartões,BCO DO ESTADO DO RS S.A.,fee,R$,sem periodicidade informada,195,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,BCO DO ESTADO DO RS S.A.,fee,R$,sem periodicidade informada,195,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Cartões,Itaú Unibanco,fee,R$,1_faixa,182.85,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Cheque especial,BCO VOTORANTIM S.A.,rate,%,sem periodicidade informada,2,interestRates[0].rate,taxa,atypical
+DEPOIS,conta,Cheque especial,BCO DO ESTADO DO RS S.A.,rate,%,sem periodicidade informada,1,interestRates[0].rate,taxa,atypical
+DEPOIS,conta,Cheque especial,BCO DO NORDESTE DO BRASIL S.A.,rate,%,sem periodicidade informada,1,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,BCO DO NORDESTE DO BRASIL S.A.,rate,%,sem periodicidade informada,1,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,BCO GUANABARA S.A.,rate,%,sem periodicidade informada,0.8565,interestRates[0].rate,taxa,atypical
+DEPOIS,conta,Cheque especial,BCO GUANABARA S.A.,rate,%,sem periodicidade informada,0.8565,interestRates[0].rate,taxa,atypical
+DEPOIS,conta,Cheque especial,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,rate,%,sem periodicidade informada,0.8565,interestRates[0].rate,taxa,atypical
+DEPOIS,conta,Cheque especial,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,rate,%,sem periodicidade informada,0.8565,interestRates[0].rate,taxa,atypical
+DEPOIS,conta,Cheque especial,CELCOIN INSTITUICAO DE PAGAMENTO S.A.,rate,%,sem periodicidade informada,0.8565,interestRates[0].rate,taxa,atypical
+DEPOIS,conta,Cheque especial,BCO MERCANTIL DO BRASIL S.A.,rate,%,sem periodicidade informada,0.65,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,BCO MERCANTIL DO BRASIL S.A.,rate,%,sem periodicidade informada,0.65,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,COOPERATIVA CENTRAL DE CREDITO UNICRED DO BRASIL - UNICRED DO BRASIL,rate,%,sem periodicidade informada,0.362525,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,COOPERATIVA CENTRAL DE CREDITO UNICRED DO BRASIL - UNICRED DO BRASIL,rate,%,sem periodicidade informada,0.362525,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,BCO SAFRA S.A.,rate,%,sem periodicidade informada,0.2009,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,BCO SAFRA S.A.,rate,%,sem periodicidade informada,0.2009,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,BCO DO ESTADO DO RS S.A.,rate,%,sem periodicidade informada,0.198999,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,Itaú Unibanco,rate,%,sem periodicidade informada,0.1894,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,Santander,rate,%,sem periodicidade informada,0.17,interestRates[0].minimumRate,taxa,valid
+DEPOIS,conta,Cheque especial,Itaú Unibanco,rate,%,sem periodicidade informada,0.1699,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,Santander,rate,%,sem periodicidade informada,0.162,interestRates[0].minimumRate,taxa,valid
+DEPOIS,conta,Cheque especial,BCO CITIBANK S.A.,rate,%,sem periodicidade informada,0.1618,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,rate,%,sem periodicidade informada,0.157,interestRates[0].maximumRate,taxa,valid
+DEPOIS,conta,Cheque especial,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,rate,%,sem periodicidade informada,0.157,interestRates[0].maximumRate,taxa,valid
+DEPOIS,conta,Cheque especial,Banco do Brasil,rate,%,sem periodicidade informada,0.1,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,Banco do Brasil,rate,%,sem periodicidade informada,0.1,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,Banco Sofisa,rate,%,sem periodicidade informada,0.0793,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Cheque especial,Banco Sofisa,rate,%,sem periodicidade informada,0.0793,interestRates[0].rate,taxa,valid
+DEPOIS,conta,Conta,Santander,amount,R$,não se aplica,999999,serviceBundles[0].services[0].eventLimitQuantity,valor de operação,atypical
+DEPOIS,conta,Conta,BCO SAFRA S.A.,amount,R$,não se aplica,999999,serviceBundles[0].services[0].eventLimitQuantity,valor de operação,valid
+DEPOIS,conta,Conta,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.priorityServices[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,BCO GUANABARA S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,BCO GUANABARA S.A.,fee,R$,1_faixa,2000,fees.priorityServices[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,SHOPEE,fee,R$,1_faixa,2000,fees.otherServices[0].prices[0].customers.rate,tarifa,atypical
+DEPOIS,conta,Conta,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,fee,R$,1_faixa,2000,fees.priorityServices[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,CELCOIN INSTITUICAO DE PAGAMENTO S.A.,fee,R$,1_faixa,2000,fees.priorityServices[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,ASA SOCIEDADE DE CREDITO FINANCIAMENTO E INVESTIMENTO S.A.,fee,R$,1_faixa,1500.9,fees.services[0].prices[0].value,tarifa,valid
+DEPOIS,conta,Conta,BCO VOTORANTIM S.A.,amount,R$,não se aplica,600,serviceBundles[0].services[0].eventLimitQuantity,valor de operação,valid
+DEPOIS,conta,Conta,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,amount,R$,não se aplica,500,serviceBundles[0].services[0].eventLimitQuantity,valor de operação,atypical
+DEPOIS,conta,Conta,BCO CITIBANK S.A.,fee,R$,sem periodicidade informada,200,fees.services[0].minimum.value,tarifa,atypical
+DEPOIS,conta,Conta,BCO SAFRA S.A.,fee,R$,1_faixa,159,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,amount,R$,não se aplica,99,serviceBundles[0].services[0].eventLimitQuantity,valor de operação,atypical
+DEPOIS,conta,Conta,CREFISA S.A. CFI,fee,R$,1_faixa,90,fees.services[0].prices[0].value,tarifa,valid
+DEPOIS,conta,Conta,BCO SAFRA S.A.,fee,R$,1_faixa,55,fees.priorityServices[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,fee,R$,sem periodicidade informada,50,fees.services[0].maximum.value,tarifa,atypical
+DEPOIS,conta,Conta,Santander,fee,R$,2_faixa,28.29,fees.priorityServices[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,CREFISA S.A. CFI,fee,R$,1_faixa,27,fees.priorityServices[0].prices[0].value,tarifa,valid
+DEPOIS,conta,Conta,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,fee,R$,1_faixa,20,fees.otherServices[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,BANCO DIGIO,fee,R$,1_faixa,15.5,fees.priorityServices[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,BANCO DIGIO,fee,R$,1_faixa,12.5,fees.priorityServices[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,BCO DO NORDESTE DO BRASIL S.A.,fee,R$,1_faixa,9.75,fees.priorityServices[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,BCO SAFRA S.A.,fee,R$,1_faixa,7.2,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,ACESSO SOLUCOES PAGAMENTO SA,fee,R$,1_faixa,6.9,fees.priorityServices[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Conta,NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,fee,R$,sem periodicidade informada,6.5,fees.services[0].maximum.value,tarifa,valid
+DEPOIS,conta,Conta,NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,fee,R$,sem periodicidade informada,6.5,fees.priorityServices[0].maximum.value,tarifa,valid
+DEPOIS,conta,Conta,MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA,fee,R$,sem periodicidade informada,5.9,fees.priorityServices[0].maximum.value,tarifa,valid
+DEPOIS,conta,Empréstimos,Santander,fee,R$,sem periodicidade informada,6900,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Empréstimos,Santander,fee,R$,sem periodicidade informada,6900,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Empréstimos,BCO SAFRA S.A.,fee,R$,1_faixa,2250,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,BCO GUANABARA S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,BCO GUANABARA S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,ASA SOCIEDADE DE CREDITO FINANCIAMENTO E INVESTIMENTO S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,BCO DO NORDESTE DO BRASIL S.A.,fee,R$,1_faixa,1620.36,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,Santander,fee,R$,sem periodicidade informada,1008,fees.services[0].code,tarifa,valid
+DEPOIS,conta,Empréstimos,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,fee,R$,1_faixa,1000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,fee,R$,1_faixa,1000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,fee,R$,1_faixa,1000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,fee,R$,1_faixa,1000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,fee,R$,1_faixa,1000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,fee,R$,1_faixa,1000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,fee,R$,1_faixa,1000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,fee,R$,1_faixa,1000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,fee,R$,1_faixa,1000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,fee,R$,1_faixa,1000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,COOPERATIVA CENTRAL DE CREDITO UNICRED DO BRASIL - UNICRED DO BRASIL,fee,R$,1_faixa,950,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,BCO SAFRA S.A.,fee,R$,1_faixa,501.5,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,COOPERATIVA CENTRAL DE CREDITO UNICRED DO BRASIL - UNICRED DO BRASIL,fee,R$,1_faixa,420,fees.services[0].prices[0].value,tarifa,valid
+DEPOIS,conta,Empréstimos,BCO SAFRA S.A.,fee,R$,1_faixa,350,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,Itaú Unibanco,fee,R$,1_faixa,300,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Empréstimos,Itaú Unibanco,rate,%,sem periodicidade informada,1.0634,interestRates[0].rate,taxa,atypical
+DEPOIS,conta,Empréstimos,Banco Sofisa,fee,R$,sem periodicidade informada,1,fees.services[0].code,tarifa,valid
+DEPOIS,conta,Empréstimos,Itaú Unibanco,rate,%,sem periodicidade informada,1,interestRates[0].rate,taxa,atypical
+DEPOIS,conta,Empréstimos,Itaú Unibanco,rate,%,sem periodicidade informada,1,interestRates[0].rate,taxa,atypical
+DEPOIS,conta,Empréstimos,Itaú Unibanco,rate,%,sem periodicidade informada,1,interestRates[0].rate,taxa,atypical
+DEPOIS,conta,Empréstimos,Itaú Unibanco,fee,R$,sem periodicidade informada,1,fees.services[0].code,tarifa,valid
+DEPOIS,conta,Empréstimos,Santander,rate,%,sem periodicidade informada,1,interestRates[0].minimumRate,taxa,atypical
+DEPOIS,conta,Financiamentos,Itaú Unibanco,fee,R$,sem periodicidade informada,85110,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Financiamentos,Itaú Unibanco,fee,R$,sem periodicidade informada,85106,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Financiamentos,Santander,fee,R$,sem periodicidade informada,6000,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Financiamentos,Santander,fee,R$,sem periodicidade informada,6000,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO DO NORDESTE DO BRASIL S.A.,fee,R$,1_faixa,4547.99,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,Santander,fee,R$,sem periodicidade informada,4000,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Financiamentos,Santander,fee,R$,sem periodicidade informada,4000,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Financiamentos,Santander,fee,R$,sem periodicidade informada,3980,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Financiamentos,Santander,fee,R$,sem periodicidade informada,3980,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Financiamentos,Santander,fee,R$,sem periodicidade informada,3550,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Financiamentos,Santander,fee,R$,sem periodicidade informada,3550,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Financiamentos,Santander,fee,R$,sem periodicidade informada,3027,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Financiamentos,Santander,fee,R$,sem periodicidade informada,3027,fees.services[0].code,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO SAFRA S.A.,fee,R$,1_faixa,2500,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO SAFRA S.A.,fee,R$,1_faixa,2500,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO SAFRA S.A.,fee,R$,1_faixa,2250,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO SAFRA S.A.,fee,R$,1_faixa,2250,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO MERCANTIL DO BRASIL S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,conta,Financiamentos,BCO GUANABARA S.A.,fee,R$,1_faixa,2000,fees.services[0].prices[0].value,tarifa,atypical
+DEPOIS,investimentos,Fundos,Santander,amount,R$,não se aplica,20000000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,Santander,amount,R$,não se aplica,20000000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,Banco do Brasil,amount,R$,não se aplica,10000000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,Santander,amount,R$,não se aplica,4000000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,Santander,amount,R$,não se aplica,2000000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,Santander,amount,R$,não se aplica,2000000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,Itaú Unibanco,amount,R$,não se aplica,1000000,generalConditions.minimumAmount.value,valor de operação,atypical
+DEPOIS,investimentos,Fundos,Itaú Unibanco,amount,R$,não se aplica,1000000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,Itaú Unibanco,amount,R$,não se aplica,1000000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,BTG Pactual,amount,R$,não se aplica,1000000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,BTG Pactual,amount,R$,não se aplica,1000000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,BTG Pactual,amount,R$,não se aplica,1000000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,Itaú Unibanco,amount,R$,não se aplica,500000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,BTG Pactual,amount,R$,não se aplica,500000,generalConditions.minimumAmount.value,valor de operação,atypical
+DEPOIS,investimentos,Fundos,BTG Pactual,amount,R$,não se aplica,500000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,BCO DO ESTADO DO RS S.A.,amount,R$,não se aplica,500000,generalConditions.application.quotationDays,valor de operação,valid
+DEPOIS,investimentos,Fundos,BCO DO NORDESTE DO BRASIL S.A.,amount,R$,não se aplica,500000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,Itaú Unibanco,amount,R$,não se aplica,300000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,Banco do Brasil,amount,R$,não se aplica,300000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,BCO DO ESTADO DO RS S.A.,amount,R$,não se aplica,300000,generalConditions.application.quotationDays,valor de operação,valid
+DEPOIS,investimentos,Fundos,Santander,amount,R$,não se aplica,200000,generalConditions.minimumAmount.value,valor de operação,atypical
+DEPOIS,investimentos,Fundos,Banco do Brasil,amount,R$,não se aplica,150000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,BCO GUANABARA S.A.,amount,R$,não se aplica,100000.12,generalConditions.minimumAmount.value,valor de operação,atypical
+DEPOIS,investimentos,Fundos,ASA SOCIEDADE DE CREDITO FINANCIAMENTO E INVESTIMENTO S.A.,amount,R$,não se aplica,100000.12,generalConditions.minimumAmount.value,valor de operação,atypical
+DEPOIS,investimentos,Fundos,BTG Pactual,amount,R$,não se aplica,100000,generalConditions.minimumAmount.value,valor de operação,atypical
+DEPOIS,investimentos,Fundos,Banco do Brasil,amount,R$,não se aplica,100000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,Banco do Brasil,amount,R$,não se aplica,100000,generalConditions.minimumAmount.value,valor de operação,valid
+DEPOIS,investimentos,Fundos,BCO DO ESTADO DO RS S.A.,amount,R$,não se aplica,100000,generalConditions.application.quotationDays,valor de operação,valid
+DEPOIS,investimentos,Fundos,BCO DO ESTADO DO RS S.A.,amount,R$,não se aplica,100000,generalConditions.application.quotationDays,valor de operação,valid
+DEPOIS,investimentos,Fundos,BCO DO ESTADO DO RS S.A.,amount,R$,não se aplica,100000,generalConditions.application.quotationDays,valor de operação,valid
+DEPOIS,investimentos,Renda Variável,Itaú Unibanco,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda Variável,Itaú Unibanco,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda Variável,Banco do Brasil,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda Variável,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda Variável,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda Variável,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda Variável,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda Variável,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda Variável,NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,fee,R$,sem periodicidade informada,1,custodyFee.maximum,tarifa,valid
+DEPOIS,investimentos,Renda Variável,NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,fee,R$,sem periodicidade informada,1,custodyFee.maximum,tarifa,valid
+DEPOIS,investimentos,Renda Variável,BCO DO ESTADO DO RS S.A.,fee,R$,sem periodicidade informada,1,custodyFee.maximum,tarifa,valid
+DEPOIS,investimentos,Renda Variável,BCO DO ESTADO DO RS S.A.,fee,R$,sem periodicidade informada,1,custodyFee.maximum,tarifa,valid
+DEPOIS,investimentos,Renda Variável,CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda Variável,BTG Pactual,fee,R$,sem periodicidade informada,0.5,custodyFee.prices[0].operationRate,tarifa,atypical
+DEPOIS,investimentos,Renda Variável,BTG Pactual,fee,R$,sem periodicidade informada,0.5,custodyFee.prices[0].operationRate,tarifa,atypical
+DEPOIS,investimentos,Renda Variável,BTG Pactual,fee,R$,sem periodicidade informada,0.5,custodyFee.prices[0].operationRate,tarifa,atypical
+DEPOIS,investimentos,Renda Variável,BTG Pactual,fee,R$,sem periodicidade informada,0.5,custodyFee.prices[0].operationRate,tarifa,atypical
+DEPOIS,investimentos,Renda Variável,BTG Pactual,fee,R$,sem periodicidade informada,0.5,custodyFee.prices[0].operationRate,tarifa,atypical
+DEPOIS,investimentos,Renda Variável,BTG Pactual,fee,R$,sem periodicidade informada,0.5,custodyFee.prices[0].operationRate,tarifa,atypical
+DEPOIS,investimentos,Renda Variável,BCO GUANABARA S.A.,fee,R$,sem periodicidade informada,0.5,custodyFee.prices[0].operationRate,tarifa,atypical
+DEPOIS,investimentos,Renda Variável,BCO GUANABARA S.A.,fee,R$,sem periodicidade informada,0.5,custodyFee.prices[0].operationRate,tarifa,atypical
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,2.07,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,2.07,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,PICPAY,rate,%,sem periodicidade informada,2,index.issueRemunerationRate.prices[0].operationRate,taxa,atypical
+DEPOIS,investimentos,Renda fixa bancária,BCO VOTORANTIM S.A.,rate,%,sem periodicidade informada,2,index.issueRemunerationRate.prices[0].operationRate,taxa,atypical
+DEPOIS,investimentos,Renda fixa bancária,STONE PAGAMENTOS S.A.,rate,%,sem periodicidade informada,1.6,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,STONE PAGAMENTOS S.A.,rate,%,sem periodicidade informada,1.6,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,STONE PAGAMENTOS S.A.,rate,%,sem periodicidade informada,1.6,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,STONE PAGAMENTOS S.A.,rate,%,sem periodicidade informada,1.6,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,1.5,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,rate,%,sem periodicidade informada,1.4,index.issueRemunerationRate.maximum,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA,rate,%,sem periodicidade informada,1.4,index.issueRemunerationRate.maximum,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,rate,%,sem periodicidade informada,1.35,index.issueRemunerationRate.maximum,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,rate,%,sem periodicidade informada,1.35,index.issueRemunerationRate.maximum,taxa,atypical
+DEPOIS,investimentos,Renda fixa bancária,COOPERATIVA CENTRAL DE CREDITO UNICRED DO BRASIL - UNICRED DO BRASIL,rate,%,sem periodicidade informada,1.32,index.issueRemunerationRate.minimum,taxa,atypical
+DEPOIS,investimentos,Renda fixa bancária,Itaú Unibanco,rate,%,sem periodicidade informada,1.31,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA,rate,%,sem periodicidade informada,1.3,index.issueRemunerationRate.maximum,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA,rate,%,sem periodicidade informada,1.3,index.issueRemunerationRate.maximum,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,BCO VOTORANTIM S.A.,rate,%,sem periodicidade informada,1.3,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,1.3,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,1.3,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,1.3,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,1.3,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,1.27,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA,rate,%,sem periodicidade informada,1.25,index.issueRemunerationRate.maximum,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,1.2,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,1.2,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,1.19,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,1.19,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,1.19,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa bancária,Neon Pagamentos,rate,%,sem periodicidade informada,1.18,index.issueRemunerationRate.prices[0].operationRate,taxa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Itaú Unibanco,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Itaú Unibanco,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Itaú Unibanco,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Itaú Unibanco,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Itaú Unibanco,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Itaú Unibanco,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Itaú Unibanco,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Itaú Unibanco,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Itaú Unibanco,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,BTG Pactual,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,BTG Pactual,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,BTG Pactual,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,BTG Pactual,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,BTG Pactual,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,BTG Pactual,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Banco do Brasil,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,fee,R$,sem periodicidade informada,1,custodyFee.maximum,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,fee,R$,sem periodicidade informada,1,custodyFee.maximum,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,fee,R$,sem periodicidade informada,1,custodyFee.maximum,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,BCO DO ESTADO DO RS S.A.,fee,R$,sem periodicidade informada,1,custodyFee.maximum,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,BCO DO ESTADO DO RS S.A.,fee,R$,sem periodicidade informada,1,custodyFee.maximum,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,BCO DO ESTADO DO RS S.A.,fee,R$,sem periodicidade informada,1,custodyFee.maximum,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,BCO SAFRA S.A.,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,BCO SAFRA S.A.,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Renda fixa de crédito,BCO SAFRA S.A.,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Tesouro,Itaú Unibanco,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Tesouro,BTG Pactual,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Tesouro,Banco do Brasil,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Tesouro,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Tesouro,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Tesouro,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Tesouro,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Tesouro,Santander,fee,R$,sem periodicidade informada,1,custodyFee.prices[0].operationRate,tarifa,valid
+DEPOIS,investimentos,Tesouro,NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,fee,R$,sem periodicidade informada,1,custodyFee.maximum,tarifa,valid
+DEPOIS,investimentos,Tesouro,BCO DO ESTADO DO RS S.A.,fee,R$,sem periodicidade informada,1,custodyFee.maximum,tarifa,valid
+DEPOIS,investimentos,Tesouro,BCO GUANABARA S.A.,fee,R$,sem periodicidade informada,0.5,custodyFee.prices[0].operationRate,tarifa,atypical
+ANTES,investimentos,Fundos,Santander,legado-sem-kind,R$,não informado,20000000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,Santander,legado-sem-kind,R$,não informado,20000000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,Banco do Brasil,legado-sem-kind,R$,não informado,10000000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Renda fixa bancária,BCO DO NORDESTE DO BRASIL S.A.,legado-sem-kind,R$,não informado,3500000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,Santander,legado-sem-kind,R$,não informado,4000000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,Santander,legado-sem-kind,R$,não informado,2000000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,Santander,legado-sem-kind,R$,não informado,2000000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,Itaú Unibanco,legado-sem-kind,R$,não informado,1000000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Renda fixa bancária,XP Investimentos,legado-sem-kind,R$,não informado,1000000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Renda fixa bancária,STONE PAGAMENTOS S.A.,legado-sem-kind,R$,não informado,1000000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Renda fixa bancária,STONE PAGAMENTOS S.A.,legado-sem-kind,R$,não informado,1000000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,Itaú Unibanco,legado-sem-kind,R$,não informado,1000000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,Itaú Unibanco,legado-sem-kind,R$,não informado,1000000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Renda fixa bancária,BTG Pactual,legado-sem-kind,R$,não informado,500000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Renda fixa bancária,BTG Pactual,legado-sem-kind,R$,não informado,500000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Renda fixa bancária,BTG Pactual,legado-sem-kind,R$,não informado,500000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,BCO DO ESTADO DO RS S.A.,legado-sem-kind,R$,não informado,500000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,BCO DO ESTADO DO RS S.A.,legado-sem-kind,R$,não informado,300000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Renda fixa bancária,BCO DO NORDESTE DO BRASIL S.A.,legado-sem-kind,R$,não informado,260000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,Itaú Unibanco,legado-sem-kind,R$,não informado,500000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,BCO DO NORDESTE DO BRASIL S.A.,legado-sem-kind,R$,não informado,500000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Renda fixa bancária,BCO DO NORDESTE DO BRASIL S.A.,legado-sem-kind,R$,não informado,230000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Renda fixa bancária,BCO DO ESTADO DO RS S.A.,legado-sem-kind,R$,não informado,200000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,Banco do Brasil,legado-sem-kind,R$,não informado,300000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,Itaú Unibanco,legado-sem-kind,R$,não informado,300000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,Santander,legado-sem-kind,R$,não informado,200000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Renda fixa bancária,BCO DO ESTADO DO RS S.A.,legado-sem-kind,R$,não informado,100000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Renda fixa bancária,BCO DO ESTADO DO RS S.A.,legado-sem-kind,R$,não informado,100000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,BCO DO ESTADO DO RS S.A.,legado-sem-kind,R$,não informado,100000,não preservado no snapshot,não verificável antes da reescrita,legado
+ANTES,investimentos,Fundos,BCO DO ESTADO DO RS S.A.,legado-sem-kind,R$,não informado,100000,não preservado no snapshot,não verificável antes da reescrita,legado

@@ -24,6 +24,8 @@ export type ProductCategory =
 
 export type DataSource = "fallback" | "public-directory";
 
+export type FinanceProductKind = "fee" | "rate" | "amount";
+
 export type FinanceProduct = {
   id: string;
   institution: string;
@@ -35,6 +37,15 @@ export type FinanceProduct = {
   rateMin: number | null;
   rateAvg: number | null;
   rateMax: number | null;
+  amountMin?: number | null;
+  amountMax?: number | null;
+  kind?: FinanceProductKind;
+  family?: string;
+  modality?: string | null;
+  sourcePath?: string;
+  sourceEndpoint?: string;
+  offerIndex?: number;
+  offerCount?: number;
   unit: string;
   periodicity: string;
   detail: string;
@@ -110,20 +121,20 @@ export function getFallbackProducts(vertical: Vertical): FinanceProduct[] {
     if (vertical === "conta") {
       const profile = accountProfiles[bank.code];
       return [
-        { id: `${bank.code}-conta`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Conta", product: "Conta — Pessoa física", rateMin: profile.maintenance, rateAvg: profile.maintenance, rateMax: profile.maintenance, unit: "R$", periodicity: "mensal", detail: profile.maintenance === 0 ? "Manutenção gratuita" : "Pacote essencial", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
-        { id: `${bank.code}-cartao`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Cartões", product: "Cartão — Pessoa física", rateMin: profile.annualCard, rateAvg: profile.annualCard, rateMax: profile.annualCard, unit: "R$", periodicity: "anual", detail: profile.annualCard === 0 ? "Anuidade zero" : "Anuidade padrão", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
-        { id: `${bank.code}-credito`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Crédito", product: "Crédito pessoal — Pessoa física", rateMin: profile.loanMin, rateAvg: profile.loanAvg, rateMax: profile.loanMax, unit: "%", periodicity: "a.m.", detail: "Taxa varia conforme perfil e prazo", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
-        { id: `${bank.code}-cheque`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Crédito", product: "Cheque especial", rateMin: profile.overdraft, rateAvg: profile.overdraft, rateMax: profile.overdraft, unit: "%", periodicity: "a.m.", detail: "Limite sujeito à análise de crédito", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
+        { id: `${bank.code}-conta`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Conta", kind: "fee", family: "fallback-accounts", modality: "PF", sourcePath: "fallback.profile.maintenance", product: "Conta — Pessoa física", rateMin: profile.maintenance, rateAvg: profile.maintenance, rateMax: profile.maintenance, unit: "R$", periodicity: "mensal", detail: profile.maintenance === 0 ? "Manutenção gratuita" : "Pacote essencial", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
+        { id: `${bank.code}-cartao`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Cartões", kind: "fee", family: "fallback-creditcards", modality: "PF", sourcePath: "fallback.profile.annualCard", product: "Cartão — Pessoa física", rateMin: profile.annualCard, rateAvg: profile.annualCard, rateMax: profile.annualCard, unit: "R$", periodicity: "anual", detail: profile.annualCard === 0 ? "Anuidade zero" : "Anuidade padrão", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
+        { id: `${bank.code}-credito`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Crédito", kind: "rate", family: "fallback-loans", modality: "PF", sourcePath: "fallback.profile.loanRate", product: "Crédito pessoal — Pessoa física", rateMin: profile.loanMin, rateAvg: profile.loanAvg, rateMax: profile.loanMax, unit: "%", periodicity: "a.m.", detail: "Taxa varia conforme perfil e prazo", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
+        { id: `${bank.code}-cheque`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Crédito", kind: "rate", family: "fallback-unarranged", modality: "PF", sourcePath: "fallback.profile.overdraftRate", product: "Cheque especial", rateMin: profile.overdraft, rateAvg: profile.overdraft, rateMax: profile.overdraft, unit: "%", periodicity: "a.m.", detail: "Limite sujeito à análise de crédito", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
       ];
     }
 
     const profile = investmentProfiles[bank.code];
     return [
-      { id: `${bank.code}-cdb`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Renda Fixa", product: "CDB pós-fixado", rateMin: profile.cdbMin, rateAvg: profile.cdbAvg, rateMax: profile.cdbMax, unit: "%", periodicity: "do CDI", detail: "Liquidez diária em ofertas selecionadas", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
-      { id: `${bank.code}-lci`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Renda Fixa", product: "LCI / LCA", rateMin: profile.lciMin, rateAvg: profile.lciAvg, rateMax: profile.lciMax, unit: "%", periodicity: "do CDI", detail: "Isento de IR para pessoa física", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
-      { id: `${bank.code}-fundos`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Fundos", product: "Fundo renda fixa", rateMin: profile.fundFee, rateAvg: profile.fundFee, rateMax: profile.fundFee, unit: "%", periodicity: "a.a.", detail: "Taxa de administração média da prateleira", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
-      { id: `${bank.code}-acoes`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Renda Variável", product: "Ações & ETFs", rateMin: profile.brokerage, rateAvg: profile.brokerage, rateMax: profile.brokerage, unit: "R$", periodicity: "por ordem", detail: profile.brokerage === 0 ? "Corretagem zero" : "Tabela de corretagem padrão", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
-      { id: `${bank.code}-coe`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "COE", product: "COE", rateMin: profile.coeFee, rateAvg: profile.coeFee, rateMax: profile.coeFee, unit: "%", periodicity: "taxa de estruturação", detail: profile.coeFee == null ? "Não localizado na prateleira" : "Oferta sob demanda", source: "fallback", lastUpdated: date, dataQuality: profile.coeFee == null ? "missing" : "valid" },
+      { id: `${bank.code}-cdb`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Renda Fixa", kind: "rate", family: "fallback-bank-fixed-incomes", modality: "PF", sourcePath: "fallback.profile.cdb", product: "CDB pós-fixado", rateMin: profile.cdbMin, rateAvg: profile.cdbAvg, rateMax: profile.cdbMax, unit: "%", periodicity: "do CDI", detail: "Liquidez diária em ofertas selecionadas", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
+      { id: `${bank.code}-lci`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Renda Fixa", kind: "rate", family: "fallback-bank-fixed-incomes", modality: "PF", sourcePath: "fallback.profile.lci", product: "LCI / LCA", rateMin: profile.lciMin, rateAvg: profile.lciAvg, rateMax: profile.lciMax, unit: "%", periodicity: "do CDI", detail: "Isento de IR para pessoa física", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
+      { id: `${bank.code}-fundos`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Fundos", kind: "fee", family: "fallback-funds", modality: "PF", sourcePath: "fallback.profile.fundFee", product: "Fundo renda fixa", rateMin: profile.fundFee, rateAvg: profile.fundFee, rateMax: profile.fundFee, unit: "%", periodicity: "a.a.", detail: "Taxa de administração média da prateleira", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
+      { id: `${bank.code}-acoes`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "Renda Variável", kind: "fee", family: "fallback-variable-incomes", modality: "PF", sourcePath: "fallback.profile.brokerage", product: "Ações & ETFs", rateMin: profile.brokerage, rateAvg: profile.brokerage, rateMax: profile.brokerage, unit: "R$", periodicity: "por ordem", detail: profile.brokerage === 0 ? "Corretagem zero" : "Tabela de corretagem padrão", source: "fallback", lastUpdated: date, dataQuality: "illustrative" },
+      { id: `${bank.code}-coe`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "COE", kind: "fee", family: "fallback-coe", modality: "PF", sourcePath: "fallback.profile.coeFee", product: "COE", rateMin: profile.coeFee, rateAvg: profile.coeFee, rateMax: profile.coeFee, unit: "%", periodicity: "taxa de estruturação", detail: profile.coeFee == null ? "Não localizado na prateleira" : "Oferta sob demanda", source: "fallback", lastUpdated: date, dataQuality: profile.coeFee == null ? "missing" : "valid" },
     ];
   });
 }

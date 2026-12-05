@@ -87,7 +87,10 @@ function resolveInstitutionCode(name: string): string | null {
     santander: ["santander"], c6: ["c6 bank", "c6 s.a."], xp: ["xp investimentos", "xp s.a", "xp"], caixa: ["caixa economica", "caixa"],
   };
   for (const [code, terms] of Object.entries(aliases)) {
-    if (terms.some(term => normalized.includes(term.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()))) return code;
+    if (terms.some(term => {
+      const alias = term.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+      return new RegExp(`(^|\\s|[-.])${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|\\s|[-.])`).test(normalized);
+    })) return code;
   }
   return null;
 }
@@ -280,7 +283,7 @@ function categoryForFamily(family: string): ProductCategory {
 }
 
 function scalarEntries(value: unknown, path = "", output: Array<{ path: string; value: unknown }> = [], depth = 0) {
-  if (depth > 5 || output.length > 200) return output;
+  if (depth > 12 || output.length > 200) return output;
   if (Array.isArray(value)) {
     value.slice(0, 30).forEach((item, index) => scalarEntries(item, `${path}[${index}]`, output, depth + 1));
     return output;
@@ -312,7 +315,14 @@ function stableHash(value: string) {
   return (hash >>> 0).toString(36);
 }
 
-type NumericObservation = { value: number; unit: "R$" | "%"; periodicity: string; path: string };
+type NumericObservation = {
+  value: number;
+  kind: "fee" | "rate" | "amount";
+  unit: "R$" | "%";
+  periodicity: string;
+  path: string;
+  label: string;
+};
 
 function median(values: number[]) {
   const sorted = [...values].sort((a, b) => a - b);
@@ -320,26 +330,61 @@ function median(values: number[]) {
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
-function observationForEntry(entry: { path: string; value: unknown }): NumericObservation | null {
-  const path = entry.path.toLowerCase();
-  const parsed = typeof entry.value === "number" ? entry.value : Number(String(entry.value).replace(",", "."));
-  if (!Number.isFinite(parsed)) return null;
-  const isCurrency = /fee|tariff|tarifa|valor|price|amount|cost|brokerage|commission|charge|maintenance|anuidade|mensalidade/.test(path)
-    && !/rate|taxa|percent|percentage|interest|juros|spread|cdi|remuner/.test(path);
-  if (isCurrency) {
-    const periodicity = /annual|year|anual|ano/.test(path) ? "anual" : /month|monthly|mensal|m[eê]s/.test(path) ? "mensal" : /order|ordem/.test(path) ? "por ordem" : "não informado";
-    return { value: parsed, unit: "R$", periodicity, path };
-  }
-  if (/cdi/.test(path)) return { value: parsed, unit: "%", periodicity: "do CDI", path };
-  if (/annual|year|anual|ano|a\.a/.test(path)) return { value: parsed, unit: "%", periodicity: "a.a.", path };
-  if (/month|monthly|mensal|m[eê]s|a\.m/.test(path)) return { value: parsed, unit: "%", periodicity: "a.m.", path };
+function parseNumber(value: unknown) {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value !== "string") return null;
+  const normalized = value.trim().replace(/\.(?=\d{3}(?:\D|$))/g, "").replace(",", ".");
+  const parsed = Number(normalized);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function familyKind(path: string, family: string): "fee" | "rate" | "amount" | null {
+  const p = path.toLowerCase();
+  const investment = family.includes("investments");
+  if (/(minimumamount|maximumamount|minimumbalance|ticket|limit|eventlimitquantity|freeeventquantity|redemptionterm|expirationperiod|graceperiod)/.test(p)) return "amount";
+  if (investment && /(minimumamount|amount|quotationdays|paymentdays)/.test(p) && !/(fee|rate|remuneration)/.test(p)) return "amount";
+  if (/(interestrates|interest\.rates|incomeRates|remuneration|adminfee|performancefee|minimumrate|maximumrate|referentialrate|application.*(indexer|customers)\.rate)/i.test(p)) return "rate";
+  if (/(fees|fee|tariff|tarifa|anuidade|monthlyfee|brokerage|commission)/.test(p) && /(value|rate|fee|minimum|maximum|amount|monthlyfee)/.test(p)) return "fee";
+  if (investment && /(rate|yield|rentabilidade|remuneration)/.test(p)) return "rate";
   return null;
+}
+
+function periodicityFromInterval(value: unknown) {
+  const interval = String(value ?? "").toLowerCase();
+  if (/month|mensal|mes|mês/.test(interval)) return "mensal";
+  if (/year|annual|anual|ano/.test(interval)) return "anual";
+  if (/event|ordem|transaction|evento/.test(interval)) return "por evento";
+  if (/day|di[aá]rio/.test(interval)) return "diária";
+  return interval && interval !== "undefined" ? interval : "sem periodicidade informada";
+}
+
+function intervalIndex(payload: unknown) {
+  const map = new Map<string, string>();
+  const visit = (value: unknown, path = "") => {
+    if (Array.isArray(value)) return value.forEach((item, index) => visit(item, `${path}[${index}]`));
+    const record = asRecord(value); if (!record) return;
+    const interval = record.interval;
+    if (interval !== undefined) map.set(path, periodicityFromInterval(interval));
+    for (const [key, item] of Object.entries(record)) visit(item, path ? `${path}.${key}` : key);
+  };
+  visit(payload); return map;
+}
+
+function observationForEntry(entry: { path: string; value: unknown }, family: string, intervals: Map<string, string>): NumericObservation | null {
+  const value = parseNumber(entry.value); if (value === null) return null;
+  const kind = familyKind(entry.path, family); if (!kind) return null;
+  const path = entry.path;
+  const arrayPrefix = path.replace(/\.(?:value|rate|monthlyFee|minimumRate|maximumRate|amount|minimum|maximum)$/, "");
+  const periodicity = intervals.get(arrayPrefix.replace(/\.(?:customers|indexer)$/, "")) ??
+    (kind === "rate" && /cdi/i.test(path) ? "do CDI" : /annual|a\.a|year/i.test(path) ? "a.a." : /monthly|a\.m|month/i.test(path) ? "a.m." : kind === "amount" ? "não se aplica" : "sem periodicidade informada");
+  const unit = kind === "rate" ? "%" : "R$";
+  const label = kind === "fee" ? "Tarifa" : kind === "rate" ? "Taxa/rentabilidade" : "Valor de operação";
+  return { value, kind, unit, periodicity, path, label };
 }
 
 function hasExplicitZeroSignal(item: unknown) {
   return scalarEntries(item).some(entry => {
-    const path = entry.path.toLowerCase();
-    const value = String(entry.value).toLowerCase();
+    const path = entry.path.toLowerCase(); const value = String(entry.value).toLowerCase();
     return /free|gratuit|zero|waiv|exempt|isfree|is_zero|sem_custo/.test(path) && (entry.value === true || value === "true" || value === "zero" || value === "0");
   });
 }
@@ -347,49 +392,25 @@ function hasExplicitZeroSignal(item: unknown) {
 export function normalizePayload(payload: unknown, endpoint: DirectoryEndpoint, fetchedAt: string): FinanceProduct[] {
   const root = asRecord(payload);
   const data = root && Array.isArray(root.data) ? root.data : Array.isArray(payload) ? payload : [];
-  const institution = getInstitution(endpoint.institutionCode, endpoint.organisationName);
-  if (!institution) return [];
-  return data.slice(0, 250).flatMap((item, index) => {
-    const entries = scalarEntries(item);
-    const observations = entries.flatMap(entry => {
-      if (!/rate|taxa|fee|tariff|valor|price|value|percent|percentage|remuner|interest|cdi|spread|annual|monthly|administr|brokerage|minimum|maximum|average/i.test(entry.path)) return [];
-      const observation = observationForEntry(entry);
-      return observation ? [observation] : [];
-    });
+  const institution = getInstitution(endpoint.institutionCode, endpoint.organisationName); if (!institution) return [];
+  return data.slice(0, 250).flatMap((item, offerIndex) => {
+    const intervals = intervalIndex(item);
+    const observations = scalarEntries(item).flatMap(entry => { const observation = observationForEntry(entry, endpoint.family, intervals); return observation ? [observation] : []; });
     if (!observations.length) return [];
     const groups = new Map<string, NumericObservation[]>();
-    for (const observation of observations) {
-      const key = `${observation.unit}|${observation.periodicity}`;
-      groups.set(key, [...(groups.get(key) ?? []), observation]);
-    }
+    for (const observation of observations) { const key = `${observation.kind}|${observation.unit}|${observation.periodicity}`; groups.set(key, [...(groups.get(key) ?? []), observation]); }
     const selected = [...groups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
-    if (!selected.length || selected.some(observation => observation.periodicity === "não informado" && observation.unit === "%")) return [];
-    const rawValues = selected.map(observation => observation.value);
-    const values = hasExplicitZeroSignal(item) ? rawValues : rawValues.filter(value => value !== 0);
-    const missing = values.length === 0;
-    const min = missing ? null : Math.min(...values);
-    const max = missing ? null : Math.max(...values);
-    const rateAvg = missing ? null : median(values);
-    const isOutlier = Boolean(rateAvg && values.length >= 3 && (max! > rateAvg * 4 || (min! > 0 && min! < rateAvg / 4)));
-    const label = commercialLabelForFamily(endpoint.family, categoryForFamily(endpoint.family));
+    const values = (hasExplicitZeroSignal(item) ? selected : selected.filter(observation => observation.value !== 0)).map(observation => observation.value);
+    const missing = values.length === 0; const min = missing ? null : Math.min(...values); const max = missing ? null : Math.max(...values); const avg = missing ? null : median(values);
+    const kind = selected[0]?.kind ?? "fee"; const isOutlier = Boolean((kind === "fee" && max !== null && max > 2000) || (avg !== null && values.length >= 3 && (max! > avg * 4 || (min! > 0 && min! < avg / 4))));
+    const productLabel = commercialLabelForFamily(endpoint.family, categoryForFamily(endpoint.family));
+    const sourcePath = selected[0]?.path ?? "";
     return [{
-      id: `${endpoint.institutionCode}-${endpoint.phase}-${endpoint.family}-${stableHash(endpoint.endpoint)}-${index}`.replace(/[^a-z0-9-]/gi, "-"),
-      institution: institution.name,
-      institutionCode: endpoint.institutionCode,
-      isSofisa: institution.isSofisa,
-      vertical: verticalForPhase(endpoint.phase),
-      category: categoryForFamily(endpoint.family),
-      product: `${label}${index > 0 ? ` · Oferta ${index + 1}` : ""}`,
-      rateMin: min,
-      rateAvg,
-      rateMax: max,
-      unit: selected[0].unit,
-      periodicity: selected[0].periodicity,
-      detail: "Dados públicos normalizados",
-      source: "public-directory" as const,
-      lastUpdated: fetchedAt,
-      isOutlier,
-      dataQuality: missing ? "missing" : isOutlier ? "atypical" : "valid",
+      id: `${endpoint.institutionCode}-${endpoint.phase}-${endpoint.family}-${stableHash(endpoint.endpoint)}-${offerIndex}`.replace(/[^a-z0-9-]/gi, "-"),
+      institution: institution.name, institutionCode: endpoint.institutionCode, isSofisa: institution.isSofisa, vertical: verticalForPhase(endpoint.phase), category: categoryForFamily(endpoint.family), product: `${productLabel}${offerIndex > 0 ? ` · Oferta ${offerIndex + 1}` : ""}`,
+      rateMin: kind === "amount" ? null : min, rateAvg: kind === "amount" ? null : avg, rateMax: kind === "amount" ? null : max,
+      amountMin: kind === "amount" ? min : null, amountMax: kind === "amount" ? max : null, kind, family: endpoint.family, modality: modalityForFamily(endpoint.family), sourcePath, sourceEndpoint: endpoint.endpoint, offerIndex,
+      unit: selected[0].unit, periodicity: selected[0].periodicity, detail: `${selected[0].label} em ${sourcePath}`, source: "public-directory" as const, lastUpdated: fetchedAt, isOutlier, dataQuality: missing ? "missing" : isOutlier ? "atypical" : "valid",
     } satisfies FinanceProduct];
   });
 }
@@ -440,7 +461,7 @@ function productsFromPersistedBanks(actualByBank: Record<string, FinanceProduct[
     const actual = actualByBank[code] ?? [];
     const seen = new Set<string>();
     const normalized = actual.filter(product => {
-      const key = `${product.product}|${product.category}|${product.unit}|${product.periodicity}`;
+      const key = `${product.product}|${product.category}|${product.unit}|${product.periodicity}|${product.family ?? ""}|${product.sourceEndpoint ?? ""}|${product.offerIndex ?? 0}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
@@ -451,6 +472,11 @@ function productsFromPersistedBanks(actualByBank: Record<string, FinanceProduct[
     const unavailable = categories
       .filter(category => !availableCategories.has(category))
       .map(category => ({
+        kind: vertical === "conta" && category !== "Crédito" ? "fee" as const : "rate" as const,
+        family: `unavailable-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+        modality: "PF",
+        sourcePath: "",
+        offerIndex: 0,
         id: `${code}-${vertical}-unavailable-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
         institution: institution.name,
         institutionCode: code,

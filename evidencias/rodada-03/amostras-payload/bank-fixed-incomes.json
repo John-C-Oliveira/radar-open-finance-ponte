@@ -1,0 +1,104 @@
+{
+  "family": "bank-fixed-incomes",
+  "technicalFamily": "opendata-investments_bank-fixed-incomes",
+  "institutionCode": "xp",
+  "institutionName": "XP Investimentos",
+  "endpoint": "https://banking-openfinance.xpi.com.br/rico/open-banking/opendata-investments/v1/bank-fixed-incomes",
+  "fetchedAt": "2026-12-05T17:14:45.000Z",
+  "payload": {
+    "data": [
+      {
+        "participant": {
+          "brand": "rico",
+          "name": "Banco XP S.A. (Rico)",
+          "cnpjNumber": "02332886000104"
+        },
+        "issuerInstitutionCnpjNumber": "02332886000104",
+        "issuerInstitutionName": "Banco XP SA",
+        "investmentType": "LCI",
+        "index": {
+          "indexer": "IPCA",
+          "indexerAdditionalInfo": "",
+          "issueRemunerationRate": {
+            "prices": [
+              {
+                "interval": "1_FAIXA",
+                "value": "0.068000",
+                "operationRate": "0.333333"
+              },
+              {
+                "interval": "2_FAIXA",
+                "value": "0.069000",
+                "operationRate": "0.333333"
+              },
+              {
+                "interval": "3_FAIXA",
+                "value": "0.000000",
+                "operationRate": "0.000000"
+              }
+            ],
+            "minimum": "0.068000",
+            "maximum": "0.070000"
+          }
+        },
+        "investmentConditions": {
+          "minimumAmount": "1000.00",
+          "redemptionTerm": "DATA_VENCIMENTO",
+          "expirationPeriod": "361_1080",
+          "gracePeriod": "361_1080"
+        },
+        "targetAudience": "PESSOA_NATURAL"
+      },
+      {
+        "participant": {
+          "brand": "rico",
+          "name": "Banco XP S.A. (Rico)",
+          "cnpjNumber": "02332886000104"
+        },
+        "issuerInstitutionCnpjNumber": "02332886000104",
+        "issuerInstitutionName": "Banco XP SA",
+        "investmentType": "LCI",
+        "index": {
+          "indexer": "CDI",
+          "indexerAdditionalInfo": "",
+          "issueRemunerationRate": {
+            "prices": [
+              {
+                "interval": "1_FAIXA",
+                "value": "0.975000",
+                "operationRate": "1.000000"
+              },
+              {
+                "interval": "2_FAIXA",
+                "value": "0.000000",
+                "operationRate": "0.000000"
+              },
+              {
+                "interval": "3_FAIXA",
+                "value": "0.000000",
+                "operationRate": "0.000000"
+              }
+            ],
+            "minimum": "0.975000",
+            "maximum": "0.975000"
+          }
+        },
+        "investmentConditions": {
+          "minimumAmount": "1000000.00",
+          "redemptionTerm": "DATA_VENCIMENTO",
+          "expirationPeriod": "1081+",
+          "gracePeriod": "1081+"
+        },
+        "targetAudience": "PESSOA_NATURAL"
+      }
+    ],
+    "links": {
+      "self": "https://banking-openfinance-rico.xpi.com.br/open-banking/opendata-investments/v1/bank-fixed-incomes?page=1&page-size=25",
+      "next": "https://banking-openfinance-rico.xpi.com.br/open-banking/opendata-investments/v1/bank-fixed-incomes?page=2&page-size=25"
+    },
+    "meta": {
+      "totalRecords": 1468,
+      "totalPages": 59
+    }
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "family": "loans",
+  "technicalFamily": "opendata-loans_business-loans",
+  "institutionCode": "itau",
+  "institutionName": "Itaú Unibanco",
+  "endpoint": "https://api.itau/open-banking/opendata-loans/v1/business-loans",
+  "fetchedAt": "2026-12-05T17:46:16.000Z",
+  "payload": {
+    "data": [
+      {
+        "participant": {
+          "brand": "Itaú",
+          "name": "BANCO ITAU UNIBANCO S.A.",
+          "cnpjNumber": "60701190000104"
+        },
+        "type": "EMPRESTIMO_CHEQUE_ESPECIAL",
+        "fees": {
+          "services": [
+            {
+              "name": "TAR RENOV LIS PJ",
+              "code": "JRLIS",
+              "chargingTriggerInfo": "CONTRATACAO/RENOVACAO",
+              "prices": [
+                {
+                  "interval": "1_FAIXA",
+                  "value": "30.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.081500"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "value": "45.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.058600"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "value": "75.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.060800"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "value": "118.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.799100"
+                  }
+                }
+              ],
+              "maximum": {
+                "value": "118.00",
+                "currency": "BRL"
+              },
+              "minimum": {
+                "value": "1.18",
+                "currency": "BRL"
+              }
+            }
+          ]
+        },
+        "interestRates": [
+          {
+            "referentialRateIndexer": "PRE_FIXADO",
+            "rate": "0.000000",
+            "applications": [
+              {
+                "interval": "1_FAIXA",
+                "indexer": {
+                  "rate": "0.031600"
+                },
+                "customers": {
+                  "rate": "0.000300"
+                }
+              },
+              {
+                "interval": "2_FAIXA",
+                "indexer": {
+                  "rate": "0.076600"
+                },
+                "customers": {
+                  "rate": "0.022600"
+                }
+              },
+              {
+                "interval": "3_FAIXA",
+                "indexer": {
+                  "rate": "0.098600"
+                },
+                "customers": {
+                  "rate": "0.021100"
+                }
+              }
+            ],
+            "minimumRate": "0.002800",
+            "maximumRate": "0.156900"
+          },
+          {
+            "referentialRateIndexer": "FLUTUANTES_CDI",
+            "rate": "1.000000",
+            "applications": [
+              {
+                "interval": "1_FAIXA",
+                "indexer": {
+                  "rate": "0.001200"
+                },
+                "customers": {
+                  "rate": "0.125000"
+                }
+              },
+              {
+                "interval": "2_FAIXA",
+                "indexer": {
+                  "rate": "0.002000"
+                },
+                "customers": {
+                  "rate": "0.125000"
+                }
+              },
+              {
+                "interval": "3_FAIXA",
+                "indexer": {
+                  "rate": "0.002400"
+                },
+                "customers": {
+                  "rate": "0.375000"
+                }
+              }
+            ],
+            "minimumRate": "0.001200",
+            "maximumRate": "0.003500"
+          }
+        ],
+        "requiredWarranties": [
+          "OUTRAS_GARANTIAS_NAO_FIDEJUSSORIAS",
+          "SEGUROS_ASSEMELHADOS",
+          "GARANTIA_FIDEJUSSORIA"
+        ],
+        "termsConditions": "LIS - Cheque Especial - PJ Varejo: https://internet.itau.com.br/V1/EMP/PDF/Condicoes_Gerais_LIS.pdf LIS - Cheque Especial Adicional - PJ Varejo: https://internet.itau.com.br/V1/EMP/PDF/Condicoes_Gerais_LIS_Adicional.pdf ; Banco Itaú BBA: Condições de Contratação ; possuir conta corrente no banco ; Condições de Encerramento ; Não há restrições para encerramento do produto. ; Prazos Mínimo e Máximo ; IBBA: de 30 a 365 dias. Middle Market: prazo fixo de 30 dias. ; Condições de Atraso ; Produto não entra em atraso. Débito de encargos realizado automaticamente na conta"
+      },
+      {
+        "participant": {
+          "brand": "Itaú",
+          "name": "BANCO ITAU UNIBANCO S.A.",
+          "cnpjNumber": "60701190000104"
+        },
+        "type": "EMPRESTIMO_CONTA_GARANTIDA",
+        "fees": {
+          "services": [
+            {
+              "name": "TAR CX RESERVA CHQ > 30 DIAS",
+              "code": "JCCC3",
+              "chargingTriggerInfo": "CONTRATACAO",
+              "prices": [
+                {
+                  "interval": "1_FAIXA",
+                  "value": "20.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.076800"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "value": "60.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.061400"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "value": "120.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.035400"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "value": "165.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.826400"
+                  }
+                }
+              ],
+              "maximum": {
+                "value": "165.00",
+                "currency": "BRL"
+              },
+              "minimum": {
+                "value": "20.00",
+                "currency": "BRL"
+              }
+            },
+            {
+              "name": "TAR CONTA HOT MAIOR 30 DIAS",
+              "code": "JCCH3",
+              "chargingTriggerInfo": "CONTRATACAO/RENOVACAO",
+              "prices": [
+                {
+                  "interval": "1_FAIXA",
+                  "value": "82.50",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.015700"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "value": "165.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.984300"
+                  }
+                }
+              ],
+              "maximum": {
+                "value": "165.00",
+                "currency": "BRL"
+              },
+              "minimum": {
+                "value": "82.50",
+                "currency": "BRL"
+              }
+            },
+            {
+              "name": "TAR CX RESERVA MAIOR 30 DIAS",
+              "code": "JCCR3",
+              "chargingTriggerInfo": "CONTRATACAO/RENOVACAO",
+              "prices": [
+                {
+                  "interval": "1_FAIXA",
+                  "value": "24.60",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.081700"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "value": "72.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.069200"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "value": "120.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.069400"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "value": "165.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.779700"
+                  }
+                }
+              ],
+              "maximum": {
+                "value": "165.00",
+                "currency": "BRL"
+              },
+              "minimum": {
+                "value": "20.00",
+                "currency": "BRL"
+              }
+            }
+          ]
+        },
+        "interestRates": [
+          {
+            "referentialRateIndexer": "PRE_FIXADO",
+            "rate": "0.000000",
+            "applications": [
+              {
+                "interval": "1_FAIXA",
+                "indexer": {
+                  "rate": "0.023900"
+                },
+                "customers": {
+                  "rate": "0.079800"
+                }
+              },
+              {
+                "interval": "2_FAIXA",
+                "indexer": {
+                  "rate": "0.040800"
+                },
+                "customers": {
+                  "rate": "0.181000"
+                }
+              },
+              {
+                "interval": "3_FAIXA",
+                "indexer": {
+                  "rate": "0.059300"
+                },
+                "customers": {
+                  "rate": "0.348400"
+                }
+              }
+            ],
+            "minimumRate": "0.010700",
+            "maximumRate": "0.086900"
+          },
+          {
+            "referentialRateIndexer": "FLUTUANTES_CDI",
+            "rate": "1.000000",
+            "applications": [
+              {
+                "interval": "1_FAIXA",
+                "indexer": {
+                  "rate": "0.006000"
+                },
+                "customers": {
+                  "rate": "0.914600"
+                }
+              },
+              {
+                "interval": "2_FAIXA",
+                "indexer": {
+                  "rate": "0.019200"
+                },
+                "customers": {
+                  "rate": "0.068400"
+                }
+              },
+              {
+                "interval": "3_FAIXA",
+                "indexer": {
+                  "rate": "0.036700"
+                },
+                "customers": {
+                  "rate": "0.009700"
+                }
+              }
+            ],
+            "minimumRate": "0.000600",
+            "maximumRate": "0.065900"
+          }
+        ],
+        "requiredWarranties": [
+          "CESSAO_DIREITOS_CREDITORIOS",
+          "PENHOR",
+          "ALIENACAO_FIDUCIARIA"
+        ],
+        "termsConditions": "Itau Unibanco - PJ Varejo ; https://internet.itau.com.br/V1/EMP/PDF/Condicoes_Gerais_Caixa_Reserva_Aval.pdf ; https://internet.itau.com.br/V1/EMP/PDF/Condicoes_Gerais_Conta_Hot.pdf ; Itau BBA - PJ Atacado ; Condições de Contratação ; possuir conta corrente no banco ; Condições de Encerramento ; Não há restrições para encerramento do produto. Se houver saldo devedor em conta, passa a ser contabilizado atraso. ; Prazos Mínimo e Máximo ; IBBA: de 30 a 365 dias. Middle Market: prazo fixo de 30 dias. ; Condições de Atraso ; Cobrança de juros de mora e multa na conta corrente vinculada à conta garantida."
+      }
+    ],
+    "links": {},
+    "meta": {
+      "totalRecords": 4,
+      "totalPages": 1
+    }
+  }
+}

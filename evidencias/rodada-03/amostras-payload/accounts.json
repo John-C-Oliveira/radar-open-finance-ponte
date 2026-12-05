@@ -1,0 +1,376 @@
+{
+  "family": "accounts",
+  "technicalFamily": "opendata-accounts_personal-accounts",
+  "institutionCode": "santander",
+  "institutionName": "Santander",
+  "endpoint": "https://openbanking.api.santander.com.br/open-banking/opendata-accounts/v1/personal-accounts",
+  "fetchedAt": "2026-12-05T17:46:16.000Z",
+  "payload": {
+    "data": [
+      {
+        "participant": {
+          "brand": "Banco Santander",
+          "name": "BANCO SANTANDER S.A.",
+          "cnpjNumber": "90400888000142"
+        },
+        "type": "CONTA_DEPOSITO_A_VISTA",
+        "fees": {
+          "priorityServices": [
+            {
+              "name": "CHEQUE_ADMINISTRATIVO",
+              "code": "CHEQUE_ADMINISTRATIVO",
+              "chargingTriggerInfo": "Emissão de cheque administrativo",
+              "prices": [
+                {
+                  "interval": "2_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "1_FAIXA",
+                  "value": "44.40",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "1.000000"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                }
+              ],
+              "minimum": {
+                "value": "44.40",
+                "currency": "BRL"
+              },
+              "maximum": {
+                "value": "44.40",
+                "currency": "BRL"
+              }
+            },
+            {
+              "name": "CONTRA_ORDEM_REVOGACAO_E_OPOSICAO_OU_SUSTACAO_PAGAMENTO_CHEQUE",
+              "code": "SUSTACAO_REVOGACAO",
+              "chargingTriggerInfo": "Realização de contraordem (ou revogação) e oposição (ou sustação) ao pagamento de cheque, cobrada uma única vez, compreendidas as fases de solicitação provisória, de confirmação e de eventual anulação a pedido",
+              "prices": [
+                {
+                  "interval": "4_FAIXA",
+                  "value": "18.90",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.404700"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "value": "12.60",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.012000"
+                  }
+                },
+                {
+                  "interval": "1_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.568500"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "value": "9.45",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.014800"
+                  }
+                }
+              ],
+              "minimum": {
+                "value": "0.00",
+                "currency": "BRL"
+              },
+              "maximum": {
+                "value": "18.90",
+                "currency": "BRL"
+              }
+            },
+            {
+              "name": "EXCLUSAO_CADASTRO_EMITENTES_CHEQUES_SEM_FUNDO_CCF",
+              "code": "EXCLUSAO_CCF",
+              "chargingTriggerInfo": "Exclusão de registro de cheque do Cadastro de Emitentes de Cheques sem Fundos (CCF) por solicitação do cliente, cobrada por unidade excluída.",
+              "prices": [
+                {
+                  "interval": "2_FAIXA",
+                  "value": "28.29",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.001000"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "value": "67.90",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.953800"
+                  }
+                },
+                {
+                  "interval": "1_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.041400"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "value": "45.27",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.003700"
+                  }
+                }
+              ],
+              "minimum": {
+                "value": "0.00",
+                "currency": "BRL"
+              },
+              "maximum": {
+                "value": "67.90",
+                "currency": "BRL"
+              }
+            }
+          ]
+        },
+        "serviceBundles": [
+          {
+            "name": "PADRONIZADO DE SERVICOS IV",
+            "services": [
+              {
+                "code": "FOLHA_CHEQUE",
+                "chargingTriggerInfo": "Realização de transferência de recursos por meio de TED pela internet. Nas 'contas eletrônicas' não pode ser cobrada tarifa para este canal de entrega e/ou Realização de transferência de recursos por meio TED em terminal de autoatendimento ou mediante outras formas de atendimento eletrônico automatizado, sem intervenção humana. Nas 'contas eletrônicas' não pode ser cobrada tarifa para este canal de entrega.",
+                "eventLimitQuantity": "999999",
+                "freeEventQuantity": "20"
+              },
+              {
+                "code": "TRANSF_RECURSO_P, TRANSF_RECURSO_E",
+                "chargingTriggerInfo": "Realização de transferência de recursos entre contas na própria instituição em guichê de caixa ou mediante outras formas de atendimento pessoal, tais como atendimento telefônico realizado por atendente, além do número permitido gratuitamente por mês. Nas 'contas eletrônicas' não há gratuidade para este canal de entrega ou Realização de transferência de recursos entre contas na própria instituição em terminal de autoatendimento ou mediante outras formas de atendimento eletrônico automatizado, sem intervenção humana, inclusive internet, além do número permitido gratuitamente por mês. Nas 'contas eletrônicas' não pode ser cobrada tarifa para este canal de entrega.",
+                "eventLimitQuantity": "999999",
+                "freeEventQuantity": "8"
+              },
+              {
+                "code": "TED_ELETRONICO, TED_INTERNET, TED_PESSOAL",
+                "chargingTriggerInfo": "Realização de transferência de recursos por meio de DOC ou TED pela internet. Nas 'contas eletrônicas' não pode ser cobrada tarifa para este canal de entrega e/ou Realização de transferência de recursos por meio de DOC ou TED em terminal de autoatendimento ou mediante outras formas de atendimento eletrônico automatizado, sem intervenção humana. Nas 'contas eletrônicas' não pode ser cobrada tarifa para este canal de entrega.",
+                "eventLimitQuantity": "999999",
+                "freeEventQuantity": "3"
+              }
+            ],
+            "prices": [
+              {
+                "interval": "1_FAIXA",
+                "value": "0.00",
+                "currency": "BRL",
+                "customers": {
+                  "rate": "0.220300"
+                },
+                "monthlyFee": "0.00"
+              },
+              {
+                "interval": "4_FAIXA",
+                "value": "0.00",
+                "currency": "BRL",
+                "customers": {
+                  "rate": "0.692700"
+                },
+                "monthlyFee": "57.50"
+              },
+              {
+                "interval": "2_FAIXA",
+                "value": "0.00",
+                "currency": "BRL",
+                "customers": {
+                  "rate": "0.058300"
+                },
+                "monthlyFee": "19.08"
+              }
+            ],
+            "minimum": {
+              "value": "0.00",
+              "currency": "BRL"
+            },
+            "maximum": {
+              "value": "57.50",
+              "currency": "BRL"
+            }
+          },
+          {
+            "name": "PADRONIZADO DE SERVICOS II",
+            "services": [
+              {
+                "code": "FOLHA_CHEQUE",
+                "chargingTriggerInfo": "Realização de transferência de recursos por meio de TED pela internet. Nas 'contas eletrônicas' não pode ser cobrada tarifa para este canal de entrega e/ou Realização de transferência de recursos por meio TED em terminal de autoatendimento ou mediante outras formas de atendimento eletrônico automatizado, sem intervenção humana. Nas 'contas eletrônicas' não pode ser cobrada tarifa para este canal de entrega.",
+                "eventLimitQuantity": "999999",
+                "freeEventQuantity": "12"
+              },
+              {
+                "code": "TRANSF_RECURSO_P, TRANSF_RECURSO_E",
+                "chargingTriggerInfo": "Realização de transferência de recursos entre contas na própria instituição em guichê de caixa ou mediante outras formas de atendimento pessoal, tais como atendimento telefônico realizado por atendente, além do número permitido gratuitamente por mês. Nas 'contas eletrônicas' não há gratuidade para este canal de entrega ou Realização de transferência de recursos entre contas na própria instituição em terminal de autoatendimento ou mediante outras formas de atendimento eletrônico automatizado, sem intervenção humana, inclusive internet, além do número permitido gratuitamente por mês. Nas 'contas eletrônicas' não pode ser cobrada tarifa para este canal de entrega.",
+                "eventLimitQuantity": "999999",
+                "freeEventQuantity": "4"
+              },
+              {
+                "code": "SAQUE_CORRESPONDENTE, SAQUE_PESSOAL, SAQUE_TERMINAL",
+                "chargingTriggerInfo": "Saque em empresa que atua como correspondente no País de instituição financeira ou  saque em guichê de caixa além do número de saques permitidos gratuitamente por mês. Nas contas de depósitos cujos contratos prevejam utilizar exclusivamente meios eletrônicos ('contas eletrônicas') não há gratuidade para este canal de entrega ou saque em terminal de autoatendimento além do número de saques permitidos gratuitamente por mês. Nas 'contas eletrônicas' não pode ser cobrada tarifa para este canal de entrega.",
+                "eventLimitQuantity": "999999",
+                "freeEventQuantity": "8"
+              }
+            ],
+            "prices": [
+              {
+                "interval": "2_FAIXA",
+                "value": "0.00",
+                "currency": "BRL",
+                "customers": {
+                  "rate": "0.000000"
+                },
+                "monthlyFee": "8.40"
+              },
+              {
+                "interval": "1_FAIXA",
+                "value": "0.00",
+                "currency": "BRL",
+                "customers": {
+                  "rate": "0.247700"
+                },
+                "monthlyFee": "0.00"
+              },
+              {
+                "interval": "4_FAIXA",
+                "value": "0.00",
+                "currency": "BRL",
+                "customers": {
+                  "rate": "0.748900"
+                },
+                "monthlyFee": "28.95"
+              }
+            ],
+            "minimum": {
+              "value": "0.00",
+              "currency": "BRL"
+            },
+            "maximum": {
+              "value": "28.95",
+              "currency": "BRL"
+            }
+          },
+          {
+            "name": "PADRONIZADO DE SERVICOS I",
+            "services": [
+              {
+                "code": "TRANSF_RECURSO_P, TRANSF_RECURSO_E",
+                "chargingTriggerInfo": "Realização de transferência de recursos entre contas na própria instituição em guichê de caixa ou mediante outras formas de atendimento pessoal, tais como atendimento telefônico realizado por atendente, além do número permitido gratuitamente por mês. Nas 'contas eletrônicas' não há gratuidade para este canal de entrega ou Realização de transferência de recursos entre contas na própria instituição em terminal de autoatendimento ou mediante outras formas de atendimento eletrônico automatizado, sem intervenção humana, inclusive internet, além do número permitido gratuitamente por mês. Nas 'contas eletrônicas' não pode ser cobrada tarifa para este canal de entrega.",
+                "eventLimitQuantity": "999999",
+                "freeEventQuantity": "4"
+              },
+              {
+                "code": "FOLHA_CHEQUE",
+                "chargingTriggerInfo": "Realização de transferência de recursos por meio de TED pela internet. Nas 'contas eletrônicas' não pode ser cobrada tarifa para este canal de entrega e/ou Realização de transferência de recursos por meio TED em terminal de autoatendimento ou mediante outras formas de atendimento eletrônico automatizado, sem intervenção humana. Nas 'contas eletrônicas' não pode ser cobrada tarifa para este canal de entrega.",
+                "eventLimitQuantity": "999999",
+                "freeEventQuantity": "10"
+              },
+              {
+                "code": "SAQUE_CORRESPONDENTE, SAQUE_PESSOAL, SAQUE_TERMINAL",
+                "chargingTriggerInfo": "Saque em empresa que atua como correspondente no País de instituição financeira ou  saque em guichê de caixa além do número de saques permitidos gratuitamente por mês. Nas contas de depósitos cujos contratos prevejam utilizar exclusivamente meios eletrônicos ('contas eletrônicas') não há gratuidade para este canal de entrega ou saque em terminal de autoatendimento além do número de saques permitidos gratuitamente por mês. Nas 'contas eletrônicas' não pode ser cobrada tarifa para este canal de entrega.",
+                "eventLimitQuantity": "999999",
+                "freeEventQuantity": "8"
+              }
+            ],
+            "prices": [
+              {
+                "interval": "3_FAIXA",
+                "value": "0.00",
+                "currency": "BRL",
+                "customers": {
+                  "rate": "0.000100"
+                },
+                "monthlyFee": "8.43"
+              },
+              {
+                "interval": "1_FAIXA",
+                "value": "0.00",
+                "currency": "BRL",
+                "customers": {
+                  "rate": "0.025600"
+                },
+                "monthlyFee": "0.00"
+              },
+              {
+                "interval": "4_FAIXA",
+                "value": "0.00",
+                "currency": "BRL",
+                "customers": {
+                  "rate": "0.974300"
+                },
+                "monthlyFee": "16.85"
+              }
+            ],
+            "minimum": {
+              "value": "0.00",
+              "currency": "BRL"
+            },
+            "maximum": {
+              "value": "16.85",
+              "currency": "BRL"
+            }
+          }
+        ],
+        "openingClosingChannels": [
+          "CENTRAL_TELEFONICA",
+          "DEPENDENCIAS_PROPRIAS",
+          "INTERNET_BANKING"
+        ],
+        "transactionMethods": [
+          "MOVIMENTACAO_CHEQUE",
+          "MOVIMENTACAO_CARTAO",
+          "MOVIMENTACAO_ELETRONICA"
+        ],
+        "termsConditions": {
+          "minimumBalance": {
+            "value": "0.00",
+            "currency": "BRL"
+          },
+          "elegibilityCriteriaInfo": "Pessoa Fisica",
+          "closingProcessInfo": "O encerramento pode ser solicitado nos canais mencionados, mediante apuração automatica de valores pendentes referentes a saldo credor ou devedor, juros, IOF, tarifas e empréstimos e dívidas em atraso. O saldo credor remanescente ficará a sua disposição, onde pode optar por sacar ou realizar uma TED de mesma ou diferente titularidade. Os cheques que não foram utilizados e estiverem em seu poder devem ser obrigatoriamente devolvidos à agência ou destruídos. Caso isso não ocorra, ao assinar o Termo de Encerramento de Contas, será de sua responsabilidade a destruição. Quanto ao cartão, existe a opção de manter o cartão de crédito ou múltiplo com a função crédito com a mesma senha, tendo a função débito inutilizada."
+        },
+        "incomeRate": {
+          "savingAccount": "NA",
+          "prepaidPaymentAccount": "NA"
+        }
+      }
+    ],
+    "links": {
+      "self": "https://openbanking.api.santander.com.br/open-banking/opendata-accounts/v1/personal-accounts?page=1&page-size=25&brand=Banco Santander"
+    },
+    "meta": {
+      "totalPages": 1,
+      "totalRecords": 1
+    }
+  }
+}

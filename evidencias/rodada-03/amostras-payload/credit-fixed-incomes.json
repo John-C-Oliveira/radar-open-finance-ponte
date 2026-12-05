@@ -1,0 +1,121 @@
+{
+  "family": "credit-fixed-incomes",
+  "technicalFamily": "opendata-investments_credit-fixed-incomes",
+  "institutionCode": "xp",
+  "institutionName": "XP Investimentos",
+  "endpoint": "https://banking-openfinance.xpi.com.br/rico/open-banking/opendata-investments/v1/credit-fixed-incomes",
+  "fetchedAt": "2026-12-05T17:14:45.000Z",
+  "payload": {
+    "data": [
+      {
+        "participant": {
+          "brand": "rico",
+          "name": "Banco XP S.A. (Rico)",
+          "cnpjNumber": "02332886000104"
+        },
+        "investmentType": "CRI",
+        "custodyFee": {
+          "prices": [
+            {
+              "interval": "1_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            },
+            {
+              "interval": "2_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            },
+            {
+              "interval": "3_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            }
+          ],
+          "minimum": "0.000000",
+          "maximum": "0.000000"
+        },
+        "loadingRate": {
+          "prices": [
+            {
+              "interval": "1_FAIXA",
+              "value": "0.086503",
+              "operationRate": "0.717391"
+            },
+            {
+              "interval": "2_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            },
+            {
+              "interval": "3_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            }
+          ],
+          "minimum": "0.066280",
+          "maximum": "1.000000"
+        },
+        "targetAudience": "PESSOA_NATURAL"
+      },
+      {
+        "participant": {
+          "brand": "rico",
+          "name": "Banco XP S.A. (Rico)",
+          "cnpjNumber": "02332886000104"
+        },
+        "investmentType": "CRA",
+        "custodyFee": {
+          "prices": [
+            {
+              "interval": "1_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            },
+            {
+              "interval": "2_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            },
+            {
+              "interval": "3_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            }
+          ],
+          "minimum": "0.000000",
+          "maximum": "0.000000"
+        },
+        "loadingRate": {
+          "prices": [
+            {
+              "interval": "1_FAIXA",
+              "value": "0.083857",
+              "operationRate": "0.705882"
+            },
+            {
+              "interval": "2_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            },
+            {
+              "interval": "3_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            }
+          ],
+          "minimum": "0.077479",
+          "maximum": "1.000000"
+        },
+        "targetAudience": "PESSOA_NATURAL"
+      }
+    ],
+    "links": {
+      "self": "https://banking-openfinance-rico.xpi.com.br/open-banking/opendata-investments/v1/credit-fixed-incomes?page=1&page-size=25"
+    },
+    "meta": {
+      "totalRecords": 4,
+      "totalPages": 1
+    }
+  }
+}

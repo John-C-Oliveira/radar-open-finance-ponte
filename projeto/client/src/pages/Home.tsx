@@ -10,7 +10,6 @@ import {
   CircleDollarSign,
   Clock3,
   Database,
-  ExternalLink,
   Info,
   Landmark,
   LayoutDashboard,
@@ -27,14 +26,13 @@ import {
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
-  commercialLabelForFamily,
   getPhaseLabel,
   getVerticalLabel,
-  type Institution,
   type FinanceProduct,
   type Vertical,
 } from "@shared/openFinance";
 import { trpc } from "@/lib/trpc";
+import { annualizedCost, commercialAvailabilityLabel, commercialProductLabel, cn, exactUpdatedLabel, formatRange, formatUnit, formatValue, institutionsFromProducts, normalizeSearchText, pairProducts, technicalFamily, updatedLabel } from "@/lib/financeView";
 
 const LazyMiniBars = lazy(() => import("@/components/DeferredPanels").then(module => ({ default: module.MiniBars })));
 const LazyComparePanel = lazy(() => import("@/components/DeferredPanels").then(module => ({ default: module.ComparePanel })));
@@ -71,137 +69,6 @@ type AppProps = {
   onCategoryFilter: (value: string) => void;
   onSort: (value: SortKey) => void;
 };
-
-function cn(...classes: Array<string | false | null | undefined>) {
-  return classes.filter(Boolean).join(" ");
-}
-
-const institutionColors = ["#D7F06B", "#F39C35", "#8B5CF6", "#E11D48", "#F97316", "#0EA5E9", "#EAB308", "#EF4444", "#111827", "#2563EB", "#64748B"];
-
-function institutionsFromProducts(products: FinanceProduct[]): Institution[] {
-  const byCode = new Map<string, Institution>();
-  for (const product of products) {
-    if (byCode.has(product.institutionCode)) continue;
-    byCode.set(product.institutionCode, {
-      code: product.institutionCode,
-      name: product.institution,
-      shortName: product.institution.length > 18 ? `${product.institution.slice(0, 18)}…` : product.institution,
-      color: product.isSofisa ? "#D7F06B" : institutionColors[byCode.size % institutionColors.length],
-      isSofisa: product.isSofisa,
-    });
-  }
-  return [...byCode.values()].sort((a, b) => Number(b.isSofisa) - Number(a.isSofisa) || a.name.localeCompare(b.name, "pt-BR"));
-}
-
-function exactProductUpdatedLabel(date?: string) {
-  if (!date || new Date(date).getTime() <= 0) return "Data indisponível";
-  const formatted = new Intl.DateTimeFormat("pt-BR", {
-    dateStyle: "short",
-    timeStyle: "short",
-    timeZone: "America/Sao_Paulo",
-  }).format(new Date(date));
-  return `${formatted} · horário de Brasília`;
-}
- 
-function normalizeSearchText(value: string) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-}
-
-function technicalFamily(product: FinanceProduct) {
-  return product.detail.split(" · ")[0]?.toLowerCase() ?? "";
-}
-
-function commercialProductLabel(product: FinanceProduct) {
-  const family = technicalFamily(product);
-  if (family) return product.product.includes("—") || product.product.includes("Oferta")
-    ? product.product
-    : commercialLabelForFamily(family, product.category);
-  return product.product;
-}
-
-function commercialAvailabilityLabel(product: FinanceProduct) {
-  if (product.rateAvg === null || product.dataQuality === "missing" || product.dataQuality === "unavailable") return "Sem dado";
-  return product.source === "public-directory"
-    ? `Dados públicos · atualizado em ${exactProductUpdatedLabel(product.lastUpdated)}`
-    : `Dados de referência · atualizado em ${exactProductUpdatedLabel(product.lastUpdated)}`;
-}
-
-function formatUnit(product: FinanceProduct) {
-  if (product.unit === "—") return "Sem unidade";
-  return `${product.unit}${product.periodicity ? ` ${product.periodicity}` : ""}`;
-}
-
-function annualizedCost(product?: FinanceProduct) {
-  if (!product || product.unit !== "R$" || product.rateAvg === null) return null;
-  if (product.periodicity === "mensal") return product.rateAvg * 12;
-  if (product.periodicity === "anual") return product.rateAvg;
-  return null;
-}
-
-function pairProductsByCategoryAndUnit(leftProducts: FinanceProduct[], rightProducts: FinanceProduct[]) {
-  const groups = new Map<string, { left: FinanceProduct[]; right: FinanceProduct[] }>();
-  const add = (side: "left" | "right", product: FinanceProduct) => {
-    if (product.rateAvg === null || product.dataQuality === "missing" || product.dataQuality === "unavailable") return;
-    const key = `${product.category}|${product.unit}|${product.periodicity}`;
-    const group = groups.get(key) ?? { left: [], right: [] };
-    group[side].push(product);
-    groups.set(key, group);
-  };
-  leftProducts.forEach(product => add("left", product));
-  rightProducts.forEach(product => add("right", product));
-  return [...groups.values()].flatMap(group =>
-    group.left.slice(0, Math.min(group.left.length, group.right.length)).map((left, index) => ({
-      left,
-      right: group.right[index],
-    }))
-  );
-}
-
-function formatValue(value: number | null, unit: string) {
-  if (value === null || Number.isNaN(value)) return "—";
-  if (unit === "R$") {
-    return value === 0
-      ? "Grátis"
-      : value.toLocaleString("pt-BR", {
-          style: "currency",
-          currency: "BRL",
-          maximumFractionDigits: 2,
-        });
-  }
-  return value.toLocaleString("pt-BR", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  });
-}
-
-function formatRange(product: FinanceProduct) {
-  if (product.rateMin === null && product.rateMax === null) return "Não oferta";
-  if (product.rateMin === product.rateMax)
-    return formatValue(product.rateAvg, product.unit);
-  return `${formatValue(product.rateMin, product.unit)} — ${formatValue(product.rateMax, product.unit)}`;
-}
-
-function updatedLabel(date?: string) {
-  if (!date) return "aguardando sincronização";
-  const minutes = Math.max(
-    0,
-    Math.round((Date.now() - new Date(date).getTime()) / 60000)
-  );
-  if (minutes < 1) return "agora mesmo";
-  if (minutes === 1) return "há 1 min";
-  if (minutes < 60) return `há ${minutes} min`;
-  return `há ${Math.round(minutes / 60)}h`;
-}
-
-function exactUpdatedLabel(date?: string) {
-  if (!date || new Date(date).getTime() <= 0) return "Aguardando primeira sincronização";
-  const formatted = new Intl.DateTimeFormat("pt-BR", {
-    dateStyle: "short",
-    timeStyle: "short",
-    timeZone: "America/Sao_Paulo",
-  }).format(new Date(date));
-  return `${formatted} · horário de Brasília`;
-}
 
 function LogoMark() {
   return (
@@ -396,6 +263,7 @@ function OverviewPanel({
 > & { isLoading?: boolean }) {
   const availableInstitutions = institutionsFromProducts(products);
   const [visibleCount, setVisibleCount] = useState(50);
+  const [showAmounts, setShowAmounts] = useState(false);
   const filteredProducts = useMemo(() => {
     const query = normalizeSearchText(search);
     return [...products]
@@ -408,6 +276,7 @@ function OverviewPanel({
           categoryFilter === "Todas as categorias" ||
           product.category === categoryFilter
       )
+      .filter(product => showAmounts ? product.kind === "amount" : product.kind === "fee" || product.kind === "rate")
       .filter(
         product =>
           !query ||
@@ -430,7 +299,7 @@ function OverviewPanel({
             ? a.product.localeCompare(b.product, "pt-BR")
             : a.institution.localeCompare(b.institution, "pt-BR")
       );
-  }, [products, search, bankFilter, categoryFilter, sortKey]);
+  }, [products, search, bankFilter, categoryFilter, sortKey, showAmounts]);
   useEffect(() => setVisibleCount(50), [search, bankFilter, categoryFilter, sortKey, products]);
   const visibleProducts = filteredProducts.slice(0, visibleCount);
   const hasActiveFilters = Boolean(search.trim() || bankFilter !== "Todos os bancos" || categoryFilter !== "Todas as categorias");
@@ -489,6 +358,9 @@ function OverviewPanel({
             <option value="product">Ordenar: produto</option>
             <option value="rateAvg">Ordenar: taxa média</option>
           </select>
+          <button type="button" onClick={() => setShowAmounts(value => !value)} className="h-10 rounded-xl border border-[#dce5df] bg-[#fbfcfb] px-3 text-left text-xs font-bold text-[#506967]">
+            {showAmounts ? "Mostrando valores de operação" : "Mostrar valores de operação"}
+          </button>
         </div>
       </div>
       <div className="hidden overflow-x-auto md:block">
@@ -497,6 +369,7 @@ function OverviewPanel({
             <tr>
               <th className="table-head">Instituição</th>
               <th className="table-head">Produto / modalidade</th>
+              <th className="table-head">Tipo</th>
               <th className="table-head">Mínima</th>
               <th className="table-head">Média</th>
               <th className="table-head">Máxima</th>
@@ -506,7 +379,7 @@ function OverviewPanel({
           <tbody className="divide-y divide-[#edf1ee]">
             {isLoading ? Array.from({ length: 5 }, (_, index) => (
               <tr key={`loading-${index}`}>
-                {Array.from({ length: 6 }, (_, cell) => <td key={cell} className="px-5 py-5"><div className="h-4 animate-pulse rounded bg-[#edf2ed]" /></td>)}
+                {Array.from({ length: 7 }, (_, cell) => <td key={cell} className="px-5 py-5"><div className="h-4 animate-pulse rounded bg-[#edf2ed]" /></td>)}
               </tr>
             )) : visibleProducts.map((product, index) => (
               <tr
@@ -555,14 +428,15 @@ function OverviewPanel({
                     {product.category} · {formatUnit(product)}
                   </div>
                 </td>
+                <td className="table-cell text-xs font-bold text-[#58706c]">{product.kind === "amount" ? "Operação" : product.kind === "fee" ? "Tarifa" : "Taxa"}</td>
                 <td className="table-cell font-semibold tabular-nums text-[#667875]">
-                  {formatValue(product.rateMin, product.unit)}
+                  {product.kind === "amount" ? formatValue(product.amountMin, product.unit) : formatValue(product.rateMin, product.unit)}
                 </td>
                 <td className="table-cell font-extrabold tabular-nums text-[#102236]">
-                  {formatValue(product.rateAvg, product.unit)}
+                  {product.kind === "amount" ? "Sem média" : formatValue(product.rateAvg, product.unit)}
                 </td>
                 <td className="table-cell font-semibold tabular-nums text-[#667875]">
-                  {formatValue(product.rateMax, product.unit)}
+                  {product.kind === "amount" ? formatValue(product.amountMax, product.unit) : formatValue(product.rateMax, product.unit)}
                 </td>
                 <td className="table-cell max-w-[250px] text-xs leading-5 text-[#71837e]">
                   {commercialAvailabilityLabel(product)}
@@ -631,221 +505,6 @@ function OverviewPanel({
   );
 }
 
-function ComparisonValue({
-  left,
-  right,
-  side,
-  returnMode,
-}: {
-  left?: FinanceProduct;
-  right?: FinanceProduct;
-  side: "left" | "right";
-  returnMode: boolean;
-}) {
-  const current = side === "left" ? left : right;
-  if (!current || current.rateAvg === null || current.dataQuality === "missing" || current.dataQuality === "unavailable")
-    return (
-      <span className="text-sm font-semibold text-[#8c9998]">Sem dado</span>
-    );
-  const other = side === "left" ? right : left;
-  if (current.dataQuality === "illustrative" || other?.dataQuality === "illustrative") return <span className="text-sm font-extrabold text-[#6b7280]">{formatValue(current.rateAvg, current.unit)} {formatUnit(current)} · Ilustrativo</span>;
-  if (!other || other.rateAvg === null || other.dataQuality === "missing" || other.dataQuality === "unavailable")
-    return (
-      <span className="text-sm font-extrabold text-[#6b7280]">
-        {formatValue(current.rateAvg, current.unit)} {formatUnit(current)}
-      </span>
-    );
-  const lowerIsBetter = !(returnMode && current.periodicity.includes("CDI"));
-  const equal = current.rateAvg === other.rateAvg;
-  const better = lowerIsBetter
-    ? current.rateAvg < other.rateAvg
-    : current.rateAvg > other.rateAvg;
-  const tone = equal ? "neutral" : better ? "good" : "bad";
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-extrabold tabular-nums",
-        tone === "good" && "bg-[#dcfce7] text-[#15803d]",
-        tone === "bad" && "bg-[#fee2e2] text-[#b91c1c]",
-        tone === "neutral" && "bg-[#eef1f0] text-[#687775]"
-      )}
-    >
-      {formatValue(current.rateAvg, current.unit)}{" "}
-      <span className="text-[10px] font-bold uppercase tracking-wide opacity-70">
-        {formatUnit(current)}
-      </span>
-      {current.isOutlier ? <span title="Valor atípico: mediana usada"><Info size={12} aria-label="Valor atípico" /></span> : null}
-    </span>
-  );
-}
-
-function ComparePanel({
-  products,
-  vertical,
-  competitor,
-  competitorSearch,
-  returnMode,
-  onCompetitorSearch,
-  onReturnMode,
-}: Pick<
-  AppProps,
-  | "products"
-  | "vertical"
-  | "competitor"
-  | "competitorSearch"
-  | "returnMode"
-  | "onCompetitorSearch"
-  | "onReturnMode"
->) {
-  const availableInstitutions = institutionsFromProducts(products);
-  const competitorInstitution =
-    availableInstitutions.find(item => item.code === competitor) ?? availableInstitutions.find(item => !item.isSofisa);
-  const sofisaProducts = products.filter(
-    product => product.institutionCode === "sofisa"
-  );
-  const competitorProducts = products.filter(
-    product => product.institutionCode === competitor
-  );
-  const rows = pairProductsByCategoryAndUnit(sofisaProducts, competitorProducts);
-  const advantages = rows.filter(({ left, right }) => {
-    if (!right || left.rateAvg === null || right.rateAvg === null || left.dataQuality === "missing" || right.dataQuality === "missing" || left.dataQuality === "illustrative" || right.dataQuality === "illustrative") return false;
-    const lowerIsBetter = !(returnMode && left.periodicity.includes("CDI"));
-    return lowerIsBetter
-      ? left.rateAvg < right.rateAvg
-      : left.rateAvg > right.rateAvg;
-  }).length;
-
-  const chooseCompetitor = (value: string) => {
-    const normalized = normalizeSearchText(value);
-    const found = availableInstitutions.find(
-      item =>
-        !item.isSofisa &&
-        [item.name, item.shortName, item.code].some(
-          label =>
-            normalizeSearchText(label) === normalized ||
-            normalizeSearchText(label).includes(normalized)
-        )
-    );
-    onCompetitorSearch(value, found?.code);
-  };
-
-  return (
-    <div className="mt-5">
-      <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-[#dce5df] bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#eef4e9] text-[#16803d]">
-            <Landmark size={18} />
-          </div>
-          <div>
-            <div className="text-xs font-bold uppercase tracking-[0.12em] text-[#8a9b97]">
-              Coluna fixa
-            </div>
-            <div className="mt-1 font-extrabold text-[#102236]">
-              Banco Sofisa{" "}
-              <span className="ml-1 rounded-full bg-[#d7f06b] px-2 py-0.5 text-[9px] uppercase tracking-wide text-[#415320]">
-                Meu banco
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <div className="relative">
-            <select
-              value={competitor}
-              aria-label="Selecionar banco concorrente"
-              onChange={event => {
-                const bank = availableInstitutions.find(item => item.code === event.target.value);
-                if (bank) chooseCompetitor(bank.name);
-              }}
-              className="h-10 w-full appearance-auto rounded-xl border border-[#b9cbc3] bg-[#fbfcfb] px-3 pr-8 text-sm font-semibold text-[#102236] outline-none focus:border-[#6d8f3f] focus:ring-2 focus:ring-[#d7f06b]/50 sm:w-[240px]"
-            >
-              {availableInstitutions.filter(bank => !bank.isSofisa).map(bank => (
-                <option key={bank.code} value={bank.code}>{bank.name}</option>
-              ))}
-            </select>
-          </div>
-          {vertical === "investimentos" ? (
-            <label className="flex h-10 items-center gap-2 rounded-xl border border-[#dce5df] bg-[#fbfcfb] px-3 text-xs font-bold text-[#506967]">
-              <input
-                type="checkbox"
-                checked={returnMode}
-                onChange={event => onReturnMode(event.target.checked)}
-                className="accent-[#102236]"
-              />{" "}
-              Rentabilidade: maior = verde
-            </label>
-          ) : null}
-        </div>
-      </div>
-
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="text-xs text-[#71837e]">
-          Comparando condições pareadas por categoria, modalidade, unidade e periodicidade, não pelo nome técnico. {" "}
-          <button type="button" className="ml-1 inline-flex items-center gap-1 text-sm font-bold text-[#315bb5] hover:underline">
-            Como ler <ExternalLink size={11} />
-          </button>
-          <span className="ml-2 font-semibold text-[#506967]">Para taxas e tarifas, menor é melhor.</span>
-        </div>
-        <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-wide text-[#71837e]">
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#16a34a]" /> melhor
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#dc2626]" /> mais alto
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#9ca3af]" /> neutro
-          </span>
-        </div>
-      </div>
-
-      <div className="overflow-hidden rounded-2xl border border-[#dce5df] bg-white shadow-[0_10px_28px_rgba(16,34,54,0.04)]">
-        {rows.length ? rows.map(({ left, right }, index) => (
-          <div key={`${left.id}-${index}`} className="border-b border-[#edf1ee] p-4 last:border-0 md:p-5">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <div>
-                <div className="text-sm font-extrabold text-[#243b4d]">{left.category} · {formatUnit(left)}</div>
-                <div className="mt-1 text-xs text-[#879792]">Modalidade pareada entre os dois bancos</div>
-              </div>
-              <span className="rounded-full bg-[#f1f3f2] px-2 py-1 text-[10px] font-bold text-[#71837e]">mesma categoria/modalidade</span>
-            </div>
-            <div className="grid gap-3 md:grid-cols-2">
-              <div className="rounded-xl border border-[#d7e5bd] bg-[#fbfce9] p-4">
-                <div className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#66752a]">Banco Sofisa · esquerda</div>
-                <div className="mt-2 text-xs font-bold text-[#243b4d]">{commercialProductLabel(left)}</div>
-                <div className="mt-3"><ComparisonValue left={left} right={right} side="left" returnMode={returnMode} /></div>
-                <div className="mt-3 text-[10px] font-semibold text-[#71837e]">Atualizado em {exactProductUpdatedLabel(left.lastUpdated)}</div>
-                <div className="mt-2 text-[10px] font-semibold text-[#71837e]">Custo anual estimado: {annualizedCost(left) === null ? "Sem dado" : formatValue(annualizedCost(left), "R$")}</div>
-                <div className="mt-2 text-[10px] leading-4 text-[#879792]">Condições públicas de referência (Open Finance Brasil); podem não refletir ofertas personalizadas.</div>
-              </div>
-              <div className="rounded-xl border border-[#dce5df] bg-[#f8fbf8] p-4">
-                <div className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#506967]">{competitorInstitution?.shortName ?? "Concorrente"} · direita</div>
-                <div className="mt-2 text-xs font-bold text-[#243b4d]">{commercialProductLabel(right)}</div>
-                <div className="mt-3"><ComparisonValue left={left} right={right} side="right" returnMode={returnMode} /></div>
-                <div className="mt-3 text-[10px] font-semibold text-[#71837e]">Atualizado em {exactProductUpdatedLabel(right.lastUpdated)}</div>
-                <div className="mt-2 text-[10px] font-semibold text-[#71837e]">Custo anual estimado: {annualizedCost(right) === null ? "Sem dado" : formatValue(annualizedCost(right), "R$")}</div>
-                <div className="mt-2 text-[10px] leading-4 text-[#879792]">Condições públicas de referência (Open Finance Brasil); podem não refletir ofertas personalizadas.</div>
-              </div>
-            </div>
-          </div>
-        )) : (
-          <div className="p-8 text-center text-sm font-semibold text-[#71837e]">Nenhuma categoria/modalidade possui taxa válida nos dois bancos selecionados.</div>
-        )}
-        <div className="flex flex-col gap-3 border-t border-[#e6ece8] bg-[#fbfcfb] px-5 py-4 text-xs text-[#71837e] sm:flex-row sm:items-center sm:justify-between">
-          <span>
-            <strong className="text-[#102236]">{advantages}</strong> de{" "}
-            {rows.length} modalidades favorecem o Sofisa nesta leitura.
-          </span>
-          <span className="inline-flex items-center gap-1 font-semibold">
-            <ShieldCheck size={14} className="text-[#16803d]" /> regra aplicada
-            automaticamente
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function Home() {
   const [vertical, setVertical] = useState<Vertical>("conta");
   const [view, setView] = useState<ViewMode>("overview");
@@ -853,8 +512,8 @@ export default function Home() {
   const [bankFilter, setBankFilter] = useState("Todos os bancos");
   const [categoryFilter, setCategoryFilter] = useState("Todas as categorias");
   const [sortKey, setSortKey] = useState<SortKey>("institution");
-  const [competitor, setCompetitor] = useState("nubank");
-  const [competitorSearch, setCompetitorSearch] = useState("Nubank");
+  const [competitor, setCompetitor] = useState("");
+  const [competitorSearch, setCompetitorSearch] = useState("");
   const [returnMode, setReturnMode] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
@@ -894,14 +553,16 @@ export default function Home() {
   const meta = snapshotQuery.data?.meta;
   const availableInstitutions = institutionsFromProducts(products);
   useEffect(() => {
-    if (!availableInstitutions.some(item => item.code === competitor)) {
-      const next = availableInstitutions.find(item => !item.isSofisa);
-      if (next) {
-        setCompetitor(next.code);
-        setCompetitorSearch(next.name);
-      }
+    const sofisa = products.filter(product => product.institutionCode === "sofisa");
+    const next = availableInstitutions
+      .filter(item => !item.isSofisa)
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"))
+      .find(item => pairProducts(sofisa, products.filter(product => product.institutionCode === item.code)).length > 0);
+    if ((!competitor || !availableInstitutions.some(item => item.code === competitor)) && next) {
+      setCompetitor(next.code);
+      setCompetitorSearch(next.name);
     }
-  }, [products, competitor]);
+  }, [products, competitor, availableInstitutions]);
   const categories = Array.from(
     new Set(products.map(product => product.category))
   );
@@ -913,8 +574,12 @@ export default function Home() {
   const competitorProducts = products.filter(
     product => product.institutionCode === competitor
   );
-  const comparisonRows = pairProductsByCategoryAndUnit(sofisaProducts, competitorProducts);
-  const focusProduct = sofisaProducts.find(product => vertical === "conta" ? product.unit === "R$" : product.category.toLowerCase().includes("invest")) ?? sofisaProducts[0];
+  const comparisonRows = pairProducts(sofisaProducts, competitorProducts);
+  const focusProduct = vertical === "conta"
+    ? sofisaProducts.find(product => product.kind === "fee" && product.category === "Conta" && product.periodicity === "Mensal" && /manuten|mensalidade/i.test(`${product.product} ${product.detail ?? ""}`))
+      ?? sofisaProducts.find(product => product.kind === "fee" && product.category === "Conta")
+      ?? sofisaProducts[0]
+    : sofisaProducts.find(product => product.kind === "rate") ?? sofisaProducts[0];
   const advantages = comparisonRows.filter(({ left, right }) => {
     if (left.rateAvg === null || right.rateAvg === null || left.dataQuality === "missing" || right.dataQuality === "missing" || left.dataQuality === "illustrative" || right.dataQuality === "illustrative") return false;
     const lowerIsBetter = !(returnMode && left.periodicity.includes("CDI"));
@@ -1147,7 +812,7 @@ export default function Home() {
                     <ArrowUpRight size={15} className="text-[#16803d]" />
                   </div>
                   <div className="mt-6 text-3xl font-black text-[#102236]">
-                    {focusProduct ? formatValue(focusProduct.rateAvg, focusProduct.unit) : "Sem dado"}
+                    {focusProduct && focusProduct.kind !== "amount" ? formatValue(focusProduct.rateAvg, focusProduct.unit) : "Sem dado"}
                   </div>
                   <div className="mt-1 text-xs font-semibold text-[#71837e]">
                     {focusProduct ? commercialProductLabel(focusProduct) : "Produto ainda não disponível"}

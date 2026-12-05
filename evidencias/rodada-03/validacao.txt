@@ -1,0 +1,23 @@
+Rodada 03 — validação técnica
+Data: 05/12/2026
+
+$ pnpm check
+PASS — tsc --noEmit
+
+$ pnpm test
+PASS — 3 arquivos de teste, 12 testes aprovados.
+Observação não bloqueante: o teste de plataforma imprime o aviso esperado "Session payload missing required fields".
+
+$ pnpm build
+PASS — Vite transformou 1709 módulos; build do servidor concluído.
+Aviso existente: script /api/platform/config.js sem type="module".
+Bundle principal: 445,99 kB; gzip 136,85 kB.
+
+API pública pós-publicação:
+- conta: HTTP 200, resposta JSON salva em api-json/conta.json
+- investimentos: HTTP 200, resposta JSON salva em api-json/investimentos.json
+- snapshots observados: conta 690001 e investimentos 690002, 2026-12-05T21:26:01Z
+
+Playwright único: 13 PNGs em prints/; desktop 1440x900 e mobile 390x844; console-errors.txt: nenhum erro de console capturado.
+
+Lighthouse: ver lighthouse.md.

@@ -1,0 +1,18 @@
+{
+  "family": "variable-incomes",
+  "technicalFamily": "opendata-investments_variable-incomes",
+  "institutionCode": "xp",
+  "institutionName": "XP Investimentos",
+  "endpoint": "https://banking-openfinance.xpi.com.br/open-banking/opendata-investments/v1/variable-incomes",
+  "fetchedAt": "2026-12-05T17:14:45.000Z",
+  "payload": {
+    "data": [],
+    "links": {
+      "self": "https://banking-openfinance.xpi.com.br/openbanking-variableincome/api/v1/variable-incomes"
+    },
+    "meta": {
+      "totalRecords": 0,
+      "totalPages": 0
+    }
+  }
+}
