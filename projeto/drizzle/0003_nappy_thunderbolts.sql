@@ -1,0 +1,1 @@
+ALTER TABLE `openfinance_payloads` MODIFY COLUMN `payload` mediumtext;

@@ -1,0 +1,14 @@
+- RODADA: 01
+- LINK PUBLICADO: https://radaropen-bh28njkw.manus.space (não alterado nesta rodada)
+- COMMIT DO PROJETO: 7620712 (último commit verificado antes desta rodada)
+- ITENS:
+  - B1 — FEITO: foi possível gravar arquivos de texto na ponte privada.
+  - B2 — FEITO: foi possível gravar o PNG `evidencias/rodada-01/teste-escrita.png`.
+  - B3 — FEITO: o código-fonte foi copiado para `projeto/`, sem node_modules, dist, .git, .env, .manus-logs ou logs.
+  - C1 — FEITO: `shared/openFinance.ts` e `client/src/pages/Home.tsx`; commit `3de788d`; fallback marcado como `illustrative`, alerta role=alert, selo Ilustrativo e comparação sem classificação.
+  - C2 — PARCIAL: commit `77a78cb` registra a pendência; somente NotFound está lazy no projeto; Análise conjunta e Pulso do mercado ainda não foram separados em chunks.
+  - C3 — FEITO: `client/index.html` e `client/public/og-radar-open-finance.png`; commit `9a86f0e`; PNG 1200x630 e URL absoluta nas meta tags.
+  - C4 — FEITO: `.gitignore`; commit `7620712`; `.manus-logs/` foi incluído e não aparece no código copiado para `projeto/`.
+  - D — FEITO: respostas atuais salvas em `evidencias/rodada-01/api-json/conta.json` e `investimentos.json`.
+- EVIDÊNCIAS: `evidencias/rodada-01/api-json/conta.json`, `evidencias/rodada-01/api-json/investimentos.json`, `evidencias/rodada-01/teste-escrita.png`, `projeto/`.
+- DÚVIDAS/BLOQUEIOS: code-splitting de Análise conjunta e Pulso do mercado permanece parcial; nenhuma alteração foi feita no código do site nesta rodada.

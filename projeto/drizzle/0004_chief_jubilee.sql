@@ -1,0 +1,1 @@
+ALTER TABLE `market_snapshots` MODIFY COLUMN `payload` mediumtext NOT NULL;

@@ -1,0 +1,1392 @@
+{
+  "retrievedAt": "2026-12-04T04:48:49.868524+00:00",
+  "source": "https://data.directory.openbankingbrasil.org.br/participants",
+  "institutions": [
+    {
+      "organisationName": "SANTANDER CCVM S.A.",
+      "registrationNumber": "51014223000149",
+      "organisationId": "9f1959f0-5fa8-54c7-a978-329994ffe3bd",
+      "endpoints": [
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://ccvm.api.santander.com.br/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://ccvm.api.santander.com.br/open-banking/opendata-investments/v1/treasure-titles"
+        }
+      ]
+    },
+    {
+      "organisationName": "BCO BRADESCO FINANC. S.A.",
+      "registrationNumber": "07207996000150",
+      "organisationId": "21d26a33-f1bc-5a9e-956c-0bfe048608da",
+      "endpoints": [
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_personal-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco_financiamentos/open-banking/opendata-financings/v1/personal-financings"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco_financiamentos/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_business-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco_financiamentos/open-banking/opendata-financings/v1/business-financings"
+        }
+      ]
+    },
+    {
+      "organisationName": "Santander CTVM S.A.",
+      "registrationNumber": "29162769000198",
+      "organisationId": "2ef309cb-7e91-44c5-a426-554fb972a9c2",
+      "endpoints": [
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://toro.api.santander.com.br/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://toro.api.santander.com.br/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://toro.api.santander.com.br/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://toro.api.santander.com.br/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://toro.api.santander.com.br/open-banking/opendata-investments/v1/treasure-titles"
+        }
+      ]
+    },
+    {
+      "organisationName": "BCO SANTANDER (BRASIL) S.A.",
+      "registrationNumber": "90400888000142",
+      "organisationId": "b8d20b1b-e8a7-5099-8174-05ea48bcb566",
+      "endpoints": [
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_personal-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://openbanking.api.santander.com.br/open-banking/opendata-unarranged/v1/personal-unarranged-account-overdraft"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://openbanking.api.santander.com.br/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://openbanking.api.santander.com.br/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://openbanking.api.santander.com.br/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_personal-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://openbanking.api.santander.com.br/open-banking/opendata-financings/v1/personal-financings"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://openbanking.api.santander.com.br/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://openbanking.api.santander.com.br/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_business-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://openbanking.api.santander.com.br/open-banking/opendata-loans/v1/business-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_business-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://openbanking.api.santander.com.br/open-banking/opendata-financings/v1/business-financings"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_business-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://openbanking.api.santander.com.br/open-banking/opendata-accounts/v1/business-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_business-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://openbanking.api.santander.com.br/open-banking/opendata-unarranged/v1/business-unarranged-account-overdraft"
+        }
+      ]
+    },
+    {
+      "organisationName": "BANCO DO BRASIL S.A.",
+      "registrationNumber": "00000000000191",
+      "organisationId": "9415f224-9f58-56b5-af4c-085b4438e4eb",
+      "endpoints": [
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-investments/v1/treasure-titles"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_personal-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-financings/v1/personal-financings"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_business-credit-cards",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-creditcards/v1/business-credit-cards"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_business-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/business-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_personal-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-unarranged/v1/personal-unarranged-account-overdraft"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_business-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-financings/v1/business-financings"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_business-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-accounts/v1/business-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_business-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://opendata.api.bb.com.br/open-banking/opendata-unarranged/v1/business-unarranged-account-overdraft"
+        }
+      ]
+    },
+    {
+      "organisationName": "BANCO BRADESCO SA",
+      "registrationNumber": "60746948000112",
+      "organisationId": "a72a6d4f-79be-5362-afb6-f8d9c9c39cf5",
+      "endpoints": [
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_business-accounts",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco/open-banking/opendata-accounts/v1/business-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_business-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco/open-banking/opendata-unarranged/v1/business-unarranged-account-overdraft"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/next/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/next/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/next/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/next/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/next/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_personal-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco/open-banking/opendata-financings/v1/personal-financings"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_business-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco/open-banking/opendata-loans/v1/business-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_business-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco/open-banking/opendata-financings/v1/business-financings"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_business-credit-cards",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco/open-banking/opendata-creditcards/v1/business-credit-cards"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_personal-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.bradesco.com/bradesco/open-banking/opendata-unarranged/v1/personal-unarranged-account-overdraft"
+        }
+      ]
+    },
+    {
+      "organisationName": "BANCO XP S.A.",
+      "registrationNumber": "33264668000103",
+      "organisationId": "79717d71-0cf4-58f6-b2d0-370d5404d383",
+      "endpoints": [
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/open-banking/opendata-investments/v1/treasure-titles"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/rico/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/rico/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/rico/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/rico/open-banking/opendata-investments/v1/treasure-titles"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/rico/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/rico/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/rico/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/rico/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-empresas.xpi.com.br/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-empresas.xpi.com.br/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-empresas.xpi.com.br/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-empresas.xpi.com.br/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-azimutbrasil.xpi.com.br/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-azimutbrasil.xpi.com.br/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-azimutbrasil.xpi.com.br/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-azimutbrasil.xpi.com.br/open-banking/opendata-investments/v1/treasure-titles"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-azimutbrasil.xpi.com.br/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance-azimutbrasil.xpi.com.br/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance-azimutbrasil.xpi.com.br/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance-azimutbrasil.xpi.com.br/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/clear/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/clear/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/clear/open-banking/opendata-investments/v1/treasure-titles"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/clear/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/clear/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/clear/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/clear/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/clear/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/modal/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/modal/open-banking/opendata-investments/v1/treasure-titles"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/modal/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/modal/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/modal/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/modal/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/modal/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance.xpi.com.br/modal/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-montebravo.xpi.com.br/open-banking/opendata-investments/v1/treasure-titles"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-montebravo.xpi.com.br/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-montebravo.xpi.com.br/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-montebravo.xpi.com.br/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-montebravo.xpi.com.br/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance-montebravo.xpi.com.br/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance-montebravo.xpi.com.br/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance-montebravo.xpi.com.br/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-whg.xpi.com.br/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-whg.xpi.com.br/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-whg.xpi.com.br/open-banking/opendata-investments/v1/treasure-titles"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-whg.xpi.com.br/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://banking-openfinance-whg.xpi.com.br/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance-whg.xpi.com.br/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance-whg.xpi.com.br/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.0.1",
+          "status": "Active",
+          "url": "https://banking-openfinance-whg.xpi.com.br/open-banking/opendata-accounts/v1/personal-accounts"
+        }
+      ]
+    },
+    {
+      "organisationName": "BCO SOFISA S.A.",
+      "registrationNumber": "60889128000180",
+      "organisationId": "bb3b0993-554d-5ea4-91ee-13af4ffe988d",
+      "endpoints": [
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://authorization.openapi.sofisa.com.br/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_business-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://authorization.openapi.sofisa.com.br/open-banking/opendata-loans/v1/business-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_business-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://authorization.openapi.sofisa.com.br/open-banking/opendata-financings/v1/business-financings"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://authorization.openapi.sofisa.com.br/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://authorization.openapi.sofisa.com.br/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_personal-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://authorization.openapi.sofisa.com.br/open-banking/opendata-unarranged/v1/personal-unarranged-account-overdraft"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_business-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://authorization.openapi.sofisa.com.br/open-banking/opendata-accounts/v1/business-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_business-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://authorization.openapi.sofisa.com.br/open-banking/opendata-unarranged/v1/business-unarranged-account-overdraft"
+        }
+      ]
+    },
+    {
+      "organisationName": "CAIXA ECONOMICA FEDERAL",
+      "registrationNumber": "00360305000104",
+      "organisationId": "c160a6f5-e5df-5067-9e97-ec6fba62fd87",
+      "endpoints": [
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_business-credit-cards",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-creditcards/v1/business-credit-cards"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_business-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-loans/v1/business-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_business-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-unarranged/v1/business-unarranged-account-overdraft"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_personal-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-unarranged/v1/personal-unarranged-account-overdraft"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_business-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-accounts/v1/business-accounts"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_business-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-financings/v1/business-financings"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_personal-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-financings/v1/personal-financings"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-investments/v1/treasure-titles"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.caixa.gov.br/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        }
+      ]
+    },
+    {
+      "organisationName": "ITAU UNIBANCO S.A.",
+      "registrationNumber": "60701190000104",
+      "organisationId": "9c721898-9ce0-50f1-bf85-05075557850b",
+      "endpoints": [
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_personal-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-unarranged/v1/personal-unarranged-account-overdraft"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_business-credit-cards",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-creditcards/v1/business-credit-cards"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_business-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-loans/v1/business-loans"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-investments/v1/treasure-titles"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_personal-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-financings/v1/personal-financings"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_business-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-unarranged/v1/business-unarranged-account-overdraft"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_business-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-financings/v1/business-financings"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_business-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.itau/open-banking/opendata-accounts/v1/business-accounts"
+        }
+      ]
+    },
+    {
+      "organisationName": "BANCO BTG PACTUAL S.A.",
+      "registrationNumber": "30306294000145",
+      "organisationId": "0bd0b05e-ce18-5105-bbe9-ddf16a79eff9",
+      "endpoints": [
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_business-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgmaisbusiness.openbanking.btgpactual.com/open-banking/opendata-accounts/v1/business-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_business-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgmaisbusiness.openbanking.btgpactual.com/open-banking/opendata-loans/v1/business-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgmais.openbanking.btgpactual.com/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgmais.openbanking.btgpactual.com/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgmais.openbanking.btgpactual.com/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgmais.openbanking.btgpactual.com/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgmais.openbanking.btgpactual.com/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgmais.openbanking.btgpactual.com/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgmais.openbanking.btgpactual.com/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgpactualdigital.openbanking.btgpactual.com/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_business-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgpactualdigital.openbanking.btgpactual.com/open-banking/opendata-accounts/v1/business-accounts"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgpactualdigital.openbanking.btgpactual.com/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgpactualdigital.openbanking.btgpactual.com/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgpactualdigital.openbanking.btgpactual.com/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgpactualdigital.openbanking.btgpactual.com/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgpactualdigital.openbanking.btgpactual.com/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_business-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgpactualdigital.openbanking.btgpactual.com/open-banking/opendata-loans/v1/business-loans"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://btgpactualdigital.openbanking.btgpactual.com/open-banking/opendata-investments/v1/treasure-titles"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_business-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://necton.openbanking.btgpactual.com/open-banking/opendata-accounts/v1/business-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://necton.openbanking.btgpactual.com/open-banking/opendata-accounts/v1/personal-accounts"
+        }
+      ]
+    },
+    {
+      "organisationName": "BANCO INTER",
+      "registrationNumber": "00416968000101",
+      "organisationId": "31ee4f72-8769-5136-83e4-03f2dd4c935e",
+      "endpoints": [
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_personal-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-unarranged/v1/personal-unarranged-account-overdraft"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_personal-credit-cards",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-creditcards/v1/personal-credit-cards"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_personal-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-loans/v1/personal-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_personal-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-accounts/v1/personal-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_personal-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-financings/v1/personal-financings"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_variable-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-investments/v1/variable-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_funds",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-investments/v1/funds"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_credit-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-investments/v1/credit-fixed-incomes"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_treasure-titles",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-investments/v1/treasure-titles"
+        },
+        {
+          "phase": "fase4a",
+          "family": "opendata-investments_bank-fixed-incomes",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-investments/v1/bank-fixed-incomes"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-loans_business-loans",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-loans/v1/business-loans"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-financings_business-financings",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-financings/v1/business-financings"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-accounts_business-accounts",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-accounts/v1/business-accounts"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-creditcards_business-credit-cards",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-creditcards/v1/business-credit-cards"
+        },
+        {
+          "phase": "fase1",
+          "family": "opendata-unarranged_business-unarranged-account-overdraft",
+          "version": "1.1.0",
+          "status": "Active",
+          "url": "https://api.openbanking.bancointer.com.br/open-banking/opendata-unarranged/v1/business-unarranged-account-overdraft"
+        }
+      ]
+    }
+  ]
+}
