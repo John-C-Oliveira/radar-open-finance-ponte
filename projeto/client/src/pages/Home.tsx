@@ -24,7 +24,7 @@ import {
   WalletCards,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   commercialLabelForFamily,
@@ -35,6 +35,9 @@ import {
   type Vertical,
 } from "@shared/openFinance";
 import { trpc } from "@/lib/trpc";
+
+const LazyMiniBars = lazy(() => import("@/components/DeferredPanels").then(module => ({ default: module.MiniBars })));
+const LazyComparePanel = lazy(() => import("@/components/DeferredPanels").then(module => ({ default: module.ComparePanel })));
 
 type ViewMode = "overview" | "compare";
 type SortKey = "institution" | "product" | "rateAvg";
@@ -271,78 +274,22 @@ function StatCard({
   );
 }
 
-function MiniBars({
-  products,
-  vertical,
-  isLoading = false,
-}: {
-  products: FinanceProduct[];
-  vertical: Vertical;
-  isLoading?: boolean;
-}) {
-  if (isLoading) return <div className="mt-5 h-44 animate-pulse rounded-xl border border-[#e3ebe4] bg-[#edf2ed]" aria-label="Carregando gráfico" />;
-  const availableInstitutions = institutionsFromProducts(products);
-  const metricLabel = vertical === "investimentos" ? "% do CDI mediano" : "valor mediano do snapshot";
-  return (
-    <div className="mt-5 rounded-xl border border-[#e3ebe4] bg-[#fbfdfb] p-3">
-      <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold text-[#58706c]">
-        <span className="h-2 w-2 rounded-full bg-[#102236]" /> {metricLabel} · comparação por instituição
-      </div>
-      <div className="flex h-36 items-end gap-3 overflow-visible px-2 pt-5">
-      {availableInstitutions.slice(0, 7).map((bank, index) => {
-        const rows = products.filter(
-          product => product.institutionCode === bank.code
-        );
-        const values = rows.map(row => row.rateAvg).filter((value): value is number => value !== null);
-        const average = values.length ? [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)] : 0;
-        const rawHeight = vertical === "investimentos" ? average / 1.2 : average * 4;
-        const height = Math.max(18, Math.min(92, rawHeight + index * 4));
-        return (
-          <div
-            key={bank.code}
-            className="flex min-w-0 flex-1 flex-col items-center gap-2"
-          >
-            <div className="relative flex h-28 w-full items-end justify-center rounded-t-lg bg-[#edf2ed]" title={`${bank.name}: ${average.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}`}>
-              <span className="absolute -top-5 text-[10px] font-extrabold tabular-nums text-[#405a58]">
-                {average ? average.toLocaleString("pt-BR", { maximumFractionDigits: 2 }) : "Sem dado"}
-              </span>
-              <div
-                className={cn(
-                  "w-3/5 rounded-t-md transition-all duration-500",
-                  bank.isSofisa ? "bg-[#102236]" : "bg-[#9cb7af]"
-                )}
-                style={{ height: `${height}%` }}
-              />
-            </div>
-            <span
-              title={bank.name}
-              className={cn(
-                "max-w-full truncate text-[9px] font-bold uppercase tracking-wide",
-                bank.isSofisa ? "text-[#102236]" : "text-[#78908a]"
-              )}
-            >
-              {bank.shortName}
-            </span>
-          </div>
-        );
-      })}
-      </div>
-    </div>
-  );
-}
-
 function Sidebar({
   view,
   onViewChange,
   mobileNav,
   onClose,
   monitoredCount,
+  endpointsSucceeded,
+  endpointsDiscovered,
 }: {
   view: ViewMode;
   onViewChange: (view: ViewMode) => void;
   mobileNav: boolean;
   onClose: () => void;
   monitoredCount: number;
+  endpointsSucceeded?: number;
+  endpointsDiscovered?: number;
 }) {
   return (
     <aside
@@ -369,12 +316,7 @@ function Sidebar({
           <span className="text-2xl font-extrabold text-white">{monitoredCount || "—"}</span>
           <span className="pb-1 text-[11px] text-[#8da0ad]">instituições</span>
         </div>
-        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
-          <div className="h-full w-[82%] rounded-full bg-[#d7f06b]" />
-        </div>
-        <p className="mt-2 text-[11px] leading-4 text-[#8da0ad]">
-          Cobertura monitorada para leitura comparativa.
-        </p>
+        {endpointsSucceeded !== undefined && endpointsDiscovered ? <><div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-[#d7f06b]" style={{ width: `${Math.min(100, (endpointsSucceeded / endpointsDiscovered) * 100)}%` }} /></div><p className="mt-2 text-[11px] leading-4 text-[#8da0ad]">{endpointsSucceeded} de {endpointsDiscovered} endpoints com resposta</p></> : null}
       </div>
       <nav className="mt-10 flex-1 space-y-2">
         <div className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#607684]">
@@ -980,9 +922,8 @@ export default function Home() {
       ? left.rateAvg < right.rateAvg
       : left.rateAvg > right.rateAvg;
   }).length;
-  const monitoredBanks = new Set(
-    products.map(product => product.institutionCode)
-  ).size;
+  const comparableProducts = products.filter(product => product.rateAvg !== null && !["missing", "unavailable", "illustrative"].includes(product.dataQuality ?? ""));
+  const monitoredBanks = new Set(comparableProducts.map(product => product.institutionCode)).size;
   const categoriesForComparison = new Set(
     comparisonRows.map(row => row.left.category)
   ).size;
@@ -1000,6 +941,8 @@ export default function Home() {
         mobileNav={mobileNav}
         onClose={() => setMobileNav(false)}
         monitoredCount={monitoredBanks}
+        endpointsSucceeded={meta?.endpointsSucceeded}
+        endpointsDiscovered={meta?.endpointsDiscovered}
       />
       {mobileNav ? (
         <button
@@ -1142,7 +1085,7 @@ export default function Home() {
             <StatCard
               icon={<WalletCards size={17} />}
               label="Produtos comparáveis"
-              value={products.length || "—"}
+              value={comparableProducts.length || "—"}
               foot={<>em {categoriesForComparison || "—"} categorias</>}
               tone="bg-[#eaf0ff] text-[#315bb5]"
               isLoading={snapshotQuery.isLoading}
@@ -1194,7 +1137,7 @@ export default function Home() {
                     entre participantes monitorados. O Sofisa aparece em marinho
                     como linha de base.
                   </p>
-                  <MiniBars products={products} vertical={vertical} isLoading={snapshotQuery.isLoading} />
+                  <Suspense fallback={<div className="mt-5 h-44 animate-pulse rounded-xl border border-[#e3ebe4] bg-[#edf2ed]" />}><LazyMiniBars products={products} vertical={vertical} isLoading={snapshotQuery.isLoading} /></Suspense>
                 </div>
                 <div className="rounded-2xl bg-[#f1f6f1] p-4">
                   <div className="flex items-center justify-between">
@@ -1209,10 +1152,13 @@ export default function Home() {
                   <div className="mt-1 text-xs font-semibold text-[#71837e]">
                     {focusProduct ? commercialProductLabel(focusProduct) : "Produto ainda não disponível"}
                   </div>
-                  <div className="mt-5 flex items-center gap-2 text-xs font-bold text-[#315b3c]">
-                    <ArrowDownRight size={14} />
-                    {vertical === "conta" ? "Menor tarifa de manutenção entre os bancos monitorados" : "Abaixo da mediana do mercado monitorado"}
-                  </div>
+                  {(() => {
+                    const peers = focusProduct ? products.filter(p => p.category === focusProduct.category && p.unit === focusProduct.unit && p.periodicity === focusProduct.periodicity && p.dataQuality === "valid" && p.rateAvg !== null) : [];
+                    const values = peers.map(p => p.rateAvg as number).sort((a,b) => a-b);
+                    const median = values.length >= 5 ? values[Math.floor(values.length / 2)] : null;
+                    const qualifies = Boolean(focusProduct && median !== null && focusProduct.rateAvg !== null && focusProduct.rateAvg < median);
+                    return qualifies ? <div className="mt-5 flex items-center gap-2 text-xs font-bold text-[#315b3c]"><ArrowDownRight size={14} />Abaixo da mediana de {focusProduct.category} ({focusProduct.unit})</div> : null;
+                  })()}
                 </div>
               </div>
             </div>
@@ -1302,18 +1248,19 @@ export default function Home() {
                 onSort={setSortKey}
               />
             ) : (
-              <ComparePanel
+              <Suspense fallback={<div className="mt-5 h-48 animate-pulse rounded-2xl border border-[#dce5df] bg-white" />}><LazyComparePanel
                 products={products}
                 vertical={vertical}
                 competitor={competitor}
                 competitorSearch={competitorSearch}
                 returnMode={returnMode}
-                onCompetitorSearch={(value, code) => {
+                onCompetitorSearch={(value: string, code?: string) => {
                   setCompetitorSearch(value);
                   if (code) setCompetitor(code);
                 }}
                 onReturnMode={setReturnMode}
               />
+              </Suspense>
             )}
           </section>
           <footer className="mt-10 flex flex-col justify-between gap-3 border-t border-[#dce5df] py-5 text-[11px] leading-5 text-[#91a19d] sm:flex-row">
