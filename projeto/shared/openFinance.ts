@@ -36,6 +36,7 @@ export type FinanceProduct = {
   product: string;
   offerName?: string;
   metricLabel?: string;
+  metricKey?: string;
   base?: string;
   indexer?: string | null;
   indexerMultiplier?: number | null;
@@ -44,6 +45,10 @@ export type FinanceProduct = {
   trigger?: string | null;
   valueMethod?: "weighted" | "median" | "direct" | "not_applicable";
   coverage?: "completo" | "parcial" | "unavailable";
+  coverageReason?: string;
+  termBucket?: string | null;
+  graceBucket?: string | null;
+  redemptionTerm?: string | null;
   rateMin: number | null;
   rateAvg: number | null;
   rateMax: number | null;

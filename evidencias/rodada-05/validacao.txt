@@ -1,0 +1,8 @@
+Rodada 05
+
+pnpm check: PASS
+pnpm test: PASS (13 testes)
+pnpm build: PASS
+Fixtures relativas: PASS
+Descoberta diária separada da atualização manual: PASS
+Categorias indisponíveis artificiais removidas: PASS

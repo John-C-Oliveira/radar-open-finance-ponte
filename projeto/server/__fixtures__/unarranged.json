@@ -1,0 +1,119 @@
+{
+  "family": "unarranged",
+  "technicalFamily": "opendata-unarranged_personal-unarranged-account-overdraft",
+  "institutionCode": "itau",
+  "institutionName": "Itaú Unibanco",
+  "endpoint": "https://api.itau/open-banking/opendata-unarranged/v1/personal-unarranged-account-overdraft",
+  "fetchedAt": "2026-12-05T17:46:16.000Z",
+  "payload": {
+    "data": [
+      {
+        "participant": {
+          "brand": "BANCO ITAU UNIBANCO S.A.",
+          "name": "Itaú",
+          "cnpjNumber": "60701190000104"
+        },
+        "fees": {
+          "priorityServices": [
+            {
+              "name": "CONCESSAO_ADIANTAMENTO_DEPOSITANTE",
+              "code": "ADIANT_DEPOSITANTE",
+              "chargingTriggerInfo": "SERVICO DE ANALISE EMERGENCIAL DE CREDITO, CASO VOCE PRECISE EFETUAR UMA TRANSACAO E NAO TENHA SALDO EM CONTA OU JA TENHA UTILIZADO TODO O SEU LIMITE DE CHEQUE ESPECIAL, SE CONTRATADO",
+              "prices": [
+                {
+                  "interval": "1_FAIXA",
+                  "value": "29.95",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000100"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "value": "59.90",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.999900"
+                  }
+                }
+              ],
+              "minimum": {
+                "value": "23.96",
+                "currency": "BRL"
+              },
+              "maximum": {
+                "value": "59.90",
+                "currency": "BRL"
+              }
+            }
+          ]
+        },
+        "interestRates": [
+          {
+            "referentialRateIndexer": "PRE_FIXADO",
+            "rate": "0.000000",
+            "applications": [
+              {
+                "interval": "1_FAIXA",
+                "indexer": {
+                  "rate": "0.169900"
+                },
+                "customers": {
+                  "rate": "1.000000"
+                }
+              },
+              {
+                "interval": "2_FAIXA",
+                "indexer": {
+                  "rate": "0.000000"
+                },
+                "customers": {
+                  "rate": "0.000000"
+                }
+              },
+              {
+                "interval": "3_FAIXA",
+                "indexer": {
+                  "rate": "0.000000"
+                },
+                "customers": {
+                  "rate": "0.000000"
+                }
+              }
+            ],
+            "minimumRate": "0.169900",
+            "maximumRate": "0.169900"
+          }
+        ],
+        "termsConditions": "https://www.itau.com.br/content/dam/itau/varejo/emprestimos-financiamentos/adiantamento-a-depositante/Condicoes-Gerais-AD-17.03.2020.pdf"
+      }
+    ],
+    "links": {
+      "self": "https://api.itau/open-banking/opendata-unarranged/v1/personal-unarranged-account-overdraft?page=1&page-size=25",
+      "first": "https://api.itau/open-banking/opendata-unarranged/v1/personal-unarranged-account-overdraft?page=1&page-size=25",
+      "prev": "https://api.itau/open-banking/opendata-unarranged/v1/personal-unarranged-account-overdraft?page=1&page-size=25",
+      "next": "https://api.itau/open-banking/opendata-unarranged/v1/personal-unarranged-account-overdraft?page=1&page-size=25",
+      "last": "https://api.itau/open-banking/opendata-unarranged/v1/personal-unarranged-account-overdraft?page=1&page-size=25"
+    },
+    "meta": {
+      "totalRecords": 1,
+      "totalPages": 1
+    }
+  }
+}

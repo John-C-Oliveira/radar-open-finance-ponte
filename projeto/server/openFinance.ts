@@ -235,27 +235,34 @@ function extractDirectoryCatalogEndpoints(participant: unknown): DirectoryCatalo
 }
 
 async function collectDirectory(): Promise<DirectoryCollection> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 30_000);
-  try {
-    const response = await fetch(DIRECTORY_URL, { headers: { Accept: "application/json", "User-Agent": "RadarOpenFinance/1.0" }, signal: controller.signal });
-    if (!response.ok) throw new Error(`Diretório retornou HTTP ${response.status}`);
-    const raw: unknown = await response.json();
-    const participants = parseParticipants(raw);
-    const directoryParticipants = participants.flatMap(participant => {
-      const extracted = extractDirectoryParticipant(participant);
-      return extracted ? [extracted] : [];
-    });
-    const catalogEndpoints = participants.flatMap(extractDirectoryCatalogEndpoints);
-    const endpoints = participants.flatMap(extractDirectoryEndpoints);
-    const uniqueCatalog = new Map<string, DirectoryCatalogEndpoint>();
-    for (const endpoint of catalogEndpoints) uniqueCatalog.set(`${endpoint.organisationId}|${endpoint.family}|${endpoint.version ?? ""}|${endpoint.endpoint}`, endpoint);
-    const unique = new Map<string, DirectoryEndpoint>();
-    for (const endpoint of endpoints) unique.set(`${endpoint.institutionCode}|${endpoint.phase}|${endpoint.family}|${endpoint.endpoint}`, endpoint);
-    return { participantsCount: participants.length, participants: directoryParticipants, catalogEndpoints: [...uniqueCatalog.values()], endpoints: [...unique.values()] };
-  } finally {
-    clearTimeout(timer);
+  let lastError: unknown = null;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 60_000);
+    try {
+      const response = await fetch(DIRECTORY_URL, { headers: { Accept: "application/json", "User-Agent": "RadarOpenFinance/1.0" }, signal: controller.signal });
+      if (!response.ok) throw new Error(`Diretório retornou HTTP ${response.status}`);
+      const raw: unknown = await response.json();
+      const participants = parseParticipants(raw);
+      const directoryParticipants = participants.flatMap(participant => {
+        const extracted = extractDirectoryParticipant(participant);
+        return extracted ? [extracted] : [];
+      });
+      const catalogEndpoints = participants.flatMap(extractDirectoryCatalogEndpoints);
+      const endpoints = participants.flatMap(extractDirectoryEndpoints);
+      const uniqueCatalog = new Map<string, DirectoryCatalogEndpoint>();
+      for (const endpoint of catalogEndpoints) uniqueCatalog.set(`${endpoint.organisationId}|${endpoint.family}|${endpoint.version ?? ""}|${endpoint.endpoint}`, endpoint);
+      const unique = new Map<string, DirectoryEndpoint>();
+      for (const endpoint of endpoints) unique.set(`${endpoint.institutionCode}|${endpoint.phase}|${endpoint.family}|${endpoint.endpoint}`, endpoint);
+      return { participantsCount: participants.length, participants: directoryParticipants, catalogEndpoints: [...uniqueCatalog.values()], endpoints: [...unique.values()] };
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) await new Promise(resolve => setTimeout(resolve, 1_000 * 2 ** (attempt - 1)));
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  throw lastError instanceof Error ? lastError : new Error(String(lastError ?? "Falha ao consultar diretório"));
 }
 
 function verticalForPhase(phase: Phase): Vertical {
@@ -320,6 +327,7 @@ type PricePoint = { value: number; weight: number | null; tier: string | null; t
 type NormalizedMetric = {
   kind: "fee" | "rate" | "amount";
   metricLabel: string;
+  metricKey?: string;
   offerName: string;
   unit: "R$" | "%";
   base: string;
@@ -333,6 +341,11 @@ type NormalizedMetric = {
   valueMethod: "weighted" | "median" | "direct" | "not_applicable";
   indexer?: string | null;
   indexerMultiplier?: number | null;
+  rangeMin?: number | null;
+  rangeMax?: number | null;
+  termBucket?: string | null;
+  graceBucket?: string | null;
+  redemptionTerm?: string | null;
 };
 
 function median(values: number[]) {
@@ -365,8 +378,9 @@ function labelForType(value: unknown) {
 
 function periodicityFromTrigger(trigger: string | null, fieldName: string) {
   const text = `${trigger ?? ""} ${fieldName}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  if (/monthlyfee|mes|mensal|por mes/.test(text)) return "mensal";
+  if (fieldName.toLowerCase() === "monthlyfee") return "mensal";
   if (/12 meses|anual|uma vez a cada 12 meses|anuidade/.test(text)) return "anual";
+  if (/\bmes\b|mensal|por mes/.test(text)) return "mensal";
   if (/contratacao|renovacao|abertura/.test(text)) return "por contratação";
   if (/evento|por unidade|cada|emissao|saque|transferencia|ted|doc|cheque|ordem/.test(text)) return "por evento";
   return "não informada";
@@ -398,6 +412,33 @@ function metricFromPoints(args: Omit<NormalizedMetric, "values" | "average" | "t
   return { ...args, values: points.map(point => point.value * scale), average: calculated.average, tierCount: points.length, valueMethod: calculated.method };
 }
 
+function metricKeyFor(label: string, code?: string | null) {
+  const source = (code || label).toUpperCase();
+  if (source.includes("ANUIDADE")) return "ANUIDADE";
+  if (source.includes("SAQUE")) return "SAQUE";
+  if (source.includes("TED")) return "TED";
+  if (source.includes("DOC")) return "DOC";
+  if (source.includes("PIX")) return "PIX";
+  if (source.includes("EXTRATO")) return "EXTRATO";
+  if (source.includes("PACOTE") || source.includes("MENSALIDADE")) return "PACOTE_MENSALIDADE";
+  if (source.includes("JUROS ROTATIVO")) return "JUROS_ROTATIVO";
+  if (source.includes("JUROS PARCELADO")) return "JUROS_PARCELADO";
+  if (source.includes("REMUNERAÇÃO") || source.includes("REMUNERACAO")) return `REMUNERACAO_${source.includes("CDI") ? "CDI" : source.includes("IPCA") ? "IPCA" : "OUTRA"}`;
+  return code ? `OUTRO:${code}` : label.toUpperCase().replace(/[^A-Z0-9]+/g, "_");
+}
+function serviceLabel(code: string | null, name: string | null) {
+  const raw = code ?? name ?? "Serviço";
+  const normalized = raw.toUpperCase();
+  if (normalized.includes("ANUIDADE")) return "Anuidade";
+  if (normalized.includes("SAQUE")) return "Saque";
+  if (normalized.includes("TED")) return "TED";
+  if (normalized.includes("DOC")) return "DOC";
+  if (normalized.includes("PIX")) return "PIX";
+  if (normalized.includes("EXTRATO")) return "Extrato";
+  if (normalized.includes("CHEQUE_ADMINISTRATIVO")) return "Cheque administrativo";
+  return raw.replaceAll("_", " ").toLowerCase().replace(/(^|\s)\S/g, char => char.toUpperCase());
+}
+
 function serviceMetrics(item: Record<string, unknown>, offerName: string, family: string, sourcePrefix: string): NormalizedMetric[] {
   const output: NormalizedMetric[] = [];
   const feeRoot = asRecord(item.fees);
@@ -407,10 +448,11 @@ function serviceMetrics(item: Record<string, unknown>, offerName: string, family
     ...recordArray(feeRoot, "otherServices"),
   ];
   for (const [index, service] of services.entries()) {
-    const metricLabel = textValue(service.name) ?? textValue(service.code) ?? "Serviço";
+    const code = textValue(service.code);
+    const metricLabel = serviceLabel(code, textValue(service.name));
     const trigger = textValue(service.chargingTriggerInfo);
     const prices = pointArray(service.prices, "value", `${sourcePrefix}.fees.services[${index}].prices`);
-    const metric = metricFromPoints({ kind: "fee", metricLabel, offerName, unit: "R$", base: "R$", periodicity: periodicityFromTrigger(trigger, "value"), points: prices, sourcePath: `${sourcePrefix}.fees.services[${index}].prices[].value`, tier: prices[0]?.tier ?? null, trigger, indexer: null, indexerMultiplier: null });
+    const metric = metricFromPoints({ kind: "fee", metricLabel, metricKey: metricKeyFor(metricLabel, code), offerName, unit: "R$", base: "R$", periodicity: periodicityFromTrigger(trigger, "value"), points: prices, sourcePath: `${sourcePrefix}.fees.services[${index}].prices[].value`, tier: prices[0]?.tier ?? null, trigger, indexer: null, indexerMultiplier: null });
     if (metric) output.push(metric);
   }
   return output;
@@ -422,9 +464,11 @@ function normalizeInvestment(item: Record<string, unknown>, offerName: string, f
   const indexer = textValue(index?.indexer) ?? "não confirmado";
   const remuneration = asRecord(index?.issueRemunerationRate);
   const prices = pointArray(remuneration?.prices, "value", `${sourcePrefix}.index.issueRemunerationRate.prices`).filter(point => point.value > 0);
-  const rate = metricFromPoints({ kind: "rate", metricLabel: "Remuneração", offerName: `${offerName} · ${indexer}`, unit: "%", base: indexer === "CDI" ? "% do CDI" : "% a.a.", periodicity: indexer === "CDI" ? "do CDI" : "a.a.", points: prices, scale: 100, sourcePath: `${sourcePrefix}.index.issueRemunerationRate.prices[].value`, tier: prices[0]?.tier ?? null, trigger: null, indexer, indexerMultiplier: null });
-  if (rate) output.push(rate);
+  const declaredMin = parseNumber(remuneration?.minimum);
+  const declaredMax = parseNumber(remuneration?.maximum);
   const conditions = asRecord(item.investmentConditions);
+  const rate = metricFromPoints({ kind: "rate", metricLabel: "Remuneração", metricKey: metricKeyFor("Remuneração", indexer), offerName: `${offerName} · ${indexer}`, unit: "%", base: indexer === "CDI" ? "% do CDI" : indexer === "IPCA" ? "IPCA + % a.a." : "% a.a.", periodicity: indexer === "CDI" ? "do CDI" : "a.a.", points: prices, scale: 100, rangeMin: declaredMin === null ? (prices[0]?.value == null ? null : prices[0].value * 100) : declaredMin * 100, rangeMax: declaredMax === null ? (prices.at(-1)?.value == null ? null : prices.at(-1)!.value * 100) : declaredMax * 100, termBucket: textValue(conditions?.expirationPeriod), graceBucket: textValue(conditions?.gracePeriod), redemptionTerm: textValue(conditions?.redemptionTerm), sourcePath: `${sourcePrefix}.index.issueRemunerationRate.prices[].value`, tier: prices[0]?.tier ?? null, trigger: null, indexer, indexerMultiplier: null });
+  if (rate) output.push(rate);
   const min = parseNumber(conditions?.minimumAmount);
   if (min !== null) {
     output.push({ kind: "amount", metricLabel: "Aplicação mínima", offerName, unit: "R$", base: "R$", periodicity: "não se aplica", values: [min], average: null, sourcePath: `${sourcePrefix}.investmentConditions.minimumAmount`, tierCount: 1, trigger: null, tier: null, valueMethod: "not_applicable" });
@@ -435,7 +479,7 @@ function normalizeInvestment(item: Record<string, unknown>, offerName: string, f
 function normalizeItem(item: Record<string, unknown>, family: string, sourcePrefix: string): NormalizedMetric[] {
   const offerName = family.includes("creditcards")
     ? `${textValue(item.name) ?? "Cartão"} · ${textValue(asRecord(asRecord(item.identification)?.creditCard)?.network) ?? "rede não informada"}`
-    : family.includes("investments") ? `${labelForType(item.investmentType)} · ${textValue(asRecord(item.index)?.indexer) ?? "indexador não confirmado"}`
+    : family.includes("investments") ? `${labelForType(item.investmentType)}`
       : labelForType(item.type ?? item.name);
   const metrics: NormalizedMetric[] = [];
   if (family.includes("investments")) return normalizeInvestment(item, offerName, family, sourcePrefix);
@@ -443,28 +487,28 @@ function normalizeItem(item: Record<string, unknown>, family: string, sourcePref
     for (const [index, bundle] of recordArray(item, "serviceBundles").entries()) {
       const name = textValue(bundle.name) ?? "Pacote de serviços";
       const points = pointArray(bundle.prices, "monthlyFee", `${sourcePrefix}.serviceBundles[${index}].prices`);
-      const metric = metricFromPoints({ kind: "fee", metricLabel: "Mensalidade do pacote", offerName: `${offerName} · ${name}`, unit: "R$", base: "R$", periodicity: "mensal", points, sourcePath: `${sourcePrefix}.serviceBundles[].prices[].monthlyFee`, tier: points[0]?.tier ?? null, trigger: null, indexer: null, indexerMultiplier: null });
+      const metric = metricFromPoints({ kind: "fee", metricLabel: "Mensalidade do pacote", metricKey: "PACOTE_MENSALIDADE", offerName: `${offerName} · ${name}`, unit: "R$", base: "R$", periodicity: "mensal", points, sourcePath: `${sourcePrefix}.serviceBundles[].prices[].monthlyFee`, tier: points[0]?.tier ?? null, trigger: null, indexer: null, indexerMultiplier: null });
       if (metric) metrics.push(metric);
       metrics.push(...serviceMetrics({ fees: { services: recordArray(bundle, "services") } }, `${offerName} · ${name}`, family, `${sourcePrefix}.serviceBundles[${index}]`));
     }
   }
   metrics.push(...serviceMetrics(item, offerName, family, sourcePrefix));
   const interest = asRecord(item.interest);
-  const rateGroups = family.includes("creditcards") ? [...recordArray(interest, "rates"), ...recordArray(interest, "instalmentRates")] : recordArray(item, "interestRates");
+  const rateGroups = family.includes("creditcards") ? [...recordArray(interest, "rates").map(group => ({ ...group, __metricKey: "JUROS_ROTATIVO", __metricLabel: "Juros rotativo" })), ...recordArray(interest, "instalmentRates").map(group => ({ ...group, __metricKey: "JUROS_PARCELADO", __metricLabel: "Juros parcelado" }))] : recordArray(item, "interestRates");
   for (const [index, group] of rateGroups.entries()) {
-    const groupName = family.includes("creditcards") ? (index === 0 ? "Juros rotativo" : "Juros parcelado") : "Taxa de juros";
-    const indexer = textValue(group.referentialRateIndexer) ?? "PRE_FIXADO";
+    const groupRecord = group as Record<string, unknown>;
+    const groupName = textValue(groupRecord.__metricLabel) ?? `Taxa de juros · ${textValue(groupRecord.referentialRateIndexer) ?? "indexador não confirmado"}`;
+    const indexer = textValue(groupRecord.referentialRateIndexer) ?? "PRE_FIXADO";
     if (indexer !== "PRE_FIXADO" && indexer !== "CDI" && indexer !== "FLUTUANTES_CDI") continue;
-    const applications = asArray(group.applications).flatMap((application, applicationIndex) => {
+    const applications = asArray(groupRecord.applications).flatMap((application, applicationIndex) => {
       const applicationRecord = asRecord(application); const indexerRecord = asRecord(applicationRecord?.indexer); const value = parseNumber(indexerRecord?.rate);
       if (value === null) return [];
       return [{ value, weight: parseNumber(asRecord(applicationRecord?.customers)?.rate), tier: textValue(applicationRecord?.interval), trigger: null, path: `${sourcePrefix}.interestRates[${index}].applications[${applicationIndex}].indexer.rate` }];
     });
-    const min = parseNumber(group.minimumRate); const max = parseNumber(group.maximumRate);
+    const min = parseNumber(groupRecord.minimumRate); const max = parseNumber(groupRecord.maximumRate);
     const points = applications;
-    if (min !== null && max !== null) points.push({ value: min, weight: null, tier: null, trigger: null, path: `${sourcePrefix}.interestRates[${index}].minimumRate` }, { value: max, weight: null, tier: null, trigger: null, path: `${sourcePrefix}.interestRates[${index}].maximumRate` });
-    const metric = metricFromPoints({ kind: "rate", metricLabel: groupName, offerName, unit: "%", base: indexer === "PRE_FIXADO" ? "% a.m." : `${indexer} + spread`, periodicity: "a.m.", points, scale: 100, sourcePath: `${sourcePrefix}.interestRates[${index}]`, tier: points[0]?.tier ?? null, trigger: null, indexer, indexerMultiplier: parseNumber(group.rate) });
-    if (metric) { if (min !== null && max !== null) metric.values = [min * 100, max * 100]; metrics.push(metric); }
+    const metric = metricFromPoints({ kind: "rate", metricLabel: groupName, metricKey: textValue(groupRecord.__metricKey) ?? metricKeyFor(groupName, indexer), offerName, unit: "%", base: "não confirmada", periodicity: "não informada", points, scale: 100, rangeMin: min === null ? null : min * 100, rangeMax: max === null ? null : max * 100, sourcePath: `${sourcePrefix}.interestRates[${index}]`, tier: points[0]?.tier ?? null, trigger: null, indexer, indexerMultiplier: parseNumber(groupRecord.rate) });
+    if (metric) metrics.push(metric);
   }
   return metrics;
 }
@@ -476,17 +520,17 @@ export function normalizePayload(payload: unknown, endpoint: DirectoryEndpoint, 
   return data.slice(0, 250).flatMap((rawItem, offerIndex) => {
     const item = asRecord(rawItem); if (!item) return [];
     return normalizeItem(item, endpoint.family.toLowerCase(), `data[${offerIndex}]`).map((metric, metricIndex) => {
-      const values = metric.values; const min = metric.kind === "amount" ? null : Math.min(...values); const max = metric.kind === "amount" ? null : Math.max(...values);
+      const values = metric.values; const min = metric.kind === "amount" ? null : metric.rangeMin ?? Math.min(...values); const max = metric.kind === "amount" ? null : metric.rangeMax ?? Math.max(...values);
       const missing = !values.length;
       const category = categoryForFamily(endpoint.family);
       const offerName = metric.offerName;
       return {
         id: `${endpoint.institutionCode}-${endpoint.phase}-${endpoint.family}-${stableHash(`${endpoint.endpoint}-${offerIndex}-${metricIndex}`)}`.replace(/[^a-z0-9-]/gi, "-"),
         institution: institution.name, institutionCode: endpoint.institutionCode, isSofisa: institution.isSofisa, vertical: verticalForPhase(endpoint.phase), category,
-        product: `${offerName} · ${metric.metricLabel}`, offerName, metricLabel: metric.metricLabel, base: metric.base, indexer: metric.indexer ?? null, indexerMultiplier: metric.indexerMultiplier ?? null,
+        product: `${offerName} · ${metric.metricLabel}`, offerName, metricLabel: metric.metricLabel, metricKey: metric.metricKey ?? metricKeyFor(metric.metricLabel), base: metric.base, indexer: metric.indexer ?? null, indexerMultiplier: metric.indexerMultiplier ?? null,
         rateMin: min, rateAvg: metric.kind === "amount" ? null : metric.average, rateMax: max, amountMin: metric.kind === "amount" ? Math.min(...values) : null, amountMax: metric.kind === "amount" ? Math.max(...values) : null,
         kind: metric.kind, family: endpoint.family, modality: modalityForFamily(endpoint.family), sourcePath: metric.sourcePath, sourceEndpoint: endpoint.endpoint, offerIndex,
-        tierCount: metric.tierCount, tier: metric.tier, trigger: metric.trigger, valueMethod: metric.valueMethod, coverage: "completo" as const, unit: metric.unit, periodicity: metric.periodicity,
+        tierCount: metric.tierCount, tier: metric.tier, trigger: metric.trigger, termBucket: metric.termBucket ?? null, graceBucket: metric.graceBucket ?? null, redemptionTerm: metric.redemptionTerm ?? null, valueMethod: metric.valueMethod, coverage: missing ? "parcial" as const : "completo" as const, coverageReason: missing ? "endpoint respondeu sem valor normalizável" : undefined, unit: metric.unit, periodicity: metric.periodicity,
         detail: `${metric.metricLabel} · ${metric.base}`, source: "public-directory" as const, lastUpdated: fetchedAt, isOutlier: false, dataQuality: missing ? "missing" : "valid",
       } satisfies FinanceProduct;
     });
@@ -530,51 +574,42 @@ async function readPersistedActualProducts(vertical: Vertical): Promise<Record<s
   return byBank;
 }
 
+function markIqrOutliers(products: FinanceProduct[]) {
+  const groups = new Map<string, FinanceProduct[]>();
+  for (const product of products) {
+    if (product.rateAvg === null || product.kind === "amount") continue;
+    const key = `${product.category}|${product.metricKey ?? ""}|${product.kind}|${product.unit}|${product.base}|${product.periodicity}|${product.indexer ?? ""}`;
+    groups.set(key, [...(groups.get(key) ?? []), product]);
+  }
+  const outliers = new Set<string>();
+  for (const group of groups.values()) {
+    if (group.length < 8) continue;
+    const values = group.map(product => product.rateAvg as number).sort((a, b) => a - b);
+    const q = (p: number) => values[Math.min(values.length - 1, Math.floor((values.length - 1) * p))];
+    const iqr = q(0.75) - q(0.25); const low = q(0.25) - 1.5 * iqr; const high = q(0.75) + 1.5 * iqr;
+    for (const product of group) if ((product.rateAvg as number) < low || (product.rateAvg as number) > high) outliers.add(product.id);
+  }
+  return products.map(product => outliers.has(product.id) ? { ...product, isOutlier: true, dataQuality: "atypical" as const } : product);
+}
+
 function productsFromPersistedBanks(actualByBank: Record<string, FinanceProduct[]>, vertical: Vertical, fetchedAt: string): FinanceProduct[] {
-  const categories: ProductCategory[] = vertical === "conta"
-    ? ["Conta", "Cartões", "Crédito"]
-    : ["Renda Fixa", "Fundos", "Renda Variável", "COE"];
   const codes = new Set([...institutions.map(institution => institution.code), ...Object.keys(actualByBank)]);
-  return [...codes].flatMap(code => {
+  const products = [...codes].flatMap(code => {
     const actual = actualByBank[code] ?? [];
     if (!Object.prototype.hasOwnProperty.call(actualByBank, code)) return [];
     const seen = new Set<string>();
     const normalized = actual.filter(product => {
-      const key = `${product.product}|${product.category}|${product.unit}|${product.periodicity}|${product.family ?? ""}|${product.sourceEndpoint ?? ""}|${product.offerIndex ?? 0}`;
+      const key = `${product.category}|${product.modality}|${product.metricKey ?? ""}|${product.kind}|${product.unit}|${product.base}|${product.periodicity}|${product.indexer ?? ""}|${product.sourceEndpoint ?? ""}|${product.offerIndex ?? 0}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     });
     const institution = getInstitution(code, normalized[0]?.institution ?? code);
     if (!institution) return normalized;
-    const availableCategories = new Set(normalized.map(product => product.category));
-    const unavailable = categories
-      .filter(category => !availableCategories.has(category))
-      .map(category => ({
-        kind: vertical === "conta" && category !== "Crédito" ? "fee" as const : "rate" as const,
-        family: `unavailable-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-        modality: "PF",
-        sourcePath: "",
-        offerIndex: 0,
-        id: `${code}-${vertical}-unavailable-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-        institution: institution.name,
-        institutionCode: code,
-        isSofisa: institution.isSofisa,
-        vertical,
-        category,
-        product: `${category} · dados não disponíveis`,
-        rateMin: null,
-        rateAvg: null,
-        rateMax: null,
-        unit: "—",
-        periodicity: "não se aplica",
-        detail: "Nenhum dado público válido foi persistido para esta categoria na última coleta.",
-        source: "fallback" as const,
-        lastUpdated: fetchedAt,
-        dataQuality: "unavailable",
-      } satisfies FinanceProduct));
-    return [...normalized, ...unavailable];
+    // Categorias sem endpoint não são fabricadas: a ausência real permanece ausência.
+    return normalized;
   });
+  return markIqrOutliers(products);
 }
 
 async function readPersistedEndpoints(phase: Phase): Promise<DirectoryEndpoint[]> {

@@ -1,0 +1,119 @@
+{
+  "family": "treasure-titles",
+  "technicalFamily": "opendata-investments_treasure-titles",
+  "institutionCode": "xp",
+  "institutionName": "XP Investimentos",
+  "endpoint": "https://banking-openfinance.xpi.com.br/open-banking/opendata-investments/v1/treasure-titles",
+  "fetchedAt": "2026-12-05T17:14:45.000Z",
+  "payload": {
+    "data": [
+      {
+        "participant": {
+          "brand": "xp",
+          "name": "Banco XP S.A.",
+          "cnpjNumber": "02332886000104"
+        },
+        "investmentType": "TESOURO_DIRETO",
+        "custodyFee": {
+          "prices": [
+            {
+              "interval": "1_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            },
+            {
+              "interval": "2_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            },
+            {
+              "interval": "3_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            }
+          ],
+          "minimum": "0.000000",
+          "maximum": "0.000000"
+        },
+        "loadingRate": {
+          "prices": [
+            {
+              "interval": "1_FAIXA",
+              "value": "0.001000",
+              "operationRate": "0.434632"
+            },
+            {
+              "interval": "2_FAIXA",
+              "value": "0.068900",
+              "operationRate": "0.113654"
+            },
+            {
+              "interval": "3_FAIXA",
+              "value": "0.072900",
+              "operationRate": "0.333518"
+            }
+          ],
+          "minimum": "0.000400",
+          "maximum": "0.139400"
+        }
+      },
+      {
+        "participant": {
+          "brand": "xp",
+          "name": "Banco XP S.A.",
+          "cnpjNumber": "02332886000104"
+        },
+        "investmentType": "TESOURO_DIRETO",
+        "custodyFee": {
+          "prices": [
+            {
+              "interval": "1_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            },
+            {
+              "interval": "2_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            },
+            {
+              "interval": "3_FAIXA",
+              "value": "0.000000",
+              "operationRate": "0.000000"
+            }
+          ],
+          "minimum": "0.000000",
+          "maximum": "0.000000"
+        },
+        "loadingRate": {
+          "prices": [
+            {
+              "interval": "1_FAIXA",
+              "value": "0.001000",
+              "operationRate": "0.336133"
+            },
+            {
+              "interval": "2_FAIXA",
+              "value": "0.072100",
+              "operationRate": "0.457121"
+            },
+            {
+              "interval": "3_FAIXA",
+              "value": "0.082500",
+              "operationRate": "0.004703"
+            }
+          ],
+          "minimum": "0.000300",
+          "maximum": "0.162100"
+        }
+      }
+    ],
+    "links": {
+      "self": "https://banking-openfinance.xpi.com.br/openbanking-treasuretitle/api/v1/treasure-titles?page=1&page-size=25"
+    },
+    "meta": {
+      "totalRecords": 2,
+      "totalPages": 1
+    }
+  }
+}

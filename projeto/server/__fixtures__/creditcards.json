@@ -1,0 +1,298 @@
+{
+  "family": "creditcards",
+  "technicalFamily": "opendata-creditcards_business-credit-cards",
+  "institutionCode": "bb",
+  "institutionName": "Banco do Brasil",
+  "endpoint": "https://opendata.api.bb.com.br/open-banking/opendata-creditcards/v1/business-credit-cards",
+  "fetchedAt": "2026-12-05T17:46:16.000Z",
+  "payload": {
+    "data": [
+      {
+        "participant": {
+          "brand": "Banco do Brasil S/A",
+          "name": "Banco do Brasil S/A",
+          "cnpjNumber": "00000000000191"
+        },
+        "name": "OUROCARD EMPRESARIAL VISA",
+        "identification": {
+          "product": {
+            "type": "EMPRESARIAL"
+          },
+          "creditCard": {
+            "network": "VISA"
+          }
+        },
+        "rewardsProgram": {
+          "hasRewardProgram": true,
+          "rewardProgramInfo": "https://www.bb.com.br/pbb/pagina-inicial/empresas/produtos-e-servicos/ponto-pra-sua-empresa"
+        },
+        "fees": {
+          "services": [
+            {
+              "name": "UTILIZACAO_CANAIS_ATENDIMENTO_RETIRADA_ESPECIE_BRASIL",
+              "code": "SAQUE_CARTAO_BRASIL",
+              "chargingTriggerInfo": "Utilizacao de canais de atendimento disponiveis no Pais para retirada em especie na funcao credito.",
+              "prices": [
+                {
+                  "interval": "1_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "value": "12.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "1.000000"
+                  }
+                }
+              ],
+              "minimum": {
+                "value": "12.00",
+                "currency": "BRL"
+              },
+              "maximum": {
+                "value": "12.00",
+                "currency": "BRL"
+              }
+            },
+            {
+              "name": "PAGAMENTO_CONTAS_UTILIZANDO_FUNCAO_CREDITO",
+              "code": "TARIFA_PAGAMENTO_CONTAS",
+              "chargingTriggerInfo": "Realizacao de procedimentos operacionais para o pagamento de contas (agua, luz, telefone, gas, tributos, boletos de cobranca, etc.), utilizando a funcao credito do cartao.",
+              "prices": [
+                {
+                  "interval": "1_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "value": "7.50",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "1.000000"
+                  }
+                }
+              ],
+              "minimum": {
+                "value": "7.50",
+                "currency": "BRL"
+              },
+              "maximum": {
+                "value": "7.50",
+                "currency": "BRL"
+              }
+            },
+            {
+              "name": "ANUIDADE_DIFERENCIADA",
+              "code": "ANUIDADE_DIFERENCIADA",
+              "chargingTriggerInfo": "Utilizacao de rede de estabelecimentos afiliados, instalada no Pais e no exterior, para pagamentos de bens e servicos, cobrada no maximo uma vez a cada 12 meses, admitido o parcelamento da cobranca.",
+              "prices": [
+                {
+                  "interval": "1_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.457901"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "value": "119.46",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.022958"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "value": "159.28",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.003235"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "value": "238.92",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.515906"
+                  }
+                }
+              ],
+              "minimum": {
+                "value": "0.00",
+                "currency": "BRL"
+              },
+              "maximum": {
+                "value": "238.92",
+                "currency": "BRL"
+              }
+            }
+          ]
+        },
+        "interest": {
+          "rates": [
+            {
+              "referentialRateIndexer": "PRE_FIXADO",
+              "rate": "0.000000",
+              "applications": [
+                {
+                  "interval": "1_FAIXA",
+                  "indexer": {
+                    "rate": "0.039950"
+                  },
+                  "customers": {
+                    "rate": "0.000602"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "indexer": {
+                    "rate": "0.051800"
+                  },
+                  "customers": {
+                    "rate": "0.002285"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "indexer": {
+                    "rate": "0.090950"
+                  },
+                  "customers": {
+                    "rate": "0.000235"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "indexer": {
+                    "rate": "0.130100"
+                  },
+                  "customers": {
+                    "rate": "0.996878"
+                  }
+                }
+              ],
+              "minimumRate": "0.024325",
+              "maximumRate": "0.130100"
+            }
+          ],
+          "instalmentRates": [
+            {
+              "referentialRateIndexer": "PRE_FIXADO",
+              "rate": "0.000000",
+              "applications": [
+                {
+                  "interval": "1_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "indexer": {
+                    "rate": "0.109900"
+                  },
+                  "customers": {
+                    "rate": "1.000000"
+                  }
+                }
+              ],
+              "minimumRate": "0.109900",
+              "maximumRate": "0.109900"
+            }
+          ],
+          "otherCredits": [
+            {
+              "code": "SAQUE_A_CREDITO"
+            },
+            {
+              "code": "PAGAMENTOS_CONTAS"
+            }
+          ]
+        },
+        "requiredWarranties": [
+          "NAO_EXIGE_GARANTIA"
+        ],
+        "termsConditions": {
+          "minimumFeeRate": "0.150000",
+          "elegibilityCriteriaInfo": "https://www.bb.com.br/pbb/pagina-inicial/empresas/produtos-e-servicos/cartoes/cartoes-para-pagar-despesas-do-dia-a-dia-da-empresa/cartao-de-credito-ourocard-empresarial",
+          "closingProcessInfo": "https://www.bb.com.br/pbb/pagina-inicial/perguntas-frequentes#/"
+        }
+      }
+    ],
+    "links": {
+      "self": "https://opendata.api.bb.com.br/open-banking/opendata-creditcards/v1/business-credit-cards?page=1&page-size=1",
+      "first": "https://opendata.api.bb.com.br/open-banking/opendata-creditcards/v1/business-credit-cards?page=1&page-size=1",
+      "prev": "https://opendata.api.bb.com.br/open-banking/opendata-creditcards/v1/business-credit-cards?page=1&page-size=1",
+      "next": "https://opendata.api.bb.com.br/open-banking/opendata-creditcards/v1/business-credit-cards?page=2&page-size=1",
+      "last": "https://opendata.api.bb.com.br/open-banking/opendata-creditcards/v1/business-credit-cards?page=10&page-size=1"
+    },
+    "meta": {
+      "totalRecords": 10,
+      "totalPages": 10
+    }
+  }
+}

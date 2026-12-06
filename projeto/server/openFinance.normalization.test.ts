@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { normalizePayload } from "./openFinance";
 
-const fixtureDir = "/home/ubuntu/radar-open-finance-ponte/evidencias/rodada-03/amostras-payload";
+const fixtureDir = resolve(import.meta.dirname, "__fixtures__");
 function fixture(name: string) {
   const wrapper = JSON.parse(readFileSync(resolve(fixtureDir, `${name}.json`), "utf8"));
   return { wrapper, payload: wrapper.payload };
@@ -38,7 +38,7 @@ describe("normalização explícita por família com fixtures reais", () => {
   it("mapeia cartão, anuidade e juros sem usar operaçãoRate ou códigos como preço", () => {
     const { payload } = fixture("creditcards");
     const products = normalizePayload(payload, endpoint("opendata-creditcards_personal-credit-cards", "bb", "Banco do Brasil"), "2026-12-05T00:00:00.000Z");
-    const annual = products.find(product => product.metricLabel === "ANUIDADE_DIFERENCIADA");
+    const annual = products.find(product => product.metricLabel === "Anuidade");
     expect(annual).toBeDefined();
     expect(annual?.rateMin).toBe(0);
     expect(annual?.rateMax).toBeCloseTo(238.92, 2);
@@ -53,7 +53,7 @@ describe("normalização explícita por família com fixtures reais", () => {
     expect(remuneration).toBeDefined();
     expect(remuneration?.indexer).toBe("IPCA");
     expect(remuneration?.rateMin).toBeCloseTo(6.8, 1);
-    expect(remuneration?.rateMax).toBeCloseTo(6.9, 1);
+    expect(remuneration?.rateMax).toBeCloseTo(7.0, 1);
     expect(products.some(product => product.kind === "amount")).toBe(true);
     expect(products.every(product => product.indexerMultiplier !== 1 || product.base !== "%" )).toBe(true);
   });

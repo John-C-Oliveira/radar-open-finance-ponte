@@ -1,0 +1,123 @@
+{
+  "family": "financings",
+  "technicalFamily": "opendata-financings_personal-financings",
+  "institutionCode": "bb",
+  "institutionName": "Banco do Brasil",
+  "endpoint": "https://opendata.api.bb.com.br/open-banking/opendata-financings/v1/personal-financings",
+  "fetchedAt": "2026-12-05T17:46:16.000Z",
+  "payload": {
+    "data": [
+      {
+        "participant": {
+          "brand": "Banco do Brasil S/A",
+          "name": "Banco do Brasil S/A",
+          "cnpjNumber": "00000000000191"
+        },
+        "type": "FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AUTOMOTORES",
+        "fees": {
+          "services": [
+            {
+              "name": "FINANCIAMENTO_AQUISICAO_BENS_VEICULOS_AUTOMOTORES",
+              "code": "TAR_SUBSTITUICAO_DE_GARANTIA",
+              "chargingTriggerInfo": "Gerado por prestacao de servico referente a Financiamento ou Aquisicao de Bens e Veiculos.",
+              "prices": [
+                {
+                  "interval": "1_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "value": "0.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "value": "700.00",
+                  "currency": "BRL",
+                  "customers": {
+                    "rate": "1.000000"
+                  }
+                }
+              ],
+              "minimum": {
+                "value": "700.00",
+                "currency": "BRL"
+              },
+              "maximum": {
+                "value": "700.00",
+                "currency": "BRL"
+              }
+            }
+          ]
+        },
+        "interestRates": [
+          {
+            "referentialRateIndexer": "SEM_INDEXADOR_TAXA",
+            "rate": "0.000000",
+            "applications": [
+              {
+                "interval": "1_FAIXA",
+                "indexer": {
+                  "rate": "0.000000"
+                },
+                "customers": {
+                  "rate": "0.000000"
+                }
+              },
+              {
+                "interval": "2_FAIXA",
+                "indexer": {
+                  "rate": "0.000000"
+                },
+                "customers": {
+                  "rate": "0.000000"
+                }
+              },
+              {
+                "interval": "3_FAIXA",
+                "indexer": {
+                  "rate": "0.000000"
+                },
+                "customers": {
+                  "rate": "0.000000"
+                }
+              }
+            ],
+            "minimumRate": "0.000000",
+            "maximumRate": "0.000000"
+          }
+        ],
+        "requiredWarranties": [
+          "ALIENACAO_FIDUCIARIA"
+        ],
+        "termsConditions": "\"Para contratar um financiamento: https://www.bb.com.br/pbb/pagina-inicial/voce/produtos-e-servicos/financiamentos/financiar-veiculos#/ ; Para regularização de dívidas em atraso, saiba mais em soluções de dívidas PF https://www.bb.com.br/pbb/pagina-inicial/voce/produtos-e-servicos/solucao-de-dividas#/\""
+      }
+    ],
+    "links": {
+      "self": "https://opendata.api.bb.com.br/open-banking/opendata-financings/v1/personal-financings?page=1&page-size=1",
+      "first": "https://opendata.api.bb.com.br/open-banking/opendata-financings/v1/personal-financings?page=1&page-size=1",
+      "prev": "https://opendata.api.bb.com.br/open-banking/opendata-financings/v1/personal-financings?page=1&page-size=1",
+      "next": "https://opendata.api.bb.com.br/open-banking/opendata-financings/v1/personal-financings?page=2&page-size=1",
+      "last": "https://opendata.api.bb.com.br/open-banking/opendata-financings/v1/personal-financings?page=9&page-size=1"
+    },
+    "meta": {
+      "totalRecords": 9,
+      "totalPages": 9
+    }
+  }
+}

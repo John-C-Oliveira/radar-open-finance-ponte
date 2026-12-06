@@ -1,0 +1,2 @@
+b9ae88eebf047f0cb04994dc95c89a8b8cdbbd4e0f996773f4f020190850c90d  evidencias/rodada-05/prints/home-desktop-1440x900.png
+0812b26aee1e26be4dcdd500999cb1c0e8f62c601ea4e15c717ad92df3095e47  evidencias/rodada-05/prints/home-mobile-390x844.png

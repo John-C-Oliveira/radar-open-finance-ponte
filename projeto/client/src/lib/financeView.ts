@@ -31,7 +31,7 @@ function aggregate(products: FinanceProduct[]): FinanceProduct {
 export type ComparisonRow = { left: FinanceProduct; right: FinanceProduct };
 export function pairProducts(leftProducts: FinanceProduct[], rightProducts: FinanceProduct[]): ComparisonRow[] {
   const groups = new Map<string, { left: FinanceProduct[]; right: FinanceProduct[] }>();
-  const add = (side: "left" | "right", product: FinanceProduct) => { if (!comparableProduct(product) && product.kind !== "amount") return; const key = `${product.category}|${product.modality ?? ""}|${technicalFamily(product)}|${product.unit}|${product.periodicity}|${product.kind ?? "fee"}|${baseOffer(product)}`; const group = groups.get(key) ?? { left: [], right: [] }; group[side].push(product); groups.set(key, group); };
+  const add = (side: "left" | "right", product: FinanceProduct) => { if (!comparableProduct(product) && product.kind !== "amount") return; const key = `${product.category}|${product.modality ?? ""}|${product.metricKey ?? product.metricLabel ?? ""}|${product.kind ?? "fee"}|${product.unit}|${product.base ?? ""}|${product.periodicity}|${product.indexer ?? ""}`; const group = groups.get(key) ?? { left: [], right: [] }; group[side].push(product); groups.set(key, group); };
   leftProducts.forEach(product => add("left", product)); rightProducts.forEach(product => add("right", product));
   return [...groups.values()].filter(group => group.left.length && group.right.length).map(group => ({ left: aggregate(group.left), right: aggregate(group.right) }));
 }

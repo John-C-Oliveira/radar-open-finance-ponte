@@ -1,0 +1,104 @@
+{
+  "family": "funds",
+  "technicalFamily": "opendata-investments_funds",
+  "institutionCode": "bb",
+  "institutionName": "Banco do Brasil",
+  "endpoint": "https://opendata.api.bb.com.br/open-banking/opendata-investments/v1/funds",
+  "fetchedAt": "2026-12-05T17:14:45.000Z",
+  "payload": {
+    "data": [
+      {
+        "participant": {
+          "brand": "BANCO DO BRASIL S/A",
+          "name": "BANCO DO BRASIL S/A",
+          "cnpjNumber": "00000000000191",
+          "urlComplementaryList": "https://www.bb.com.br/site/investimentos/"
+        },
+        "name": "BB Renda Fixa Referenciado DI Ágil Fundo de Investimento em Cotas de FIF Responsabilidade Limitada",
+        "cnpjNumber": "00756851000169",
+        "isinCode": "BRFPFRCTF008",
+        "admin": {
+          "name": "BB Gestao de Recursos - Distribuidora de Titulos e Valores Mobiliarios S.A.",
+          "cnpjNumber": "30822936000169"
+        },
+        "fundManager": {
+          "name": "",
+          "cnpjNumber": "30822936000169"
+        },
+        "anbimaCategory": "RENDA_FIXA",
+        "fees": {
+          "maxAdminFee": "0.017500"
+        },
+        "generalConditions": {
+          "minimumAmount": {
+            "value": "0.01",
+            "currency": "BRL"
+          },
+          "redemption": {
+            "quotationDays": 0,
+            "quotationTerm": "DIAS_UTEIS",
+            "paymentDays": 0,
+            "paymentTerm": "DIAS_UTEIS"
+          },
+          "application": {
+            "quotationDays": 0,
+            "quotationTerm": "DIAS_UTEIS"
+          },
+          "fundQuotaType": "COTA_ABERTURA"
+        },
+        "taxation": "CURTO_PRAZO"
+      },
+      {
+        "participant": {
+          "brand": "BANCO DO BRASIL S/A",
+          "name": "BANCO DO BRASIL S/A",
+          "cnpjNumber": "00000000000191",
+          "urlComplementaryList": "https://www.bb.com.br/site/investimentos/"
+        },
+        "name": "BB Ações Ibovespa Ativo Fundo de Investimento em Cotas de FIF Responsabilidade Limitada",
+        "cnpjNumber": "00822059000165",
+        "isinCode": "BRBAMACTF001",
+        "admin": {
+          "name": "BB Gestao de Recursos - Distribuidora de Titulos e Valores Mobiliarios S.A.",
+          "cnpjNumber": "30822936000169"
+        },
+        "fundManager": {
+          "name": "BB Gestao de Recursos - Distribuidora de Titulos e Valores Mobiliarios S.A.",
+          "cnpjNumber": "30822936000169"
+        },
+        "anbimaCategory": "ACOES",
+        "fees": {
+          "maxAdminFee": "0.019973"
+        },
+        "generalConditions": {
+          "minimumAmount": {
+            "value": "0.01",
+            "currency": "BRL"
+          },
+          "redemption": {
+            "quotationDays": 1,
+            "quotationTerm": "DIAS_UTEIS",
+            "paymentDays": 3,
+            "paymentTerm": "DIAS_UTEIS"
+          },
+          "application": {
+            "quotationDays": 1,
+            "quotationTerm": "DIAS_UTEIS"
+          },
+          "fundQuotaType": "COTA_FECHAMENTO"
+        },
+        "taxation": "VARIAVEL"
+      }
+    ],
+    "links": {
+      "self": "http://api-open-investimentos.gfi.servicos.bb.com.br/funds?page=1&page-size=25",
+      "first": "http://api-open-investimentos.gfi.servicos.bb.com.br/funds?page=1&page-size=25",
+      "next": "http://api-open-investimentos.gfi.servicos.bb.com.br/funds?page=2&page-size=25",
+      "last": "http://api-open-investimentos.gfi.servicos.bb.com.br/funds?page=10&page-size=25"
+    },
+    "meta": {
+      "totalRecords": 25,
+      "totalPages": 1
+    }
+  }
+}
