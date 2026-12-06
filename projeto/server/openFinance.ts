@@ -315,17 +315,28 @@ function stableHash(value: string) {
   return (hash >>> 0).toString(36);
 }
 
-type NumericObservation = {
-  value: number;
+type PricePoint = { value: number; weight: number | null; tier: string | null; trigger: string | null; path: string };
+type NormalizedMetric = {
   kind: "fee" | "rate" | "amount";
+  metricLabel: string;
+  offerName: string;
   unit: "R$" | "%";
+  base: string;
   periodicity: string;
-  path: string;
-  label: string;
+  values: number[];
+  average: number | null;
+  sourcePath: string;
+  tierCount: number;
+  trigger: string | null;
+  tier: string | null;
+  valueMethod: "weighted" | "median" | "direct" | "not_applicable";
+  indexer?: string | null;
+  indexerMultiplier?: number | null;
 };
 
 function median(values: number[]) {
   const sorted = [...values].sort((a, b) => a - b);
+  if (!sorted.length) return null;
   const middle = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 }
@@ -333,85 +344,151 @@ function median(values: number[]) {
 function parseNumber(value: unknown) {
   if (typeof value === "number") return Number.isFinite(value) ? value : null;
   if (typeof value !== "string") return null;
-  const normalized = value.trim().replace(/\.(?=\d{3}(?:\D|$))/g, "").replace(",", ".");
-  const parsed = Number(normalized);
+  const parsed = Number(value.trim().replace(/\.(?=\d{3}(?:\D|$))/g, "").replace(",", "."));
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-function familyKind(path: string, family: string): "fee" | "rate" | "amount" | null {
-  const p = path.toLowerCase();
-  const investment = family.includes("investments");
-  if (/(minimumamount|maximumamount|minimumbalance|ticket|limit|eventlimitquantity|freeeventquantity|redemptionterm|expirationperiod|graceperiod)/.test(p)) return "amount";
-  if (investment && /(minimumamount|amount|quotationdays|paymentdays)/.test(p) && !/(fee|rate|remuneration)/.test(p)) return "amount";
-  if (/(interestrates|interest\.rates|incomeRates|remuneration|adminfee|performancefee|minimumrate|maximumrate|referentialrate|application.*(indexer|customers)\.rate)/i.test(p)) return "rate";
-  if (/(fees|fee|tariff|tarifa|anuidade|monthlyfee|brokerage|commission)/.test(p) && /(value|rate|fee|minimum|maximum|amount|monthlyfee)/.test(p)) return "fee";
-  if (investment && /(rate|yield|rentabilidade|remuneration)/.test(p)) return "rate";
-  return null;
+function asArray(value: unknown): unknown[] { return Array.isArray(value) ? value : []; }
+function recordArray(value: unknown, key: string): Record<string, unknown>[] {
+  return asArray(asRecord(value)?.[key]).flatMap(item => { const record = asRecord(item); return record ? [record] : []; });
 }
-
-function periodicityFromInterval(value: unknown) {
-  const interval = String(value ?? "").toLowerCase();
-  if (/month|mensal|mes|mês/.test(interval)) return "mensal";
-  if (/year|annual|anual|ano/.test(interval)) return "anual";
-  if (/event|ordem|transaction|evento/.test(interval)) return "por evento";
-  if (/day|di[aá]rio/.test(interval)) return "diária";
-  return interval && interval !== "undefined" ? interval : "sem periodicidade informada";
-}
-
-function intervalIndex(payload: unknown) {
-  const map = new Map<string, string>();
-  const visit = (value: unknown, path = "") => {
-    if (Array.isArray(value)) return value.forEach((item, index) => visit(item, `${path}[${index}]`));
-    const record = asRecord(value); if (!record) return;
-    const interval = record.interval;
-    if (interval !== undefined) map.set(path, periodicityFromInterval(interval));
-    for (const [key, item] of Object.entries(record)) visit(item, path ? `${path}.${key}` : key);
+function labelForType(value: unknown) {
+  const text = textValue(value) ?? "Oferta financeira";
+  const labels: Record<string, string> = {
+    CONTA_DEPOSITO_A_VISTA: "Conta de depósito à vista",
+    EMPRESTIMO_CHEQUE_ESPECIAL: "Empréstimo cheque especial",
+    EMPRESTIMO_CONTA_GARANTIDA: "Empréstimo conta garantida",
   };
-  visit(payload); return map;
+  return labels[text] ?? text.replaceAll("_", " ").toLowerCase().replace(/(^|\\s)\\S/g, char => char.toUpperCase());
 }
 
-function observationForEntry(entry: { path: string; value: unknown }, family: string, intervals: Map<string, string>): NumericObservation | null {
-  const value = parseNumber(entry.value); if (value === null) return null;
-  const kind = familyKind(entry.path, family); if (!kind) return null;
-  const path = entry.path;
-  const arrayPrefix = path.replace(/\.(?:value|rate|monthlyFee|minimumRate|maximumRate|amount|minimum|maximum)$/, "");
-  const periodicity = intervals.get(arrayPrefix.replace(/\.(?:customers|indexer)$/, "")) ??
-    (kind === "rate" && /cdi/i.test(path) ? "do CDI" : /annual|a\.a|year/i.test(path) ? "a.a." : /monthly|a\.m|month/i.test(path) ? "a.m." : kind === "amount" ? "não se aplica" : "sem periodicidade informada");
-  const unit = kind === "rate" ? "%" : "R$";
-  const label = kind === "fee" ? "Tarifa" : kind === "rate" ? "Taxa/rentabilidade" : "Valor de operação";
-  return { value, kind, unit, periodicity, path, label };
+function periodicityFromTrigger(trigger: string | null, fieldName: string) {
+  const text = `${trigger ?? ""} ${fieldName}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (/monthlyfee|mes|mensal|por mes/.test(text)) return "mensal";
+  if (/12 meses|anual|uma vez a cada 12 meses|anuidade/.test(text)) return "anual";
+  if (/contratacao|renovacao|abertura/.test(text)) return "por contratação";
+  if (/evento|por unidade|cada|emissao|saque|transferencia|ted|doc|cheque|ordem/.test(text)) return "por evento";
+  return "não informada";
 }
 
-function hasExplicitZeroSignal(item: unknown) {
-  return scalarEntries(item).some(entry => {
-    const path = entry.path.toLowerCase(); const value = String(entry.value).toLowerCase();
-    return /free|gratuit|zero|waiv|exempt|isfree|is_zero|sem_custo/.test(path) && (entry.value === true || value === "true" || value === "zero" || value === "0");
+function pointArray(value: unknown, valueKey: string, sourcePath: string): PricePoint[] {
+  return asArray(value).flatMap((item, index) => {
+    const record = asRecord(item); if (!record) return [];
+    const raw = parseNumber(record[valueKey]); if (raw === null) return [];
+    const customers = parseNumber(asRecord(record.customers)?.rate);
+    return [{ value: raw, weight: customers, tier: textValue(record.interval), trigger: textValue(record.chargingTriggerInfo), path: `${sourcePath}[${index}].${valueKey}` }];
   });
+}
+
+function calculate(points: PricePoint[]) {
+  const values = points.map(point => point.value);
+  const weights = points.map(point => point.weight ?? 0);
+  const weightTotal = weights.reduce((sum, value) => sum + value, 0);
+  const weighted = weightTotal > 0.98 && weightTotal < 1.02
+    ? points.reduce((sum, point) => sum + point.value * (point.weight ?? 0), 0) / weightTotal
+    : median(values);
+  return { min: values.length ? Math.min(...values) : null, max: values.length ? Math.max(...values) : null, average: weighted, method: weightTotal > 0.98 && weightTotal < 1.02 ? "weighted" as const : "median" as const };
+}
+
+function metricFromPoints(args: Omit<NormalizedMetric, "values" | "average" | "tierCount" | "valueMethod"> & { points: PricePoint[]; scale?: number }): NormalizedMetric | null {
+  const points = args.points; if (!points.length) return null;
+  const scale = args.scale ?? 1;
+  const calculated = calculate(points.map(point => ({ ...point, value: point.value * scale })));
+  return { ...args, values: points.map(point => point.value * scale), average: calculated.average, tierCount: points.length, valueMethod: calculated.method };
+}
+
+function serviceMetrics(item: Record<string, unknown>, offerName: string, family: string, sourcePrefix: string): NormalizedMetric[] {
+  const output: NormalizedMetric[] = [];
+  const feeRoot = asRecord(item.fees);
+  const services = [
+    ...recordArray(feeRoot, "services"),
+    ...recordArray(feeRoot, "priorityServices"),
+    ...recordArray(feeRoot, "otherServices"),
+  ];
+  for (const [index, service] of services.entries()) {
+    const metricLabel = textValue(service.name) ?? textValue(service.code) ?? "Serviço";
+    const trigger = textValue(service.chargingTriggerInfo);
+    const prices = pointArray(service.prices, "value", `${sourcePrefix}.fees.services[${index}].prices`);
+    const metric = metricFromPoints({ kind: "fee", metricLabel, offerName, unit: "R$", base: "R$", periodicity: periodicityFromTrigger(trigger, "value"), points: prices, sourcePath: `${sourcePrefix}.fees.services[${index}].prices[].value`, tier: prices[0]?.tier ?? null, trigger, indexer: null, indexerMultiplier: null });
+    if (metric) output.push(metric);
+  }
+  return output;
+}
+
+function normalizeInvestment(item: Record<string, unknown>, offerName: string, family: string, sourcePrefix: string): NormalizedMetric[] {
+  const output: NormalizedMetric[] = [];
+  const index = asRecord(item.index);
+  const indexer = textValue(index?.indexer) ?? "não confirmado";
+  const remuneration = asRecord(index?.issueRemunerationRate);
+  const prices = pointArray(remuneration?.prices, "value", `${sourcePrefix}.index.issueRemunerationRate.prices`).filter(point => point.value > 0);
+  const rate = metricFromPoints({ kind: "rate", metricLabel: "Remuneração", offerName: `${offerName} · ${indexer}`, unit: "%", base: indexer === "CDI" ? "% do CDI" : "% a.a.", periodicity: indexer === "CDI" ? "do CDI" : "a.a.", points: prices, scale: 100, sourcePath: `${sourcePrefix}.index.issueRemunerationRate.prices[].value`, tier: prices[0]?.tier ?? null, trigger: null, indexer, indexerMultiplier: null });
+  if (rate) output.push(rate);
+  const conditions = asRecord(item.investmentConditions);
+  const min = parseNumber(conditions?.minimumAmount);
+  if (min !== null) {
+    output.push({ kind: "amount", metricLabel: "Aplicação mínima", offerName, unit: "R$", base: "R$", periodicity: "não se aplica", values: [min], average: null, sourcePath: `${sourcePrefix}.investmentConditions.minimumAmount`, tierCount: 1, trigger: null, tier: null, valueMethod: "not_applicable" });
+  }
+  return output;
+}
+
+function normalizeItem(item: Record<string, unknown>, family: string, sourcePrefix: string): NormalizedMetric[] {
+  const offerName = family.includes("creditcards")
+    ? `${textValue(item.name) ?? "Cartão"} · ${textValue(asRecord(asRecord(item.identification)?.creditCard)?.network) ?? "rede não informada"}`
+    : family.includes("investments") ? `${labelForType(item.investmentType)} · ${textValue(asRecord(item.index)?.indexer) ?? "indexador não confirmado"}`
+      : labelForType(item.type ?? item.name);
+  const metrics: NormalizedMetric[] = [];
+  if (family.includes("investments")) return normalizeInvestment(item, offerName, family, sourcePrefix);
+  if (family.includes("accounts")) {
+    for (const [index, bundle] of recordArray(item, "serviceBundles").entries()) {
+      const name = textValue(bundle.name) ?? "Pacote de serviços";
+      const points = pointArray(bundle.prices, "monthlyFee", `${sourcePrefix}.serviceBundles[${index}].prices`);
+      const metric = metricFromPoints({ kind: "fee", metricLabel: "Mensalidade do pacote", offerName: `${offerName} · ${name}`, unit: "R$", base: "R$", periodicity: "mensal", points, sourcePath: `${sourcePrefix}.serviceBundles[].prices[].monthlyFee`, tier: points[0]?.tier ?? null, trigger: null, indexer: null, indexerMultiplier: null });
+      if (metric) metrics.push(metric);
+      metrics.push(...serviceMetrics({ fees: { services: recordArray(bundle, "services") } }, `${offerName} · ${name}`, family, `${sourcePrefix}.serviceBundles[${index}]`));
+    }
+  }
+  metrics.push(...serviceMetrics(item, offerName, family, sourcePrefix));
+  const interest = asRecord(item.interest);
+  const rateGroups = family.includes("creditcards") ? [...recordArray(interest, "rates"), ...recordArray(interest, "instalmentRates")] : recordArray(item, "interestRates");
+  for (const [index, group] of rateGroups.entries()) {
+    const groupName = family.includes("creditcards") ? (index === 0 ? "Juros rotativo" : "Juros parcelado") : "Taxa de juros";
+    const indexer = textValue(group.referentialRateIndexer) ?? "PRE_FIXADO";
+    if (indexer !== "PRE_FIXADO" && indexer !== "CDI" && indexer !== "FLUTUANTES_CDI") continue;
+    const applications = asArray(group.applications).flatMap((application, applicationIndex) => {
+      const applicationRecord = asRecord(application); const indexerRecord = asRecord(applicationRecord?.indexer); const value = parseNumber(indexerRecord?.rate);
+      if (value === null) return [];
+      return [{ value, weight: parseNumber(asRecord(applicationRecord?.customers)?.rate), tier: textValue(applicationRecord?.interval), trigger: null, path: `${sourcePrefix}.interestRates[${index}].applications[${applicationIndex}].indexer.rate` }];
+    });
+    const min = parseNumber(group.minimumRate); const max = parseNumber(group.maximumRate);
+    const points = applications;
+    if (min !== null && max !== null) points.push({ value: min, weight: null, tier: null, trigger: null, path: `${sourcePrefix}.interestRates[${index}].minimumRate` }, { value: max, weight: null, tier: null, trigger: null, path: `${sourcePrefix}.interestRates[${index}].maximumRate` });
+    const metric = metricFromPoints({ kind: "rate", metricLabel: groupName, offerName, unit: "%", base: indexer === "PRE_FIXADO" ? "% a.m." : `${indexer} + spread`, periodicity: "a.m.", points, scale: 100, sourcePath: `${sourcePrefix}.interestRates[${index}]`, tier: points[0]?.tier ?? null, trigger: null, indexer, indexerMultiplier: parseNumber(group.rate) });
+    if (metric) { if (min !== null && max !== null) metric.values = [min * 100, max * 100]; metrics.push(metric); }
+  }
+  return metrics;
 }
 
 export function normalizePayload(payload: unknown, endpoint: DirectoryEndpoint, fetchedAt: string): FinanceProduct[] {
   const root = asRecord(payload);
   const data = root && Array.isArray(root.data) ? root.data : Array.isArray(payload) ? payload : [];
   const institution = getInstitution(endpoint.institutionCode, endpoint.organisationName); if (!institution) return [];
-  return data.slice(0, 250).flatMap((item, offerIndex) => {
-    const intervals = intervalIndex(item);
-    const observations = scalarEntries(item).flatMap(entry => { const observation = observationForEntry(entry, endpoint.family, intervals); return observation ? [observation] : []; });
-    if (!observations.length) return [];
-    const groups = new Map<string, NumericObservation[]>();
-    for (const observation of observations) { const key = `${observation.kind}|${observation.unit}|${observation.periodicity}`; groups.set(key, [...(groups.get(key) ?? []), observation]); }
-    const selected = [...groups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
-    const values = (hasExplicitZeroSignal(item) ? selected : selected.filter(observation => observation.value !== 0)).map(observation => observation.value);
-    const missing = values.length === 0; const min = missing ? null : Math.min(...values); const max = missing ? null : Math.max(...values); const avg = missing ? null : median(values);
-    const kind = selected[0]?.kind ?? "fee"; const isOutlier = Boolean((kind === "fee" && max !== null && max > 2000) || (avg !== null && values.length >= 3 && (max! > avg * 4 || (min! > 0 && min! < avg / 4))));
-    const productLabel = commercialLabelForFamily(endpoint.family, categoryForFamily(endpoint.family));
-    const sourcePath = selected[0]?.path ?? "";
-    return [{
-      id: `${endpoint.institutionCode}-${endpoint.phase}-${endpoint.family}-${stableHash(endpoint.endpoint)}-${offerIndex}`.replace(/[^a-z0-9-]/gi, "-"),
-      institution: institution.name, institutionCode: endpoint.institutionCode, isSofisa: institution.isSofisa, vertical: verticalForPhase(endpoint.phase), category: categoryForFamily(endpoint.family), product: `${productLabel}${offerIndex > 0 ? ` · Oferta ${offerIndex + 1}` : ""}`,
-      rateMin: kind === "amount" ? null : min, rateAvg: kind === "amount" ? null : avg, rateMax: kind === "amount" ? null : max,
-      amountMin: kind === "amount" ? min : null, amountMax: kind === "amount" ? max : null, kind, family: endpoint.family, modality: modalityForFamily(endpoint.family), sourcePath, sourceEndpoint: endpoint.endpoint, offerIndex,
-      unit: selected[0].unit, periodicity: selected[0].periodicity, detail: `${selected[0].label} em ${sourcePath}`, source: "public-directory" as const, lastUpdated: fetchedAt, isOutlier, dataQuality: missing ? "missing" : isOutlier ? "atypical" : "valid",
-    } satisfies FinanceProduct];
+  return data.slice(0, 250).flatMap((rawItem, offerIndex) => {
+    const item = asRecord(rawItem); if (!item) return [];
+    return normalizeItem(item, endpoint.family.toLowerCase(), `data[${offerIndex}]`).map((metric, metricIndex) => {
+      const values = metric.values; const min = metric.kind === "amount" ? null : Math.min(...values); const max = metric.kind === "amount" ? null : Math.max(...values);
+      const missing = !values.length;
+      const category = categoryForFamily(endpoint.family);
+      const offerName = metric.offerName;
+      return {
+        id: `${endpoint.institutionCode}-${endpoint.phase}-${endpoint.family}-${stableHash(`${endpoint.endpoint}-${offerIndex}-${metricIndex}`)}`.replace(/[^a-z0-9-]/gi, "-"),
+        institution: institution.name, institutionCode: endpoint.institutionCode, isSofisa: institution.isSofisa, vertical: verticalForPhase(endpoint.phase), category,
+        product: `${offerName} · ${metric.metricLabel}`, offerName, metricLabel: metric.metricLabel, base: metric.base, indexer: metric.indexer ?? null, indexerMultiplier: metric.indexerMultiplier ?? null,
+        rateMin: min, rateAvg: metric.kind === "amount" ? null : metric.average, rateMax: max, amountMin: metric.kind === "amount" ? Math.min(...values) : null, amountMax: metric.kind === "amount" ? Math.max(...values) : null,
+        kind: metric.kind, family: endpoint.family, modality: modalityForFamily(endpoint.family), sourcePath: metric.sourcePath, sourceEndpoint: endpoint.endpoint, offerIndex,
+        tierCount: metric.tierCount, tier: metric.tier, trigger: metric.trigger, valueMethod: metric.valueMethod, coverage: "completo" as const, unit: metric.unit, periodicity: metric.periodicity,
+        detail: `${metric.metricLabel} · ${metric.base}`, source: "public-directory" as const, lastUpdated: fetchedAt, isOutlier: false, dataQuality: missing ? "missing" : "valid",
+      } satisfies FinanceProduct;
+    });
   });
 }
 
@@ -459,6 +536,7 @@ function productsFromPersistedBanks(actualByBank: Record<string, FinanceProduct[
   const codes = new Set([...institutions.map(institution => institution.code), ...Object.keys(actualByBank)]);
   return [...codes].flatMap(code => {
     const actual = actualByBank[code] ?? [];
+    if (!Object.prototype.hasOwnProperty.call(actualByBank, code)) return [];
     const seen = new Set<string>();
     const normalized = actual.filter(product => {
       const key = `${product.product}|${product.category}|${product.unit}|${product.periodicity}|${product.family ?? ""}|${product.sourceEndpoint ?? ""}|${product.offerIndex ?? 0}`;
@@ -576,26 +654,47 @@ async function persistEndpointResult(endpoint: DirectoryEndpoint, result: { stat
 }
 
 async function fetchEndpoint(endpoint: DirectoryEndpoint, fetchedAt: Date) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), BANK_TIMEOUT_MS);
+  const started = Date.now();
+  const origin = new URL(endpoint.endpoint).origin;
+  const pages: unknown[] = [];
+  let nextUrl = new URL(endpoint.endpoint);
+  if (!nextUrl.searchParams.has("page-size")) nextUrl.searchParams.set("page-size", "100");
   let responseStatus: number | null = null;
-  try {
-    const response = await fetch(endpoint.endpoint, { headers: { Accept: "application/json", "User-Agent": "RadarOpenFinance/1.0" }, signal: controller.signal });
-    responseStatus = response.status;
-    const body = await response.text();
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const parsed = JSON.parse(body) as unknown;
-    await persistEndpointResult(endpoint, { status: response.status, payload: body }, fetchedAt);
-    return { endpoint, success: true, products: normalizePayload(parsed, endpoint, fetchedAt.toISOString()) };
-  } catch (error) {
-    const message = error instanceof Error ? error.name === "AbortError" ? `timeout após ${BANK_TIMEOUT_MS / 1000}s` : error.message : String(error);
-    await persistEndpointResult(endpoint, { status: responseStatus, error: message }, fetchedAt);
-    return { endpoint, success: false, products: [] as FinanceProduct[] };
-  } finally {
-    clearTimeout(timer);
+  let lastError: string | null = null;
+  for (let page = 0; page < 60 && nextUrl && Date.now() - started < 90_000; page += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), BANK_TIMEOUT_MS);
+    try {
+      const response = await fetch(nextUrl, { headers: { Accept: "application/json", "User-Agent": "RadarOpenFinance/1.0" }, signal: controller.signal });
+      responseStatus = response.status;
+      const body = await response.text();
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const parsed = JSON.parse(body) as unknown;
+      pages.push(parsed);
+      const record = asRecord(parsed);
+      const candidate = textValue(asRecord(record?.links)?.next);
+      if (!candidate) { nextUrl = null as unknown as URL; break; }
+      const candidateUrl = new URL(candidate, nextUrl);
+      if (candidateUrl.origin !== origin) { nextUrl = null as unknown as URL; break; }
+      if (!candidateUrl.searchParams.has("page-size")) candidateUrl.searchParams.set("page-size", "100");
+      nextUrl = candidateUrl;
+    } catch (error) {
+      lastError = error instanceof Error ? error.name === "AbortError" ? `timeout após ${BANK_TIMEOUT_MS / 1000}s` : error.message : String(error);
+      break;
+    } finally { clearTimeout(timer); }
   }
+  if (!pages.length) {
+    await persistEndpointResult(endpoint, { status: responseStatus, error: lastError ?? "limite de paginação/tempo excedido" }, fetchedAt);
+    return { endpoint, success: false, products: [] as FinanceProduct[] };
+  }
+  const merged = pages.length === 1 ? pages[0] : (() => {
+    const first = asRecord(pages[0]);
+    const records = pages.flatMap(page => { const value = asRecord(page); return Array.isArray(value?.data) ? value.data : []; });
+    return { ...(first ?? {}), data: records, coverage: { totalPages: pages.length, pagesFetched: pages.length, recordsCollected: records.length, partial: Boolean(lastError) } };
+  })();
+  await persistEndpointResult(endpoint, { status: responseStatus, payload: JSON.stringify(merged) }, fetchedAt);
+  return { endpoint, success: true, products: normalizePayload(merged, endpoint, fetchedAt.toISOString()), pagesFetched: pages.length, partial: Boolean(lastError) };
 }
-
 async function mapConcurrent<T, R>(items: T[], concurrency: number, worker: (item: T) => Promise<R>): Promise<R[]> {
   const results: R[] = [];
   let cursor = 0;
@@ -654,7 +753,7 @@ async function refreshMarketSnapshotInternal(vertical: Vertical): Promise<Refres
   await persistDirectory(collected.endpoints, startedAt);
   const phase: Phase = vertical === "conta" ? "fase1" : "fase4a";
   const endpoints = collected.endpoints.filter(endpoint => endpoint.phase === phase);
-  const results = await mapConcurrent(endpoints, 8, endpoint => fetchEndpoint(endpoint, startedAt));
+  const results = await mapConcurrent(endpoints, 3, endpoint => fetchEndpoint(endpoint, startedAt));
   const succeeded = results.filter(result => result.success).length;
   const failed = results.length - succeeded;
   if (succeeded === 0) {

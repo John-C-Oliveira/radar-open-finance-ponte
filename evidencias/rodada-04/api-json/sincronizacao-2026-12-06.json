@@ -1,0 +1,5 @@
+{
+  "data": "2026-12-06",
+  "conta": {"cooldown": false, "source": "public-directory", "fetchedAt": "2026-12-06T13:25:17.094Z", "endpoints": {"discovered": 158, "succeeded": 64, "failed": 94}},
+  "investimentos": {"source": "public-directory", "fetchedAt": "2026-12-06T09:04:53.000Z", "endpoints": {"discovered": 82, "succeeded": 66, "failed": 16}, "lastAttempt": "Não foi possível consultar o diretório oficial agora: This operation was aborted"}
+}

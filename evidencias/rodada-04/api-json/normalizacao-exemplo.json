@@ -1,0 +1,1 @@
+{"fixtures":["accounts.json","loans.json","creditcards.json","bank-fixed-incomes.json"],"tests":13,"status":"pass","coverage":"pagination metadata carried in merged payload; DB page-level schema partial"}

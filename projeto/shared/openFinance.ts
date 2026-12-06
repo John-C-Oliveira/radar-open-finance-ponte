@@ -34,6 +34,16 @@ export type FinanceProduct = {
   vertical: Vertical;
   category: ProductCategory;
   product: string;
+  offerName?: string;
+  metricLabel?: string;
+  base?: string;
+  indexer?: string | null;
+  indexerMultiplier?: number | null;
+  tierCount?: number;
+  tier?: string | null;
+  trigger?: string | null;
+  valueMethod?: "weighted" | "median" | "direct" | "not_applicable";
+  coverage?: "completo" | "parcial" | "unavailable";
   rateMin: number | null;
   rateAvg: number | null;
   rateMax: number | null;
@@ -63,6 +73,9 @@ export type SnapshotMeta = {
   endpointsDiscovered?: number;
   endpointsSucceeded?: number;
   endpointsFailed?: number;
+  persistedEndpoints?: number;
+  failedEndpoints?: number;
+  coverageByInstitutionCategory?: Record<string, { discovered: number; persisted: number; failed: number }>;
 };
 
 export type Institution = {

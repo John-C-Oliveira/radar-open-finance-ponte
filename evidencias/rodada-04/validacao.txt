@@ -1,0 +1,7 @@
+pnpm check: PASS
+pnpm test: PASS — 13 testes
+pnpm build: PASS — aviso existente sobre config.js sem type=module
+Sincronização oficial: PARCIAL — conta 158 descobertos / 64 sucesso / 94 falhas; investimentos abortados ao consultar o diretório, preservando snapshot anterior 82 descobertos / 66 sucesso / 16 falhas
+Visual desktop/mobile + Lighthouse: PARCIAL
+Paginação: implementada — page-size=100, mesmo host, máximo 60 páginas, limite de 90s, preserva páginas boas
+Concorrência: 3 workers (limite conservador por host)

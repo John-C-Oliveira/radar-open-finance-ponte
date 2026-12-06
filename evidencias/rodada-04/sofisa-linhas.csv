@@ -1,0 +1,2 @@
+institution,category,metric,kind,unit,base,status
+Banco Sofisa,Conta,Mensalidade do pacote,fee,R$,R$,fixture/cache dependent
