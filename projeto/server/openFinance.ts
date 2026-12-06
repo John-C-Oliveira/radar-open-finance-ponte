@@ -47,6 +47,7 @@ type DirectoryCatalogEndpoint = {
 };
 type DirectoryCollection = { participantsCount: number; participants: DirectoryParticipant[]; catalogEndpoints: DirectoryCatalogEndpoint[]; endpoints: DirectoryEndpoint[] };
 type RefreshResult = { products: FinanceProduct[]; meta: SnapshotMeta; cooldown?: boolean; message?: string };
+type RefreshOptions = { rediscover?: boolean };
 const SUPPORTED_ENDPOINT_PATH = /\/opendata-(?:accounts|creditcards|credit-cards|loans|financings|unarranged|investments)\//i;
 
 function defaultMeta(): SnapshotMeta {
@@ -576,6 +577,18 @@ function productsFromPersistedBanks(actualByBank: Record<string, FinanceProduct[
   });
 }
 
+async function readPersistedEndpoints(phase: Phase): Promise<DirectoryEndpoint[]> {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    const rows = await db.select().from(endpointInventory).where(eq(endpointInventory.phase, phase));
+    return rows.map(row => ({ institutionCode: row.institutionCode, organisationName: row.organisationName, registrationNumber: row.registrationNumber, organisationId: row.organisationId, phase: row.phase, family: row.family, version: row.version, status: row.status, endpoint: row.endpoint }));
+  } catch (error) {
+    console.warn("[OpenFinance] Falha ao ler catálogo persistido:", error);
+    return [];
+  }
+}
+
 async function persistDirectory(endpoints: DirectoryEndpoint[], checkedAt: Date) {
   const db = await getDb();
   if (!db) return;
@@ -733,7 +746,7 @@ export async function getMarketSnapshot(vertical: Vertical) {
   return { products: cache[vertical]!, meta: metadata[vertical]! };
 }
 
-async function refreshMarketSnapshotInternal(vertical: Vertical): Promise<RefreshResult> {
+async function refreshMarketSnapshotInternal(vertical: Vertical, options: RefreshOptions = {}): Promise<RefreshResult> {
   const current = await getMarketSnapshot(vertical);
   const lastSuccess = new Date(current.meta.fetchedAt).getTime();
   if (!process.env.OPENFINANCE_FORCE_SYNC && lastSuccess > 0 && Date.now() - lastSuccess < COOLDOWN_MS) {
@@ -741,38 +754,44 @@ async function refreshMarketSnapshotInternal(vertical: Vertical): Promise<Refres
   }
 
   const startedAt = new Date();
-  let collected: DirectoryCollection;
-  try {
-    collected = await collectDirectory();
-  } catch (error) {
-    return { ...current, message: `Não foi possível consultar o diretório oficial agora: ${error instanceof Error ? error.message : String(error)}` };
+  const phase: Phase = vertical === "conta" ? "fase1" : "fase4a";
+  let endpoints: DirectoryEndpoint[];
+  let participantsCount = current.meta.participantsCount;
+  if (options.rediscover) {
+    let collected: DirectoryCollection;
+    try { collected = await collectDirectory(); }
+    catch (error) { return { ...current, message: `Não foi possível consultar o diretório oficial agora: ${error instanceof Error ? error.message : String(error)}` }; }
+    await persistParticipants(collected.participants, startedAt);
+    await persistEndpointCatalog(collected.catalogEndpoints, startedAt);
+    await persistDirectory(collected.endpoints, startedAt);
+    endpoints = collected.endpoints.filter(endpoint => endpoint.phase === phase);
+    participantsCount = collected.participantsCount;
+  } else {
+    endpoints = await readPersistedEndpoints(phase);
+    if (!endpoints.length) return { ...current, message: "Nenhum endpoint conhecido está persistido para esta vertical; a descoberta será feita na próxima rotina automática." };
   }
 
-  await persistParticipants(collected.participants, startedAt);
-  await persistEndpointCatalog(collected.catalogEndpoints, startedAt);
-  await persistDirectory(collected.endpoints, startedAt);
-  const phase: Phase = vertical === "conta" ? "fase1" : "fase4a";
-  const endpoints = collected.endpoints.filter(endpoint => endpoint.phase === phase);
   const results = await mapConcurrent(endpoints, 3, endpoint => fetchEndpoint(endpoint, startedAt));
   const succeeded = results.filter(result => result.success).length;
   const failed = results.length - succeeded;
-  if (succeeded === 0) {
-    return { ...current, message: endpoints.length ? "Nenhum endpoint respondeu nesta tentativa; os últimos dados válidos foram preservados." : "Nenhum endpoint elegível foi encontrado para esta vertical." };
-  }
+  if (succeeded === 0) return { ...current, message: endpoints.length ? "Nenhum endpoint respondeu nesta tentativa; os últimos dados válidos foram preservados." : "Nenhum endpoint elegível foi encontrado para esta vertical." };
   const actualByBank = await readPersistedActualProducts(vertical);
-  for (const result of results) {
-    if (result.products.length) actualByBank[result.endpoint.institutionCode] = [...(actualByBank[result.endpoint.institutionCode] ?? []), ...result.products];
-  }
-
+  for (const result of results) if (result.products.length) actualByBank[result.endpoint.institutionCode] = [...(actualByBank[result.endpoint.institutionCode] ?? []), ...result.products];
   const products = productsFromPersistedBanks(actualByBank, vertical, startedAt.toISOString());
   const source: DataSource = succeeded > 0 ? "public-directory" : "fallback";
-  const meta: SnapshotMeta = { source, sourceLabel: source === "public-directory" ? "Open Finance Brasil · cache normalizado" : "Diretório consultado · últimos dados válidos preservados", fetchedAt: startedAt.toISOString(), participantsCount: collected.participantsCount, endpointsDiscovered: endpoints.length, endpointsSucceeded: succeeded, endpointsFailed: failed };
+  const meta: SnapshotMeta = { source, sourceLabel: source === "public-directory" ? "Open Finance Brasil · cache normalizado" : "Diretório consultado · últimos dados válidos preservados", fetchedAt: startedAt.toISOString(), participantsCount, endpointsDiscovered: endpoints.length, endpointsSucceeded: succeeded, endpointsFailed: failed, persistedEndpoints: succeeded, failedEndpoints: failed };
   cache[vertical] = products.map(product => ({ ...product, lastUpdated: product.lastUpdated || startedAt.toISOString() }));
   metadata[vertical] = meta;
   await persistSnapshot(vertical, cache[vertical]!, meta);
   return { products: cache[vertical]!, meta };
 }
 
+export async function refreshMarketSnapshot(vertical: Vertical, options: RefreshOptions = {}) {
+  if (inFlight[vertical]) return inFlight[vertical]!;
+  const promise = refreshMarketSnapshotInternal(vertical, options).finally(() => { delete inFlight[vertical]; });
+  inFlight[vertical] = promise;
+  return promise;
+}
 export async function rebuildMarketSnapshotFromPayloads(vertical: Vertical): Promise<RefreshResult> {
   const current = await getMarketSnapshot(vertical);
   const actualByBank = await readPersistedActualProducts(vertical);
@@ -785,17 +804,6 @@ export async function rebuildMarketSnapshotFromPayloads(vertical: Vertical): Pro
   metadata[vertical] = meta;
   await persistSnapshot(vertical, products, meta);
   return { products, meta };
-}
-
-export async function refreshMarketSnapshot(vertical: Vertical): Promise<RefreshResult> {
-  if (inFlight[vertical]) return inFlight[vertical]!;
-  const promise = refreshMarketSnapshotInternal(vertical);
-  inFlight[vertical] = promise;
-  try {
-    return await promise;
-  } finally {
-    delete inFlight[vertical];
-  }
 }
 
 type ExpandedAttemptStatus = "success" | "empty" | "failed" | "timeout";

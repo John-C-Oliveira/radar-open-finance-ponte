@@ -51,7 +51,7 @@ async function startServer() {
       if (!user.isCron) return res.status(403).json({ error: "scheduled callback only" });
       const results = [];
       for (const vertical of ["conta", "investimentos"] as const) {
-        results.push({ vertical, result: await refreshMarketSnapshot(vertical) });
+        results.push({ vertical, result: await refreshMarketSnapshot(vertical, { rediscover: true }) });
       }
       const finishedAt = new Date().toISOString();
       console.log(`[Scheduler] open-finance-sync finished at ${finishedAt}`);
