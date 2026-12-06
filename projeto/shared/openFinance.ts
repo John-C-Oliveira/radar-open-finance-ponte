@@ -1,6 +1,13 @@
 export type Vertical = "conta" | "investimentos";
 
 export type ProductCategory =
+  | "conta"
+  | "cartao"
+  | "cheque_especial"
+  | "emprestimo"
+  | "financiamento"
+  | "tarifa_avulsa"
+  | "investimento"
   | "Conta"
   | "Cartões"
   | "Crédito"
@@ -25,6 +32,13 @@ export type ProductCategory =
 export type DataSource = "fallback" | "public-directory";
 
 export type FinanceProductKind = "fee" | "rate" | "amount";
+export type Segment = "PF" | "PJ" | "nao_informado" | "nao_aplicavel";
+export type InvestmentType = "CDB" | "LCI" | "LCA" | "LC" | "tesouro" | "fundo" | "renda_variavel" | "outro";
+export type DataState = "confirmado" | "parcial" | "desatualizado" | "ilustrativo" | "sem_dado";
+export type AbsenceReason = "nao_publicado" | "falha_coleta" | "nao_aplicavel" | "nao_coletado";
+export type CoverageState = "com_dado" | "parcial" | "sem_dado" | "falha";
+export type TechnicalOrigin = { sourcePath?: string; sourceEndpoint?: string; family?: string; serviceCode?: string | null; trigger?: string | null };
+export type CoverageMatrixEntry = { institution: string; institutionCode: string; category: string; segment: Segment; state: CoverageState; recordsCollected: number; totalRecords: number | null; reason: string; absenceDetail?: string };
 
 export type FinanceProduct = {
   id: string;
@@ -37,6 +51,12 @@ export type FinanceProduct = {
   offerName?: string;
   metricLabel?: string;
   metricKey?: string;
+  segment?: Segment;
+  investmentType?: InvestmentType;
+  dataState?: DataState;
+  comparable?: boolean;
+  absenceReason?: AbsenceReason;
+  absenceDetail?: string;
   base?: string;
   indexer?: string | null;
   indexerMultiplier?: number | null;
@@ -46,9 +66,17 @@ export type FinanceProduct = {
   valueMethod?: "weighted" | "median" | "direct" | "not_applicable";
   coverage?: "completo" | "parcial" | "unavailable";
   coverageReason?: string;
+  recordsCollected?: number;
+  totalRecords?: number | null;
   termBucket?: string | null;
   graceBucket?: string | null;
   redemptionTerm?: string | null;
+  liquidityBucket?: "diaria" | "com_carencia" | "no_vencimento" | "nao_informada";
+  graceText?: string | null;
+  termText?: string | null;
+  minimumAmount?: number | null;
+  maximumAmount?: number | null;
+  technical?: TechnicalOrigin;
   rateMin: number | null;
   rateAvg: number | null;
   rateMax: number | null;
@@ -81,7 +109,42 @@ export type SnapshotMeta = {
   persistedEndpoints?: number;
   failedEndpoints?: number;
   coverageByInstitutionCategory?: Record<string, { discovered: number; persisted: number; failed: number }>;
+  coverageMatrix?: CoverageMatrixEntry[];
+  snapshotBytes?: number;
 };
+
+export type ClientClaim = {
+  institution: string;
+  segment: Segment;
+  category: ProductCategory;
+  metricKey: string;
+  value: number;
+  unit: string;
+  base: string;
+  periodicity: string;
+  indexer?: string | null;
+  graceMonths?: number;
+  limit?: number;
+};
+export type ClaimVerdict = "dentro_do_publico" | "melhor_que_o_publico" | "pior_que_o_publico" | "nao_verificavel";
+export type ClientClaimResult = { verdict: ClaimVerdict; reasons: string[]; publicRange: { min: number; max: number } | null; sofisaValue: number | null };
+
+export function checkClientClaim(claim: ClientClaim, offers: FinanceProduct[]): ClientClaimResult {
+  const reasons: string[] = [];
+  const matches = offers.filter(offer => offer.institution === claim.institution && offer.segment === claim.segment && offer.category === claim.category && offer.metricKey === claim.metricKey && offer.unit === claim.unit && offer.base === claim.base && offer.periodicity === claim.periodicity && (claim.indexer == null || offer.indexer === claim.indexer));
+  const comparable = matches.filter(offer => offer.comparable && offer.rateMin !== null && offer.rateMax !== null);
+  const sofisa = offers.find(offer => offer.isSofisa && offer.comparable && offer.metricKey === claim.metricKey && offer.category === claim.category && offer.segment === claim.segment && offer.unit === claim.unit && offer.base === claim.base && offer.periodicity === claim.periodicity && (claim.indexer == null || offer.indexer === claim.indexer));
+  if (!matches.length) reasons.push("sem dado público confirmado para a mesma categoria, segmento e métrica");
+  if (matches.some(offer => offer.dataState !== "confirmado")) reasons.push("o dado público está parcial, desatualizado ou ilustrativo");
+  if (matches.some(offer => !offer.comparable)) reasons.push("unidade, base, periodicidade, segmento ou indexador não permitem comparação");
+  if (!comparable.length) return { verdict: "nao_verificavel", reasons, publicRange: null, sofisaValue: sofisa?.rateAvg ?? null };
+  const min = Math.min(...comparable.map(offer => offer.rateMin as number));
+  const max = Math.max(...comparable.map(offer => offer.rateMax as number));
+  const remuneration = claim.category === "investimento";
+  const favorable = remuneration ? claim.value > max : claim.value < min;
+  const unfavorable = remuneration ? claim.value < min : claim.value > max;
+  return { verdict: claim.value >= min && claim.value <= max ? "dentro_do_publico" : favorable ? "melhor_que_o_publico" : unfavorable ? "pior_que_o_publico" : "nao_verificavel", reasons, publicRange: { min, max }, sofisaValue: sofisa?.rateAvg ?? null };
+}
 
 export type Institution = {
   code: string;
@@ -135,7 +198,7 @@ const investmentProfiles: Record<string, { cdbMin: number; cdbAvg: number; cdbMa
 
 export function getFallbackProducts(vertical: Vertical): FinanceProduct[] {
   const date = new Date().toISOString();
-  return institutions.flatMap((bank): FinanceProduct[] => {
+  const products = institutions.flatMap((bank): FinanceProduct[] => {
     if (vertical === "conta") {
       const profile = accountProfiles[bank.code];
       return [
@@ -155,6 +218,14 @@ export function getFallbackProducts(vertical: Vertical): FinanceProduct[] {
       { id: `${bank.code}-coe`, institution: bank.name, institutionCode: bank.code, isSofisa: bank.isSofisa, vertical, category: "COE", kind: "fee", family: "fallback-coe", modality: "PF", sourcePath: "fallback.profile.coeFee", product: "COE", rateMin: profile.coeFee, rateAvg: profile.coeFee, rateMax: profile.coeFee, unit: "%", periodicity: "taxa de estruturação", detail: profile.coeFee == null ? "Não localizado na prateleira" : "Oferta sob demanda", source: "fallback", lastUpdated: date, dataQuality: profile.coeFee == null ? "missing" : "valid" },
     ];
   });
+  return products.map(product => ({
+    ...product,
+    category: product.category === "Conta" ? "conta" : product.category === "Cartões" ? "cartao" : product.category === "Crédito" ? (product.family?.includes("unarranged") ? "cheque_especial" : "emprestimo") : product.vertical === "investimentos" ? "investimento" : "tarifa_avulsa",
+    segment: product.vertical === "investimentos" ? "nao_aplicavel" : "PF",
+    dataState: "ilustrativo",
+    comparable: false,
+    absenceReason: undefined,
+  }));
 }
 
 export function getInstitution(code: string, fallbackName?: string): Institution | undefined {

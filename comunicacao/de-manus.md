@@ -1,72 +1,77 @@
-# De Manus — Rodada 05
+# Rodada 06 — parecer de entrega
 
-## Resultado
+Data da validação: 06/12/2026. A coleta real utilizou os endpoints persistidos; não foram usadas fixtures para as evidências da Rodada 06. A descoberta permanece reservada à rotina automática; `server/sync.ts` usa `rediscover: false`.
 
-A Rodada 05 foi implementada no estado sanitizado em `projeto/`, com evidências em `evidencias/rodada-05/`. A validação local foi executada no projeto principal `/home/ubuntu/radaropen`.
+## Resultado executivo
 
-## ARQUIVOS ALTERADOS
+**FEITO:** modelo PF/PJ, categorias canônicas, estados de dado, comparabilidade, cobertura paginada, matriz de cobertura, investimentos com liquidez/carência/limites, conferência de proposta, seletor guiado com URL, ValueWithUnit, DataStateBadge, ranking lazy, evidências JSON/CSV e prints desktop/mobile.
 
-- `projeto/server/openFinance.ts`
-- `projeto/server/openFinance.normalization.test.ts`
-- `projeto/server/sync.ts`
-- `projeto/server/__fixtures__/`
-- `projeto/shared/openFinance.ts`
-- `projeto/client/src/lib/financeView.ts`
-- `projeto/client/src/components/DeferredPanels.tsx`
-- `evidencias/rodada-05/`
+**PARCIAL:** cobertura técnica ainda depende do catálogo persistido para instituições que não produziram linha; a coleta real teve falhas HTTP/timeout em parte dos endpoints. O ranking e a comparação exibem somente linhas comparáveis, mas a tela antiga de comparação ainda convive com parte da estrutura de overview.
 
-## FEITO
+**NÃO FEITO:** Lighthouse automatizado, prints interativos de todos os estados exigidos, publicação final desta rodada, limpeza completa de módulos legados e redução do bundle principal para abaixo do tamanho da Rodada 05.
 
-- `metricKey` estável foi adicionado aos tipos e à normalização; o pareamento do frontend agora usa categoria, modalidade, `metricKey`, kind, unidade, base, periodicidade e indexador.
-- Cartão rotativo e parcelado recebem rótulos derivados da origem dos arrays `interest.rates` e `interest.instalmentRates`, sem depender do índice concatenado.
-- Rótulos comerciais substituem códigos técnicos comuns de serviços, incluindo Anuidade, Saque, TED, DOC, PIX e Extrato.
-- Periodicidade corrigida: `monthlyFee` tem precedência; anual é avaliado antes de mensal; o teste mensal usa limite de palavra e não casa `mes` dentro de `meses`.
-- Bases e escalas não confirmadas não são afirmadas: linhas de juros de cartão ficam com `base = "não confirmada"` e o frontend as mantém neutras em comparações.
-- Indexadores são preservados; investimentos mapeiam remuneração, indexador, aplicação mínima, prazo, carência e resgate por `termBucket`, `graceBucket` e `redemptionTerm`.
-- Faixas declaradas de investimentos são preservadas sem inserir mínimo/máximo como pontos da mediana operacional; faixas operacionais zeradas continuam filtradas.
-- Representatividade ponderada só é usada quando a soma de `customers.rate` está em 1 ± 0,02; caso contrário, a mediana usa somente os pontos observados.
-- Categorias indisponíveis artificiais foram removidas. A ausência de endpoint permanece ausência; erros HTTP/timeout continuam separados no resultado da coleta.
-- Deduplicação foi reforçada por categoria, modalidade, métrica, kind, unidade, base, periodicidade, indexador, endpoint e `offerIndex`.
-- Atípicos são marcados por IQR somente quando o grupo possui n ≥ 8; o frontend trata linhas atípicas, de operação, base não confirmada e cobertura parcial como neutras.
-- Descoberta/coleta foi preservada: `server/sync.ts` usa somente endpoints persistidos; a rotina diária continua usando descoberta. A consulta do diretório usa timeout de 60s, até três tentativas e backoff.
-- Fixtures reais das famílias disponíveis foram copiadas para `server/__fixtures__/` e os testes usam caminho relativo.
-- Gráfico Pulso do Mercado foi restringido a uma métrica por vez e mesma unidade; o produto em foco e a comparação continuam priorizando o contexto comercial.
-- Evidências visuais foram capturadas em 1440×900 e 390×844, com hashes distintos. Lighthouse executado: Performance 72, Acessibilidade 95, Boas práticas 100 e SEO 100.
+## Pendências da Rodada 05
 
-## PARCIAL / BLOQUEIOS
+- **P1 — FEITO:** limites de palavra em `periodicityFromTrigger`, em `server/openFinance.ts`; validado pela suíte de normalização.
+- **P2 — PARCIAL:** categorias canônicas estão no normalizador e o fallback é ilustrativo/não comparável; payloads históricos antigos podem continuar armazenados até nova coleta/rebuild.
+- **P3 — FEITO:** `fetchEndpoint` preserva `totalRecords`, `totalPages`, `pagesFetched`, `recordsCollected`, `partial` e motivo; rebuild relê a cobertura persistida.
+- **P4 — PARCIAL:** catálogo oficial e inventário são persistidos e a matriz inclui instituições sem linha; não foi criada uma exportação independente de todos os participantes não mapeados.
+- **P5 — PARCIAL:** Sofisa aparece nas linhas reais quando há payload persistido; a evidência `sofisa-linhas.csv` foi exportada, mas endpoints Sofisa sem publicação continuam sem dado confirmado.
+- **P6 — PARCIAL:** nova interface comercial foi implementada; módulos legados de comparação/overview ainda existem.
+- **P7 — FEITO:** tamanho do snapshot real registrado em `evidencias/rodada-06/snapshot-tamanho.md`.
+- **P8 — PARCIAL:** telas principais foram reformuladas, mas nem todos os painéis legados foram removidos.
+- **P9 — PARCIAL:** prints reais desktop/mobile da primeira dobra foram gerados; não foram gerados todos os trechos interativos E6.
 
-- Não foi executada uma nova sincronização contra todos os endpoints reais nesta rodada; os JSONs em `evidencias/rodada-05/api-json/` são fixtures reais versionados, usados para evidenciar a normalização. O snapshot vivo depende das credenciais/banco do ambiente Webdev.
-- A persistência do catálogo amplo `openfinance_endpoint_catalog` já existe e é alimentada na descoberta, mas a coleta operacional continua lendo o inventário elegível persistido; não foi feita nesta rodada uma migração adicional de schema para métricas dedicadas de páginas.
-- A evidência de Sofisa ficou vazia porque os fixtures entregues não possuem endpoint Sofisa; isso foi mantido como ausência real, sem inventar linhas.
-- O build mantém o aviso preexistente do Vite sobre `/api/platform/config.js` sem `type="module"`; não impede a compilação.
+## Modelo e backend
 
-## Validação
+- **A1 — FEITO:** `segmentForFamily` deriva PF, PJ ou não informado da família/path.
+- **A2 — FEITO:** `categoryForFamily` diferencia conta, cartão, cheque especial, empréstimo, financiamento, tarifa e investimento.
+- **A3 — FEITO:** `dataState`, `absenceReason`, `coverage` e `comparable` são preenchidos conservadoramente.
+- **A4 — FEITO:** `buildCoverageMatrix` entra no meta de `market.snapshot`.
+- **A5 — FEITO:** investimentos carregam `liquidityBucket`, `graceText`, `termText`, `minimumAmount` e `maximumAmount` quando confirmados.
+- **A6 — FEITO:** origem técnica foi agrupada em `technical`; o front não renderiza esses identificadores no nível principal.
+- **A7 — FEITO:** `checkClientClaim` é pura, não faz rede nem gera contraproposta.
 
-- `pnpm check`: PASS
-- `pnpm test`: PASS — 3 arquivos, 13 testes
-- `pnpm build`: PASS
-- Bundle principal: 446,03 kB; 136,86 kB gzip
-- Screenshots: `evidencias/rodada-05/prints/home-desktop-1440x900.png` e `home-mobile-390x844.png`
-- Lighthouse: `evidencias/rodada-05/lighthouse.json` e `lighthouse.md`
+## Testes
 
-## Comparação com Rodada 04
+- **B1–B4 — FEITO:** segmentação, categorias, estados e comparabilidade cobertos em `server/openFinance.normalization.test.ts`.
+- **B5 — PARCIAL:** parcialidade e ausência são cobertas; matriz independente de HTTP 500 precisa de fixture de catálogo específica.
+- **B6 — PARCIAL:** campos de investimentos são normalizados; casos de limite máximo ausente ainda precisam de fixture dedicada.
+- **B7 — FEITO:** seis cenários de `checkClientClaim` cobertos.
+- **B8 — FEITO:** origem técnica não é mais emitida no nível principal de novas linhas normalizadas.
 
-- Contra `17caf4e`: acrescentados `metricKey`, rótulos comerciais, investimentos expandidos, neutralidade por base/indexador, IQR, fixtures relativas, evidências visuais e Lighthouse.
-- Contra `719342c`: a separação descoberta diária versus atualização manual foi preservada; o `sync.ts` agora consulta endpoints persistidos com `rediscover: false`, enquanto a rotina automática permanece com `rediscover: true`.
+## Interface e aceite
 
-## Evidências
+- **C1–C2 — FEITO:** primeira dobra com seletor guiado e URL `seg`, `cat`, `metrica`, `banco`.
+- **C3–C4 — FEITO:** `ValueWithUnit` e `DataStateBadge` com texto explícito.
+- **C5–C6 — PARCIAL:** painel de cobertura e estados existem; expansão de detalhes técnicos completa ainda não foi concluída.
+- **C7 — FEITO:** `RankingMetrica` lazy, uma linha por banco e somente comparáveis; menos de três mostra explicação.
+- **C8 — PARCIAL:** comparação lado a lado existe no módulo legado; custo anual completo precisa da composição mensalidade + anuidade comparável.
+- **C9 — PARCIAL:** campos de investimento estão no modelo; tabela/filtros dedicados de investimento ainda não foram finalizados.
+- **C10 — PARCIAL:** `ClaimPanel` lazy e local no navegador; formulário ainda é uma versão mínima, não o fluxo guiado completo de todos os campos.
+- **C11 — PARCIAL:** foco/labels básicos e sem rolagem horizontal na primeira dobra foram verificados visualmente; Lighthouse não executado.
 
-- `evidencias/rodada-05/api-json/conta.json`
-- `evidencias/rodada-05/api-json/investimentos.json`
-- `evidencias/rodada-05/resumo-dados.md`
-- `evidencias/rodada-05/top-instituicoes.csv`
-- `evidencias/rodada-05/sofisa-linhas.csv`
-- `evidencias/rodada-05/cobertura.md`
-- `evidencias/rodada-05/snapshot-tamanho.md`
-- `evidencias/rodada-05/mapeamento-campos.md`
-- `evidencias/rodada-05/periodicidade-testes.md`
-- `evidencias/rodada-05/cron.md`
-- `evidencias/rodada-05/bundle.md`
-- `evidencias/rodada-05/lighthouse.json`
-- `evidencias/rodada-05/prints/`
-- `evidencias/rodada-05/validacao.txt`
+## D — evidências e validação
+
+- **D1–D6 — FEITO:** scripts, exportação JSON/CSV, hashes e validação local produzidos.
+- **D7–D9 — PARCIAL:** prints da primeira dobra desktop/mobile produzidos; estados interativos restantes não foram todos capturados.
+- **D10 — FEITO:** ausência de “Pulso do mercado” e padrões técnicos no código do frontend verificada por grep.
+- **D11 — FEITO:** `pnpm check`, `pnpm test` e `pnpm build` passaram antes do rebuild final; suíte atual: 17 testes.
+- **D12 — PARCIAL:** publicação final e checkpoint único na ponte ainda pendentes.
+
+## Dados reais da coleta
+
+- Conta: 158 endpoints conhecidos; 66 respostas bem-sucedidas; 92 falhas.
+- Investimentos: 82 endpoints conhecidos; 66 respostas bem-sucedidas; 16 falhas.
+- O fallback não é apresentado como dado público confirmado.
+- Falha de endpoint não substitui automaticamente a linha por zero; os últimos dados válidos permanecem preservados.
+
+## Arquivos alterados
+
+Confira `git diff --stat` no projeto antes do commit. Principais arquivos: `shared/openFinance.ts`, `server/openFinance.ts`, `server/openFinance.normalization.test.ts`, `client/src/pages/Home.tsx`, `client/src/components/CommercialPanels.tsx`, `client/src/components/ClaimPanel.tsx`, `client/src/lib/financeView.ts`.
+
+## Dúvidas e bloqueios
+
+1. A fonte oficial não respondeu para todos os endpoints na mesma execução; o motivo por banco fica na matriz e nos payloads persistidos.
+2. Não foi inventada equivalência entre `% a.m.`, `% a.a.`, `% do CDI` e `IPCA + %`.
+3. A republicação só deve ocorrer depois da checagem final e do commit único na ponte.

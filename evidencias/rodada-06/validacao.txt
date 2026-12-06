@@ -1,0 +1,5 @@
+conta: source=public-directory; fetchedAt=2026-12-06T15:53:23.000Z; products=1395; coverageMatrix=234
+investimentos: source=public-directory; fetchedAt=2026-12-06T15:53:24.000Z; products=100; coverageMatrix=29
+Exportação baseada nos snapshots persistidos e reconstruídos; nenhuma fixture foi usada.
+Coleta real concluída antes da exportação: conta 66/158 e investimentos 66/82 endpoints com resposta.
+Uma tentativa posterior de rebuild após ajuste do contrato técnico encontrou `connect ETIMEDOUT` no MySQL; não foi tratada como sucesso e não houve nova coleta externa.

@@ -1,0 +1,57 @@
+vertical,category,segment,product,metricLabel,rateMin,rateAvg,rateMax,unit,base,periodicity,dataState,comparable,lastUpdated
+conta,tarifa_avulsa,PJ,financiamento rural custeio · Tcad,Tcad,0,900,900,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,financiamento,PJ,financiamento rural custeio · Taxa de juros · PRE_FIXADO,Taxa de juros · PRE_FIXADO,1.35,1.47,1.6199999999999999,%,não confirmada,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,tarifa_avulsa,PF,Cartao Standard · MASTERCARD · Emissao Segunda Via,Emissao Segunda Via,0,20,20,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,tarifa_avulsa,PF,Cartao Standard · MASTERCARD · Anuidade,Anuidade,0,0,0,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,tarifa_avulsa,PF,Cartao Standard · MASTERCARD · Saque,Saque,0,6.7,6.7,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,cartao,PF,Cartao Standard · MASTERCARD · Juros rotativo,Juros rotativo,14.790000000000001,14.790000000000001,14.790000000000001,%,não confirmada,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,cartao,PF,Cartao Standard · MASTERCARD · Juros parcelado,Juros parcelado,11.790000000000001,11.790000000000001,11.790000000000001,%,não confirmada,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · PACOTE PADRONIZADO DE SERVIÇOS · Mensalidade do pacote,Mensalidade do pacote,0,0,0,R$,R$,mensal,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Cadastro,Cadastro,0,0,0,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · 2 Via Cartao Debito,2 Via Cartao Debito,0,0,0,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Exclusao Ccf,Exclusao Ccf,0,100,100,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Sustacao Revogacao,Sustacao Revogacao,0,25,25,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Folha Cheque,Folha Cheque,0,0,0,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Cheque administrativo,Cheque administrativo,0,20,20,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Cheque Visado,Cheque Visado,0,0,0,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Saque,Saque,0,0,0,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Extrato,Extrato,0,5,5,R$,R$,mensal,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Extrato,Extrato,0,5,5,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Microfilme,Microfilme,0,0,0,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · DOC,DOC,0,16.099999999999998,23,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · TED,TED,0,17.94,23,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Transf Recurso P,Transf Recurso P,0,0,0,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Transf Recurso E,Transf Recurso E,0,0,0,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Ordem Pagamento,Ordem Pagamento,0,20,20,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Anuidade,Anuidade,0,0,0,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Saque,Saque,0,10,10,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Avaliacao Emergencial Credito,Avaliacao Emergencial Credito,0,9.9,9.9,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Emissao Segunda Via,Emissao Segunda Via,0,20,20,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Tarifa Pagamento Contas,Tarifa Pagamento Contas,0,29.9,29.9,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PF,Conta de depósito à vista · Sms,Sms,0,0,0,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,tarifa_avulsa,PF,emprestimo credito pessoal sem consignacao · 1,1,0,0,0,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,emprestimo,PF,emprestimo credito pessoal sem consignacao · Taxa de juros · PRE_FIXADO,Taxa de juros · PRE_FIXADO,1.55,1.55,1.55,%,não confirmada,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,tarifa_avulsa,PJ,emprestimo capital giro prazo vencimento ate 365 dias · Tcad,Tcad,0,900,900,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,emprestimo,PJ,emprestimo capital giro prazo vencimento ate 365 dias · Taxa de juros · PRE_FIXADO,Taxa de juros · PRE_FIXADO,1.6500000000000001,1.8108,2.42,%,não confirmada,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,tarifa_avulsa,PF,oferta financeira · Adiant Depositante,Adiant Depositante,0,30.9,60,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,cheque_especial,PF,oferta financeira · Taxa de juros · PRE_FIXADO,Taxa de juros · PRE_FIXADO,7.93,7.93,7.93,%,não confirmada,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · NA · Mensalidade do pacote,Mensalidade do pacote,0,0,0,R$,R$,mensal,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Cadastro,Cadastro,0,900,900,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · 2 Via Cartao Debito,2 Via Cartao Debito,0,0,0,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Exclusao Ccf,Exclusao Ccf,0,100,100,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Sustacao Revogacao,Sustacao Revogacao,0,25,25,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Folha Cheque,Folha Cheque,0,0,0,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Cheque administrativo,Cheque administrativo,0,20,20,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Cheque Visado,Cheque Visado,0,0,0,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Saque,Saque,0,0,0,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Extrato,Extrato,0,5,5,R$,R$,mensal,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Extrato,Extrato,0,5,5,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Microfilme,Microfilme,0,0,0,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · DOC,DOC,0,0,0,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · TED,TED,0,16.0105,23,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Transf Recurso P,Transf Recurso P,0,0,0,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Transf Recurso E,Transf Recurso E,0,0,0,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Ordem Pagamento,Ordem Pagamento,0,20,20,R$,R$,por evento,confirmado,True,2026-12-06T15:33:17.000Z
+conta,conta,PJ,Conta de depósito à vista · Sms,Sms,0,0,0,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,tarifa_avulsa,PJ,oferta financeira · Adiant Depositante,Adiant Depositante,0,150,150,R$,R$,não informada,parcial,False,2026-12-06T15:33:17.000Z
+conta,cheque_especial,PJ,oferta financeira · Taxa de juros · PRE_FIXADO,Taxa de juros · PRE_FIXADO,7.93,7.93,7.93,%,não confirmada,não informada,parcial,False,2026-12-06T15:33:17.000Z

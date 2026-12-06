@@ -21,6 +21,12 @@ type DirectoryEndpoint = {
   version: string | null;
   status: string | null;
   endpoint: string;
+  totalRecords?: number | null;
+  totalPages?: number | null;
+  pagesFetched?: number;
+  recordsCollected?: number;
+  partial?: boolean;
+  coverageReason?: string;
 };
 type DirectoryParticipant = {
   organisationId: string;
@@ -188,6 +194,26 @@ function modalityForFamily(family: string) {
   return null;
 }
 
+function segmentForFamily(family: string): import("@shared/openFinance").Segment {
+  const normalized = family.toLowerCase();
+  if (normalized.includes("personal")) return "PF";
+  if (normalized.includes("business")) return "PJ";
+  if (normalized.includes("investments")) return "nao_aplicavel";
+  return "nao_informado";
+}
+
+function investmentTypeForFamily(family: string, rawType?: unknown): import("@shared/openFinance").InvestmentType {
+  const value = textValue(rawType)?.toUpperCase() ?? "";
+  if (value === "CDB") return "CDB";
+  if (value === "LCI") return "LCI";
+  if (value === "LCA") return "LCA";
+  if (value === "LC") return "LC";
+  if (family.includes("treasure-titles")) return "tesouro";
+  if (family.includes("funds")) return "fundo";
+  if (family.includes("variable-incomes")) return "renda_variavel";
+  return "outro";
+}
+
 function extractDirectoryCatalogEndpoints(participant: unknown): DirectoryCatalogEndpoint[] {
   const record = asRecord(participant);
   if (!record) return [];
@@ -270,24 +296,13 @@ function verticalForPhase(phase: Phase): Vertical {
 }
 
 function categoryForFamily(family: string): ProductCategory {
-  if (family.includes("accounts")) return "Conta";
-  if (family.includes("creditcards")) return "Cartões";
-  if (family.includes("loans")) return "Empréstimos";
-  if (family.includes("financings")) return "Financiamentos";
-  if (family.includes("unarranged")) return "Cheque especial";
-  if (family.includes("bank-fixed-incomes")) return "Renda fixa bancária";
-  if (family.includes("credit-fixed-incomes")) return "Renda fixa de crédito";
-  if (family.includes("funds")) return "Fundos";
-  if (family.includes("treasure-titles")) return "Tesouro";
-  if (family.includes("variable-incomes")) return "Renda Variável";
-  if (family.includes("pension")) return "Previdência";
-  if (family.includes("insurance")) return "Seguros";
-  if (family.includes("exchange")) return "Câmbio";
-  if (family.includes("acquiring")) return "Adquirência";
-  if (family.includes("invoicefinancing")) return "Antecipação de recebíveis";
-  if (family.includes("capitalization")) return "Capitalização";
-  if (family.includes("coe")) return "COE";
-  return "Renda Fixa";
+  if (family.includes("accounts")) return "conta";
+  if (family.includes("creditcards")) return "cartao";
+  if (family.includes("loans")) return "emprestimo";
+  if (family.includes("financings")) return "financiamento";
+  if (family.includes("unarranged")) return "cheque_especial";
+  if (family.includes("investments")) return "investimento";
+  return "tarifa_avulsa";
 }
 
 function scalarEntries(value: unknown, path = "", output: Array<{ path: string; value: unknown }> = [], depth = 0) {
@@ -346,6 +361,11 @@ type NormalizedMetric = {
   termBucket?: string | null;
   graceBucket?: string | null;
   redemptionTerm?: string | null;
+  liquidityBucket?: "diaria" | "com_carencia" | "no_vencimento" | "nao_informada";
+  graceText?: string | null;
+  termText?: string | null;
+  minimumAmount?: number | null;
+  maximumAmount?: number | null;
 };
 
 function median(values: number[]) {
@@ -379,10 +399,10 @@ function labelForType(value: unknown) {
 function periodicityFromTrigger(trigger: string | null, fieldName: string) {
   const text = `${trigger ?? ""} ${fieldName}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   if (fieldName.toLowerCase() === "monthlyfee") return "mensal";
-  if (/12 meses|anual|uma vez a cada 12 meses|anuidade/.test(text)) return "anual";
-  if (/\bmes\b|mensal|por mes/.test(text)) return "mensal";
-  if (/contratacao|renovacao|abertura/.test(text)) return "por contratação";
-  if (/evento|por unidade|cada|emissao|saque|transferencia|ted|doc|cheque|ordem/.test(text)) return "por evento";
+  if (/\b(12 meses|anual|uma vez a cada 12 meses|anuidade)\b/.test(text)) return "anual";
+  if (/\b(mensal|por mes|ao mes|cada mes)\b/.test(text)) return "mensal";
+  if (/\b(contratacao|renovacao|abertura)\b/.test(text)) return "por contratação";
+  if (/\b(evento|por unidade|emissao|saque|transferencia|ted|doc|cheque|ordem)\b/.test(text)) return "por evento";
   return "não informada";
 }
 
@@ -467,11 +487,17 @@ function normalizeInvestment(item: Record<string, unknown>, offerName: string, f
   const declaredMin = parseNumber(remuneration?.minimum);
   const declaredMax = parseNumber(remuneration?.maximum);
   const conditions = asRecord(item.investmentConditions);
-  const rate = metricFromPoints({ kind: "rate", metricLabel: "Remuneração", metricKey: metricKeyFor("Remuneração", indexer), offerName: `${offerName} · ${indexer}`, unit: "%", base: indexer === "CDI" ? "% do CDI" : indexer === "IPCA" ? "IPCA + % a.a." : "% a.a.", periodicity: indexer === "CDI" ? "do CDI" : "a.a.", points: prices, scale: 100, rangeMin: declaredMin === null ? (prices[0]?.value == null ? null : prices[0].value * 100) : declaredMin * 100, rangeMax: declaredMax === null ? (prices.at(-1)?.value == null ? null : prices.at(-1)!.value * 100) : declaredMax * 100, termBucket: textValue(conditions?.expirationPeriod), graceBucket: textValue(conditions?.gracePeriod), redemptionTerm: textValue(conditions?.redemptionTerm), sourcePath: `${sourcePrefix}.index.issueRemunerationRate.prices[].value`, tier: prices[0]?.tier ?? null, trigger: null, indexer, indexerMultiplier: null });
+  const graceText = textValue(conditions?.gracePeriod);
+  const termText = textValue(conditions?.expirationPeriod);
+  const redemptionTerm = textValue(conditions?.redemptionTerm);
+  const liquidityBucket = redemptionTerm?.toUpperCase().includes("VENCIMENTO") ? "no_vencimento" : graceText ? "com_carencia" : termText?.toLowerCase().includes("diari") ? "diaria" : "nao_informada";
+  const minimumAmount = parseNumber(conditions?.minimumAmount);
+  const maximumAmount = parseNumber(conditions?.maximumAmount ?? conditions?.maximumInvestmentAmount ?? conditions?.maximumValue);
+  const rate = metricFromPoints({ kind: "rate", metricLabel: "Remuneração", metricKey: metricKeyFor("Remuneração", indexer), offerName: `${offerName} · ${indexer}`, unit: "%", base: indexer === "CDI" ? "% do CDI" : indexer === "IPCA" ? "IPCA + % a.a." : "% a.a.", periodicity: indexer === "CDI" ? "do CDI" : "a.a.", points: prices, scale: 100, rangeMin: declaredMin === null ? (prices[0]?.value == null ? null : prices[0].value * 100) : declaredMin * 100, rangeMax: declaredMax === null ? (prices.at(-1)?.value == null ? null : prices.at(-1)!.value * 100) : declaredMax * 100, termBucket: termText, graceBucket: graceText, redemptionTerm, liquidityBucket, graceText, termText, minimumAmount, maximumAmount, sourcePath: `${sourcePrefix}.index.issueRemunerationRate.prices[].value`, tier: prices[0]?.tier ?? null, trigger: null, indexer, indexerMultiplier: null });
   if (rate) output.push(rate);
-  const min = parseNumber(conditions?.minimumAmount);
+  const min = minimumAmount;
   if (min !== null) {
-    output.push({ kind: "amount", metricLabel: "Aplicação mínima", offerName, unit: "R$", base: "R$", periodicity: "não se aplica", values: [min], average: null, sourcePath: `${sourcePrefix}.investmentConditions.minimumAmount`, tierCount: 1, trigger: null, tier: null, valueMethod: "not_applicable" });
+    output.push({ kind: "amount", metricLabel: "Aplicação mínima", offerName, unit: "R$", base: "R$", periodicity: "não se aplica", values: [min], average: null, minimumAmount, maximumAmount, sourcePath: `${sourcePrefix}.investmentConditions.minimumAmount`, tierCount: 1, trigger: null, tier: null, valueMethod: "not_applicable" });
   }
   return output;
 }
@@ -522,15 +548,21 @@ export function normalizePayload(payload: unknown, endpoint: DirectoryEndpoint, 
     return normalizeItem(item, endpoint.family.toLowerCase(), `data[${offerIndex}]`).map((metric, metricIndex) => {
       const values = metric.values; const min = metric.kind === "amount" ? null : metric.rangeMin ?? Math.min(...values); const max = metric.kind === "amount" ? null : metric.rangeMax ?? Math.max(...values);
       const missing = !values.length;
-      const category = categoryForFamily(endpoint.family);
+      const category = metric.kind === "fee" && metric.metricLabel !== "Mensalidade do pacote" && !endpoint.family.toLowerCase().includes("accounts") ? "tarifa_avulsa" : categoryForFamily(endpoint.family);
+      const segment = segmentForFamily(endpoint.family);
+      const ageDays = Math.max(0, (Date.now() - new Date(fetchedAt).getTime()) / 86_400_000);
+      const endpointPartial = Boolean(endpoint.partial);
+      const isConfirmed = !missing && !endpointPartial && ageDays <= 7 && metric.base !== "não confirmada" && metric.periodicity !== "não informada" && segment !== "nao_informado";
+      const dataState = missing ? "sem_dado" as const : endpointPartial ? "parcial" as const : ageDays > 7 ? "desatualizado" as const : isConfirmed ? "confirmado" as const : "parcial" as const;
+      const comparable = dataState === "confirmado" && metric.kind !== "amount" && metric.base !== "não confirmada" && metric.periodicity !== "não informada" && segment !== "nao_informado" && !metric.indexerMultiplier;
       const offerName = metric.offerName;
       return {
         id: `${endpoint.institutionCode}-${endpoint.phase}-${endpoint.family}-${stableHash(`${endpoint.endpoint}-${offerIndex}-${metricIndex}`)}`.replace(/[^a-z0-9-]/gi, "-"),
         institution: institution.name, institutionCode: endpoint.institutionCode, isSofisa: institution.isSofisa, vertical: verticalForPhase(endpoint.phase), category,
-        product: `${offerName} · ${metric.metricLabel}`, offerName, metricLabel: metric.metricLabel, metricKey: metric.metricKey ?? metricKeyFor(metric.metricLabel), base: metric.base, indexer: metric.indexer ?? null, indexerMultiplier: metric.indexerMultiplier ?? null,
+        product: `${offerName} · ${metric.metricLabel}`, offerName, metricLabel: metric.metricLabel, metricKey: metric.metricKey ?? metricKeyFor(metric.metricLabel), segment, investmentType: endpoint.family.toLowerCase().includes("investments") ? investmentTypeForFamily(endpoint.family, item.investmentType) : undefined, dataState, comparable, absenceReason: missing ? "nao_coletado" as const : undefined, absenceDetail: missing ? endpoint.coverageReason ?? "endpoint respondeu sem valor normalizável" : undefined, base: metric.base, indexer: metric.indexer ?? null, indexerMultiplier: metric.indexerMultiplier ?? null,
         rateMin: min, rateAvg: metric.kind === "amount" ? null : metric.average, rateMax: max, amountMin: metric.kind === "amount" ? Math.min(...values) : null, amountMax: metric.kind === "amount" ? Math.max(...values) : null,
-        kind: metric.kind, family: endpoint.family, modality: modalityForFamily(endpoint.family), sourcePath: metric.sourcePath, sourceEndpoint: endpoint.endpoint, offerIndex,
-        tierCount: metric.tierCount, tier: metric.tier, trigger: metric.trigger, termBucket: metric.termBucket ?? null, graceBucket: metric.graceBucket ?? null, redemptionTerm: metric.redemptionTerm ?? null, valueMethod: metric.valueMethod, coverage: missing ? "parcial" as const : "completo" as const, coverageReason: missing ? "endpoint respondeu sem valor normalizável" : undefined, unit: metric.unit, periodicity: metric.periodicity,
+        kind: metric.kind, modality: modalityForFamily(endpoint.family),
+        tierCount: metric.tierCount, tier: metric.tier, termBucket: metric.termBucket ?? null, graceBucket: metric.graceBucket ?? null, redemptionTerm: metric.redemptionTerm ?? null, liquidityBucket: metric.liquidityBucket, graceText: metric.graceText, termText: metric.termText, minimumAmount: metric.minimumAmount ?? (metric.kind === "amount" ? min : null), maximumAmount: metric.maximumAmount ?? null, technical: { sourcePath: metric.sourcePath, sourceEndpoint: endpoint.endpoint, family: endpoint.family, serviceCode: metric.metricKey, trigger: metric.trigger }, valueMethod: metric.valueMethod, coverage: missing || endpointPartial ? "parcial" as const : "completo" as const, coverageReason: endpoint.coverageReason ?? (missing ? "endpoint respondeu sem valor normalizável" : undefined), recordsCollected: endpoint.recordsCollected, totalRecords: endpoint.totalRecords, unit: metric.unit, periodicity: metric.periodicity,
         detail: `${metric.metricLabel} · ${metric.base}`, source: "public-directory" as const, lastUpdated: fetchedAt, isOutlier: false, dataQuality: missing ? "missing" : "valid",
       } satisfies FinanceProduct;
     });
@@ -546,7 +578,7 @@ async function readPersistedSnapshot(vertical: Vertical) {
     if (!snapshot) return null;
     const parsed = JSON.parse(snapshot.payload) as FinanceProduct[];
     if (!Array.isArray(parsed) || parsed.length === 0) return null;
-    return { products: parsed, meta: { source: snapshot.source as DataSource, sourceLabel: snapshot.source === "public-directory" ? "Open Finance Brasil · cache normalizado" : "Base de referência · fallback local", fetchedAt: snapshot.fetchedAt.toISOString(), participantsCount: snapshot.participantsCount, endpointsDiscovered: snapshot.endpointsDiscovered ?? 0, endpointsSucceeded: snapshot.endpointsSucceeded ?? 0, endpointsFailed: snapshot.endpointsFailed ?? 0 } satisfies SnapshotMeta };
+    return { products: parsed, meta: { source: snapshot.source as DataSource, sourceLabel: snapshot.source === "public-directory" ? "Open Finance Brasil · cache normalizado" : "Base de referência · fallback local", fetchedAt: snapshot.fetchedAt.toISOString(), participantsCount: snapshot.participantsCount, endpointsDiscovered: snapshot.endpointsDiscovered ?? 0, endpointsSucceeded: snapshot.endpointsSucceeded ?? 0, endpointsFailed: snapshot.endpointsFailed ?? 0, coverageMatrix: buildCoverageMatrix(parsed, vertical), snapshotBytes: Buffer.byteLength(snapshot.payload, "utf8") } satisfies SnapshotMeta };
   } catch (error) {
     console.warn("[OpenFinance] Falha ao ler snapshot persistido:", error);
     return null;
@@ -563,8 +595,10 @@ async function readPersistedActualProducts(vertical: Vertical): Promise<Record<s
     for (const row of rows) {
       if (!row.payload || !SUPPORTED_ENDPOINT_PATH.test(row.endpoint)) continue;
       try {
-        const endpoint: DirectoryEndpoint = { institutionCode: row.institutionCode, organisationName: row.institutionName, registrationNumber: null, organisationId: null, phase, family: row.family, version: null, status: "Active", endpoint: row.endpoint };
-        const products = normalizePayload(JSON.parse(row.payload), endpoint, row.fetchedAt.toISOString());
+        const payload = JSON.parse(row.payload) as unknown;
+        const coverage = asRecord(asRecord(payload)?.coverage);
+        const endpoint: DirectoryEndpoint = { institutionCode: row.institutionCode, organisationName: row.institutionName, registrationNumber: null, organisationId: null, phase, family: row.family, version: null, status: "Active", endpoint: row.endpoint, totalRecords: parseNumber(coverage?.totalRecords), totalPages: parseNumber(coverage?.totalPages), pagesFetched: parseNumber(coverage?.pagesFetched) ?? undefined, recordsCollected: parseNumber(coverage?.recordsCollected) ?? undefined, partial: coverage?.partial === true, coverageReason: textValue(coverage?.reason) ?? undefined };
+        const products = normalizePayload(payload, endpoint, row.fetchedAt.toISOString());
         if (products.length) byBank[row.institutionCode] = [...(byBank[row.institutionCode] ?? []), ...products];
       } catch { /* payload antigo inválido permanece ignorado */ }
     }
@@ -592,6 +626,28 @@ function markIqrOutliers(products: FinanceProduct[]) {
   return products.map(product => outliers.has(product.id) ? { ...product, isOutlier: true, dataQuality: "atypical" as const } : product);
 }
 
+function buildCoverageMatrix(products: FinanceProduct[], vertical: Vertical) {
+  const categories = vertical === "conta" ? ["conta", "cartao", "cheque_especial", "emprestimo", "financiamento", "tarifa_avulsa"] : ["investimento"];
+  const banks = new Map<string, { name: string; products: FinanceProduct[] }>();
+  for (const product of products) banks.set(product.institutionCode, { name: product.institution, products: [...(banks.get(product.institutionCode)?.products ?? []), product] });
+  for (const institution of institutions) if (!banks.has(institution.code)) banks.set(institution.code, { name: institution.name, products: [] });
+  return [...banks.entries()].flatMap(([institutionCode, bank]) => categories.map(category => {
+    const rows = bank.products.filter(product => product.category === category);
+    const partial = rows.some(product => product.dataState === "parcial" || product.coverage === "parcial");
+    const failed = rows.some(product => product.absenceReason === "falha_coleta");
+    return {
+      institution: bank.name,
+      institutionCode,
+      category,
+      segment: vertical === "investimentos" ? "nao_aplicavel" as const : (rows[0]?.segment ?? "nao_informado" as const),
+      state: failed ? "falha" as const : rows.length ? partial ? "parcial" as const : "com_dado" as const : "sem_dado" as const,
+      recordsCollected: rows.reduce((sum, row) => sum + (row.recordsCollected ?? 0), 0),
+      totalRecords: rows.length ? rows.reduce((sum, row) => sum + (row.totalRecords ?? 0), 0) || null : null,
+      reason: rows.length ? partial ? "endpoint com cobertura parcial" : "linha normalizada disponível" : "sem linha persistida; verificar catálogo elegível",
+    };
+  }));
+}
+
 function productsFromPersistedBanks(actualByBank: Record<string, FinanceProduct[]>, vertical: Vertical, fetchedAt: string): FinanceProduct[] {
   const codes = new Set([...institutions.map(institution => institution.code), ...Object.keys(actualByBank)]);
   const products = [...codes].flatMap(code => {
@@ -599,7 +655,7 @@ function productsFromPersistedBanks(actualByBank: Record<string, FinanceProduct[
     if (!Object.prototype.hasOwnProperty.call(actualByBank, code)) return [];
     const seen = new Set<string>();
     const normalized = actual.filter(product => {
-      const key = `${product.category}|${product.modality}|${product.metricKey ?? ""}|${product.kind}|${product.unit}|${product.base}|${product.periodicity}|${product.indexer ?? ""}|${product.sourceEndpoint ?? ""}|${product.offerIndex ?? 0}`;
+      const key = `${product.category}|${product.modality}|${product.metricKey ?? ""}|${product.kind}|${product.unit}|${product.base}|${product.periodicity}|${product.indexer ?? ""}|${product.technical?.sourceEndpoint ?? ""}|${product.offerIndex ?? 0}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
@@ -709,6 +765,9 @@ async function fetchEndpoint(endpoint: DirectoryEndpoint, fetchedAt: Date) {
   if (!nextUrl.searchParams.has("page-size")) nextUrl.searchParams.set("page-size", "100");
   let responseStatus: number | null = null;
   let lastError: string | null = null;
+  let officialTotalPages: number | null = null;
+  let officialTotalRecords: number | null = null;
+  let stopReason: string | null = null;
   for (let page = 0; page < 60 && nextUrl && Date.now() - started < 90_000; page += 1) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), BANK_TIMEOUT_MS);
@@ -720,6 +779,9 @@ async function fetchEndpoint(endpoint: DirectoryEndpoint, fetchedAt: Date) {
       const parsed = JSON.parse(body) as unknown;
       pages.push(parsed);
       const record = asRecord(parsed);
+      const meta = asRecord(record?.meta);
+      officialTotalPages ??= parseNumber(meta?.totalPages);
+      officialTotalRecords ??= parseNumber(meta?.totalRecords);
       const candidate = textValue(asRecord(record?.links)?.next);
       if (!candidate) { nextUrl = null as unknown as URL; break; }
       const candidateUrl = new URL(candidate, nextUrl);
@@ -728,20 +790,30 @@ async function fetchEndpoint(endpoint: DirectoryEndpoint, fetchedAt: Date) {
       nextUrl = candidateUrl;
     } catch (error) {
       lastError = error instanceof Error ? error.name === "AbortError" ? `timeout após ${BANK_TIMEOUT_MS / 1000}s` : error.message : String(error);
+      stopReason = lastError;
       break;
     } finally { clearTimeout(timer); }
   }
+  if (!nextUrl && officialTotalPages !== null && pages.length < officialTotalPages) stopReason = "paginação interrompida antes do total oficial";
+  if (pages.length >= 60 && nextUrl) stopReason = "limite de 60 páginas atingido";
+  if (Date.now() - started >= 90_000 && nextUrl) stopReason = "limite de 90 segundos atingido";
+  const recordsCollected = pages.reduce<number>((sum, page) => {
+    const data = asRecord(page)?.data;
+    return sum + (Array.isArray(data) ? data.length : 0);
+  }, 0);
+  const partial = Boolean(stopReason) || (officialTotalPages !== null && pages.length < officialTotalPages) || (officialTotalRecords !== null && recordsCollected < officialTotalRecords);
   if (!pages.length) {
     await persistEndpointResult(endpoint, { status: responseStatus, error: lastError ?? "limite de paginação/tempo excedido" }, fetchedAt);
     return { endpoint, success: false, products: [] as FinanceProduct[] };
   }
-  const merged = pages.length === 1 ? pages[0] : (() => {
+  const merged = pages.length === 1 ? { ...(asRecord(pages[0]) ?? {}), coverage: { totalRecords: officialTotalRecords, totalPages: officialTotalPages, pagesFetched: pages.length, recordsCollected, partial, reason: stopReason } } : (() => {
     const first = asRecord(pages[0]);
     const records = pages.flatMap(page => { const value = asRecord(page); return Array.isArray(value?.data) ? value.data : []; });
-    return { ...(first ?? {}), data: records, coverage: { totalPages: pages.length, pagesFetched: pages.length, recordsCollected: records.length, partial: Boolean(lastError) } };
+    return { ...(first ?? {}), data: records, coverage: { totalRecords: officialTotalRecords, totalPages: officialTotalPages, pagesFetched: pages.length, recordsCollected: records.length, partial, reason: stopReason } };
   })();
   await persistEndpointResult(endpoint, { status: responseStatus, payload: JSON.stringify(merged) }, fetchedAt);
-  return { endpoint, success: true, products: normalizePayload(merged, endpoint, fetchedAt.toISOString()), pagesFetched: pages.length, partial: Boolean(lastError) };
+  const coveredEndpoint = { ...endpoint, totalRecords: officialTotalRecords, totalPages: officialTotalPages, pagesFetched: pages.length, recordsCollected, partial, coverageReason: stopReason ?? undefined };
+  return { endpoint: coveredEndpoint, success: true, products: normalizePayload(merged, coveredEndpoint, fetchedAt.toISOString()), pagesFetched: pages.length, partial };
 }
 async function mapConcurrent<T, R>(items: T[], concurrency: number, worker: (item: T) => Promise<R>): Promise<R[]> {
   const results: R[] = [];
@@ -814,7 +886,7 @@ async function refreshMarketSnapshotInternal(vertical: Vertical, options: Refres
   for (const result of results) if (result.products.length) actualByBank[result.endpoint.institutionCode] = [...(actualByBank[result.endpoint.institutionCode] ?? []), ...result.products];
   const products = productsFromPersistedBanks(actualByBank, vertical, startedAt.toISOString());
   const source: DataSource = succeeded > 0 ? "public-directory" : "fallback";
-  const meta: SnapshotMeta = { source, sourceLabel: source === "public-directory" ? "Open Finance Brasil · cache normalizado" : "Diretório consultado · últimos dados válidos preservados", fetchedAt: startedAt.toISOString(), participantsCount, endpointsDiscovered: endpoints.length, endpointsSucceeded: succeeded, endpointsFailed: failed, persistedEndpoints: succeeded, failedEndpoints: failed };
+  const meta: SnapshotMeta = { source, sourceLabel: source === "public-directory" ? "Open Finance Brasil · cache normalizado" : "Diretório consultado · últimos dados válidos preservados", fetchedAt: startedAt.toISOString(), participantsCount, endpointsDiscovered: endpoints.length, endpointsSucceeded: succeeded, endpointsFailed: failed, persistedEndpoints: succeeded, failedEndpoints: failed, coverageMatrix: buildCoverageMatrix(products, vertical), snapshotBytes: Buffer.byteLength(JSON.stringify(products), "utf8") };
   cache[vertical] = products.map(product => ({ ...product, lastUpdated: product.lastUpdated || startedAt.toISOString() }));
   metadata[vertical] = meta;
   await persistSnapshot(vertical, cache[vertical]!, meta);
@@ -834,7 +906,7 @@ export async function rebuildMarketSnapshotFromPayloads(vertical: Vertical): Pro
   const products = productsFromPersistedBanks(actualByBank, vertical, rebuiltAt);
   const hasActual = products.some(product => product.source === "public-directory");
   if (!hasActual) return current;
-  const meta: SnapshotMeta = { ...current.meta, source: "public-directory", sourceLabel: "Open Finance Brasil · cache normalizado", fetchedAt: rebuiltAt };
+  const meta: SnapshotMeta = { ...current.meta, source: "public-directory", sourceLabel: "Open Finance Brasil · cache normalizado", fetchedAt: rebuiltAt, coverageMatrix: buildCoverageMatrix(products, vertical), snapshotBytes: Buffer.byteLength(JSON.stringify(products), "utf8") };
   cache[vertical] = products;
   metadata[vertical] = meta;
   await persistSnapshot(vertical, products, meta);

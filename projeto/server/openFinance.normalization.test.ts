@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { normalizePayload } from "./openFinance";
+import { checkClientClaim, getFallbackProducts, type FinanceProduct } from "../shared/openFinance";
 
 const fixtureDir = resolve(import.meta.dirname, "__fixtures__");
 function fixture(name: string) {
@@ -43,7 +44,7 @@ describe("normalização explícita por família com fixtures reais", () => {
     expect(annual?.rateMin).toBe(0);
     expect(annual?.rateMax).toBeCloseTo(238.92, 2);
     expect(products.some(product => product.metricLabel === "Juros rotativo")).toBe(true);
-    expect(products.every(product => product.sourcePath !== "operationRate")).toBe(true);
+    expect(products.every(product => product.technical?.sourcePath !== "operationRate" && !Object.prototype.hasOwnProperty.call(product, "sourceEndpoint"))).toBe(true);
   });
 
   it("normaliza LCI com indexador e exclui faixas zeradas, preservando aplicação mínima", () => {
@@ -60,5 +61,42 @@ describe("normalização explícita por família com fixtures reais", () => {
 
   it("não cria dado a partir de campos genéricos proibidos", () => {
     expect(normalizePayload({ data: [{ customers: { rate: 0.5 }, operationRate: 2, code: "X", name: "X", value: 5 }] }, endpoint("opendata-accounts_personal-accounts", "sofisa", "Banco Sofisa"), "2026-12-05T00:00:00.000Z")).toHaveLength(0);
+  });
+
+  it("deriva PF/PJ da família e separa empréstimo de cheque especial", () => {
+    const payload = { data: [{ name: "Oferta empresarial com nome pessoal", interestRates: [{ minimumRate: 0.1, maximumRate: 0.2, applications: [{ indexer: { rate: 0.15 }, customers: { rate: 1 } }] }] }] };
+    const personal = normalizePayload(payload, endpoint("opendata-loans_personal-loans", "itau", "Itaú"), "2026-12-06T00:00:00.000Z");
+    const business = normalizePayload(payload, endpoint("opendata-loans_business-loans", "itau", "Itaú"), "2026-12-06T00:00:00.000Z");
+    expect(personal[0]?.segment).toBe("PF");
+    expect(business[0]?.segment).toBe("PJ");
+    expect(personal[0]?.category).toBe("emprestimo");
+    const overdraft = normalizePayload(payload, endpoint("opendata-unarranged_personal-unarranged-account-overdraft", "itau", "Itaú"), "2026-12-06T00:00:00.000Z");
+    expect(overdraft[0]?.category).toBe("cheque_especial");
+  });
+
+  it("marca base não confirmada como não comparável e fallback como ilustrativo", () => {
+    const rows = normalizePayload({ data: [{ interestRates: [{ applications: [{ indexer: { rate: 0.1 }, customers: { rate: 1 } }] }] }] }, endpoint("opendata-loans_personal-loans", "itau", "Itaú"), "2026-12-06T00:00:00.000Z");
+    expect(rows[0]?.dataState).not.toBe("confirmado");
+    expect(rows[0]?.comparable).toBe(false);
+    expect(getFallbackProducts("conta").every(row => row.dataState === "ilustrativo" && row.comparable === false)).toBe(true);
+  });
+
+  it("propaga a coleta parcial para todas as linhas do endpoint", () => {
+    const partialEndpoint = { ...endpoint("opendata-accounts_personal-accounts", "itau", "Itaú"), partial: true, coverageReason: "páginas buscadas < totalPages", recordsCollected: 1, totalRecords: 3 };
+    const rows = normalizePayload(fixture("accounts").payload, partialEndpoint, "2026-12-06T00:00:00.000Z");
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every(row => row.dataState === "parcial" && row.comparable === false)).toBe(true);
+  });
+
+  it("confere alegações sem converter unidade ou misturar segmento", () => {
+    const offer = (overrides: Partial<FinanceProduct> = {}): FinanceProduct => ({ id: "x", institution: "Itaú", institutionCode: "itau", isSofisa: false, vertical: "conta", category: "emprestimo", product: "Empréstimo", metricKey: "JUROS", segment: "PF", dataState: "confirmado", comparable: true, rateMin: 4, rateAvg: 5, rateMax: 6, unit: "%", base: "%", periodicity: "a.m.", detail: "", source: "public-directory", lastUpdated: new Date().toISOString(), kind: "rate", ...overrides });
+    const base = offer();
+    const claim = { institution: "Itaú", segment: "PF" as const, category: "emprestimo" as const, metricKey: "JUROS", value: 5, unit: "%", base: "%", periodicity: "a.m." };
+    expect(checkClientClaim(claim, [base]).verdict).toBe("dentro_do_publico");
+    expect(checkClientClaim({ ...claim, value: 3 }, [base]).verdict).toBe("melhor_que_o_publico");
+    expect(checkClientClaim({ ...claim, value: 8 }, [base]).verdict).toBe("pior_que_o_publico");
+    expect(checkClientClaim({ ...claim, periodicity: "a.a." }, [base]).verdict).toBe("nao_verificavel");
+    expect(checkClientClaim({ ...claim, segment: "PJ" }, [base]).verdict).toBe("nao_verificavel");
+    expect(checkClientClaim({ ...claim, institution: "Banco sem linha" }, [base]).verdict).toBe("nao_verificavel");
   });
 });

@@ -9,8 +9,8 @@ export function institutionsFromProducts(products: FinanceProduct[]): Institutio
   for (const product of products) if (!byCode.has(product.institutionCode)) byCode.set(product.institutionCode, { code: product.institutionCode, name: product.institution, shortName: product.institution.length > 18 ? `${product.institution.slice(0, 18)}…` : product.institution, color: product.isSofisa ? "#D7F06B" : institutionColors[byCode.size % institutionColors.length], isSofisa: product.isSofisa });
   return [...byCode.values()].sort((a, b) => Number(b.isSofisa) - Number(a.isSofisa) || a.name.localeCompare(b.name, "pt-BR"));
 }
-export function technicalFamily(product: FinanceProduct) { return product.family ?? product.detail.split(" · ")[0]?.toLowerCase() ?? ""; }
-export function baseOffer(product: FinanceProduct) { return product.product.replace(/ · Oferta \d+$/, ""); }
+export function technicalFamily(product: FinanceProduct) { return product.technical?.family ?? product.family ?? product.detail.split(" · ")[0]?.toLowerCase() ?? ""; }
+export function baseOffer(product: FinanceProduct) { return commercialLabelForFamily(product.technical?.family ?? product.family ?? "", product.category); }
 export function commercialProductLabel(product: FinanceProduct) { const family = technicalFamily(product); return family ? (product.product.includes("—") || product.product.includes("Oferta") ? product.product : commercialLabelForFamily(family, product.category)) : product.product; }
 export function exactProductUpdatedLabel(date?: string) { if (!date || new Date(date).getTime() <= 0) return "Data indisponível"; return `${new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" }).format(new Date(date))} · horário de Brasília`; }
 export function exactUpdatedLabel(date?: string) { if (!date || new Date(date).getTime() <= 0) return "Aguardando primeira sincronização"; return `${new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" }).format(new Date(date))} · horário de Brasília`; }

@@ -1,0 +1,264 @@
+institution,institutionCode,category,segment,state,recordsCollected,totalRecords,reason
+Banco Sofisa,sofisa,conta,PF,parcial,0,,endpoint com cobertura parcial
+Banco Sofisa,sofisa,cartao,PF,parcial,0,,endpoint com cobertura parcial
+Banco Sofisa,sofisa,cheque_especial,PF,parcial,0,,endpoint com cobertura parcial
+Banco Sofisa,sofisa,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+Banco Sofisa,sofisa,financiamento,PJ,parcial,0,,endpoint com cobertura parcial
+Banco Sofisa,sofisa,tarifa_avulsa,PJ,parcial,0,,endpoint com cobertura parcial
+Itaú Unibanco,itau,conta,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Itaú Unibanco,itau,cartao,PF,parcial,0,,endpoint com cobertura parcial
+Itaú Unibanco,itau,cheque_especial,PF,parcial,0,,endpoint com cobertura parcial
+Itaú Unibanco,itau,emprestimo,PJ,parcial,0,,endpoint com cobertura parcial
+Itaú Unibanco,itau,financiamento,PF,parcial,0,,endpoint com cobertura parcial
+Itaú Unibanco,itau,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+BTG Pactual,btg,conta,PJ,parcial,0,,endpoint com cobertura parcial
+BTG Pactual,btg,cartao,PF,parcial,0,,endpoint com cobertura parcial
+BTG Pactual,btg,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BTG Pactual,btg,emprestimo,PJ,parcial,0,,endpoint com cobertura parcial
+BTG Pactual,btg,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BTG Pactual,btg,tarifa_avulsa,PJ,parcial,0,,endpoint com cobertura parcial
+Banco do Brasil,bb,conta,PF,parcial,0,,endpoint com cobertura parcial
+Banco do Brasil,bb,cartao,PJ,parcial,0,,endpoint com cobertura parcial
+Banco do Brasil,bb,cheque_especial,PF,parcial,0,,endpoint com cobertura parcial
+Banco do Brasil,bb,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+Banco do Brasil,bb,financiamento,PJ,parcial,0,,endpoint com cobertura parcial
+Banco do Brasil,bb,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+Santander,santander,conta,PF,parcial,0,,endpoint com cobertura parcial
+Santander,santander,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Santander,santander,cheque_especial,PF,parcial,0,,endpoint com cobertura parcial
+Santander,santander,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+Santander,santander,financiamento,PF,parcial,0,,endpoint com cobertura parcial
+Santander,santander,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+XP Investimentos,xp,conta,PF,parcial,0,,endpoint com cobertura parcial
+XP Investimentos,xp,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+XP Investimentos,xp,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+XP Investimentos,xp,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+XP Investimentos,xp,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+XP Investimentos,xp,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,org-1c755v,conta,PJ,com_dado,0,,linha normalizada disponível
+NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,org-1c755v,cartao,PJ,parcial,0,,endpoint com cobertura parcial
+NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,org-1c755v,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,org-1c755v,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,org-1c755v,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,org-1c755v,tarifa_avulsa,PF,com_dado,0,,linha normalizada disponível
+PICPAY,org-sy7j1,conta,PJ,parcial,0,,endpoint com cobertura parcial
+PICPAY,org-sy7j1,cartao,PF,parcial,0,,endpoint com cobertura parcial
+PICPAY,org-sy7j1,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+PICPAY,org-sy7j1,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+PICPAY,org-sy7j1,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+PICPAY,org-sy7j1,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+AYMORE CFI S.A.,org-h7tsb0,conta,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+AYMORE CFI S.A.,org-h7tsb0,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+AYMORE CFI S.A.,org-h7tsb0,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+AYMORE CFI S.A.,org-h7tsb0,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+AYMORE CFI S.A.,org-h7tsb0,financiamento,PJ,parcial,0,,endpoint com cobertura parcial
+AYMORE CFI S.A.,org-h7tsb0,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA,org-8ep4d6,conta,PF,parcial,0,,endpoint com cobertura parcial
+MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA,org-8ep4d6,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA,org-8ep4d6,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA,org-8ep4d6,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA,org-8ep4d6,financiamento,PF,parcial,0,,endpoint com cobertura parcial
+MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA,org-8ep4d6,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+GETNET ADQUIRENCIA E SERVICOS PARA MEIOS DE PAGAMENTO S A,org-1nij1gp,conta,PF,parcial,0,,endpoint com cobertura parcial
+GETNET ADQUIRENCIA E SERVICOS PARA MEIOS DE PAGAMENTO S A,org-1nij1gp,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+GETNET ADQUIRENCIA E SERVICOS PARA MEIOS DE PAGAMENTO S A,org-1nij1gp,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+GETNET ADQUIRENCIA E SERVICOS PARA MEIOS DE PAGAMENTO S A,org-1nij1gp,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+GETNET ADQUIRENCIA E SERVICOS PARA MEIOS DE PAGAMENTO S A,org-1nij1gp,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+GETNET ADQUIRENCIA E SERVICOS PARA MEIOS DE PAGAMENTO S A,org-1nij1gp,tarifa_avulsa,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+ACESSO SOLUCOES PAGAMENTO SA,org-1bslzzf,conta,PF,parcial,0,,endpoint com cobertura parcial
+ACESSO SOLUCOES PAGAMENTO SA,org-1bslzzf,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+ACESSO SOLUCOES PAGAMENTO SA,org-1bslzzf,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+ACESSO SOLUCOES PAGAMENTO SA,org-1bslzzf,emprestimo,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+ACESSO SOLUCOES PAGAMENTO SA,org-1bslzzf,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+ACESSO SOLUCOES PAGAMENTO SA,org-1bslzzf,tarifa_avulsa,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BCO DO ESTADO DO RS S.A.,org-10i3av6,conta,PF,parcial,0,,endpoint com cobertura parcial
+BCO DO ESTADO DO RS S.A.,org-10i3av6,cartao,PF,parcial,0,,endpoint com cobertura parcial
+BCO DO ESTADO DO RS S.A.,org-10i3av6,cheque_especial,PF,parcial,0,,endpoint com cobertura parcial
+BCO DO ESTADO DO RS S.A.,org-10i3av6,emprestimo,PJ,parcial,0,,endpoint com cobertura parcial
+BCO DO ESTADO DO RS S.A.,org-10i3av6,financiamento,PF,parcial,0,,endpoint com cobertura parcial
+BCO DO ESTADO DO RS S.A.,org-10i3av6,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+BCO MERCANTIL DO BRASIL S.A.,org-1vqk2ub,conta,PJ,parcial,0,,endpoint com cobertura parcial
+BCO MERCANTIL DO BRASIL S.A.,org-1vqk2ub,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BCO MERCANTIL DO BRASIL S.A.,org-1vqk2ub,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BCO MERCANTIL DO BRASIL S.A.,org-1vqk2ub,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+BCO MERCANTIL DO BRASIL S.A.,org-1vqk2ub,financiamento,PF,parcial,0,,endpoint com cobertura parcial
+BCO MERCANTIL DO BRASIL S.A.,org-1vqk2ub,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+CIELO S.A.,org-s90ecy,conta,PJ,com_dado,0,,linha normalizada disponível
+CIELO S.A.,org-s90ecy,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+CIELO S.A.,org-s90ecy,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+CIELO S.A.,org-s90ecy,emprestimo,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+CIELO S.A.,org-s90ecy,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+CIELO S.A.,org-s90ecy,tarifa_avulsa,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BCO AGIBANK S.A.,org-17jifxj,conta,PF,parcial,0,,endpoint com cobertura parcial
+BCO AGIBANK S.A.,org-17jifxj,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BCO AGIBANK S.A.,org-17jifxj,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BCO AGIBANK S.A.,org-17jifxj,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+BCO AGIBANK S.A.,org-17jifxj,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BCO AGIBANK S.A.,org-17jifxj,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+CREFISA S.A. CFI,org-5u2ijs,conta,PJ,parcial,0,,endpoint com cobertura parcial
+CREFISA S.A. CFI,org-5u2ijs,cartao,PF,parcial,0,,endpoint com cobertura parcial
+CREFISA S.A. CFI,org-5u2ijs,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+CREFISA S.A. CFI,org-5u2ijs,emprestimo,PJ,parcial,0,,endpoint com cobertura parcial
+CREFISA S.A. CFI,org-5u2ijs,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+CREFISA S.A. CFI,org-5u2ijs,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+BANCO PAN,org-lzoube,conta,PF,parcial,0,,endpoint com cobertura parcial
+BANCO PAN,org-lzoube,cartao,PF,parcial,0,,endpoint com cobertura parcial
+BANCO PAN,org-lzoube,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BANCO PAN,org-lzoube,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+BANCO PAN,org-lzoube,financiamento,PF,parcial,0,,endpoint com cobertura parcial
+BANCO PAN,org-lzoube,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+BCO SAFRA S.A.,org-1mij5ri,conta,PF,parcial,0,,endpoint com cobertura parcial
+BCO SAFRA S.A.,org-1mij5ri,cartao,PJ,parcial,0,,endpoint com cobertura parcial
+BCO SAFRA S.A.,org-1mij5ri,cheque_especial,PJ,parcial,0,,endpoint com cobertura parcial
+BCO SAFRA S.A.,org-1mij5ri,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+BCO SAFRA S.A.,org-1mij5ri,financiamento,PF,parcial,0,,endpoint com cobertura parcial
+BCO SAFRA S.A.,org-1mij5ri,tarifa_avulsa,PJ,parcial,0,,endpoint com cobertura parcial
+BCO GUANABARA S.A.,org-v0i0r7,conta,PJ,parcial,0,,endpoint com cobertura parcial
+BCO GUANABARA S.A.,org-v0i0r7,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BCO GUANABARA S.A.,org-v0i0r7,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BCO GUANABARA S.A.,org-v0i0r7,emprestimo,PJ,parcial,0,,endpoint com cobertura parcial
+BCO GUANABARA S.A.,org-v0i0r7,financiamento,PJ,parcial,0,,endpoint com cobertura parcial
+BCO GUANABARA S.A.,org-v0i0r7,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+STONE PAGAMENTOS S.A.,org-15sensb,conta,PF,com_dado,0,,linha normalizada disponível
+STONE PAGAMENTOS S.A.,org-15sensb,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+STONE PAGAMENTOS S.A.,org-15sensb,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+STONE PAGAMENTOS S.A.,org-15sensb,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+STONE PAGAMENTOS S.A.,org-15sensb,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+STONE PAGAMENTOS S.A.,org-15sensb,tarifa_avulsa,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,org-hvie88,conta,PF,parcial,0,,endpoint com cobertura parcial
+CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,org-hvie88,cartao,PF,parcial,0,,endpoint com cobertura parcial
+CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,org-hvie88,cheque_especial,PF,parcial,0,,endpoint com cobertura parcial
+CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,org-hvie88,emprestimo,PJ,parcial,0,,endpoint com cobertura parcial
+CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,org-hvie88,financiamento,PJ,parcial,0,,endpoint com cobertura parcial
+CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,org-hvie88,tarifa_avulsa,PJ,parcial,0,,endpoint com cobertura parcial
+BANCO HYUNDAI CAPITAL BRASIL,org-1wi01ef,conta,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BANCO HYUNDAI CAPITAL BRASIL,org-1wi01ef,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BANCO HYUNDAI CAPITAL BRASIL,org-1wi01ef,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BANCO HYUNDAI CAPITAL BRASIL,org-1wi01ef,emprestimo,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BANCO HYUNDAI CAPITAL BRASIL,org-1wi01ef,financiamento,PF,parcial,0,,endpoint com cobertura parcial
+BANCO HYUNDAI CAPITAL BRASIL,org-1wi01ef,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+BCO VOTORANTIM S.A.,org-u8hdss,conta,PF,parcial,0,,endpoint com cobertura parcial
+BCO VOTORANTIM S.A.,org-u8hdss,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BCO VOTORANTIM S.A.,org-u8hdss,cheque_especial,PJ,parcial,0,,endpoint com cobertura parcial
+BCO VOTORANTIM S.A.,org-u8hdss,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+BCO VOTORANTIM S.A.,org-u8hdss,financiamento,PJ,parcial,0,,endpoint com cobertura parcial
+BCO VOTORANTIM S.A.,org-u8hdss,tarifa_avulsa,PJ,parcial,0,,endpoint com cobertura parcial
+SHOPEE,org-jkjec7,conta,PF,parcial,0,,endpoint com cobertura parcial
+SHOPEE,org-jkjec7,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+SHOPEE,org-jkjec7,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+SHOPEE,org-jkjec7,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+SHOPEE,org-jkjec7,financiamento,PF,parcial,0,,endpoint com cobertura parcial
+SHOPEE,org-jkjec7,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,org-1p7egkj,conta,PF,parcial,0,,endpoint com cobertura parcial
+SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,org-1p7egkj,cartao,PF,parcial,0,,endpoint com cobertura parcial
+SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,org-1p7egkj,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,org-1p7egkj,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,org-1p7egkj,financiamento,PJ,parcial,0,,endpoint com cobertura parcial
+SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,org-1p7egkj,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+COOPERATIVA CENTRAL DE CREDITO UNICRED DO BRASIL - UNICRED DO BRASIL,org-tu03y7,conta,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+COOPERATIVA CENTRAL DE CREDITO UNICRED DO BRASIL - UNICRED DO BRASIL,org-tu03y7,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+COOPERATIVA CENTRAL DE CREDITO UNICRED DO BRASIL - UNICRED DO BRASIL,org-tu03y7,cheque_especial,PJ,parcial,0,,endpoint com cobertura parcial
+COOPERATIVA CENTRAL DE CREDITO UNICRED DO BRASIL - UNICRED DO BRASIL,org-tu03y7,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+COOPERATIVA CENTRAL DE CREDITO UNICRED DO BRASIL - UNICRED DO BRASIL,org-tu03y7,financiamento,PJ,parcial,0,,endpoint com cobertura parcial
+COOPERATIVA CENTRAL DE CREDITO UNICRED DO BRASIL - UNICRED DO BRASIL,org-tu03y7,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+Neon Pagamentos,org-1l57c5t,conta,PF,parcial,0,,endpoint com cobertura parcial
+Neon Pagamentos,org-1l57c5t,cartao,PF,parcial,0,,endpoint com cobertura parcial
+Neon Pagamentos,org-1l57c5t,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Neon Pagamentos,org-1l57c5t,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+Neon Pagamentos,org-1l57c5t,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Neon Pagamentos,org-1l57c5t,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+CELCOIN INSTITUICAO DE PAGAMENTO S.A.,org-zefsrt,conta,PF,parcial,0,,endpoint com cobertura parcial
+CELCOIN INSTITUICAO DE PAGAMENTO S.A.,org-zefsrt,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+CELCOIN INSTITUICAO DE PAGAMENTO S.A.,org-zefsrt,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+CELCOIN INSTITUICAO DE PAGAMENTO S.A.,org-zefsrt,emprestimo,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+CELCOIN INSTITUICAO DE PAGAMENTO S.A.,org-zefsrt,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+CELCOIN INSTITUICAO DE PAGAMENTO S.A.,org-zefsrt,tarifa_avulsa,PF,com_dado,0,,linha normalizada disponível
+BANCO DIGIO,org-15sq5zu,conta,PF,parcial,0,,endpoint com cobertura parcial
+BANCO DIGIO,org-15sq5zu,cartao,PF,parcial,0,,endpoint com cobertura parcial
+BANCO DIGIO,org-15sq5zu,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BANCO DIGIO,org-15sq5zu,emprestimo,PF,parcial,0,,endpoint com cobertura parcial
+BANCO DIGIO,org-15sq5zu,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+BANCO DIGIO,org-15sq5zu,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+BCO CITIBANK S.A.,org-1kqtafy,conta,PJ,parcial,0,,endpoint com cobertura parcial
+BCO CITIBANK S.A.,org-1kqtafy,cartao,PJ,parcial,0,,endpoint com cobertura parcial
+BCO CITIBANK S.A.,org-1kqtafy,cheque_especial,PJ,parcial,0,,endpoint com cobertura parcial
+BCO CITIBANK S.A.,org-1kqtafy,emprestimo,PJ,parcial,0,,endpoint com cobertura parcial
+BCO CITIBANK S.A.,org-1kqtafy,financiamento,PJ,parcial,0,,endpoint com cobertura parcial
+BCO CITIBANK S.A.,org-1kqtafy,tarifa_avulsa,PJ,parcial,0,,endpoint com cobertura parcial
+BCO DO NORDESTE DO BRASIL S.A.,org-1h2csj5,conta,PF,parcial,0,,endpoint com cobertura parcial
+BCO DO NORDESTE DO BRASIL S.A.,org-1h2csj5,cartao,PF,parcial,0,,endpoint com cobertura parcial
+BCO DO NORDESTE DO BRASIL S.A.,org-1h2csj5,cheque_especial,PF,parcial,0,,endpoint com cobertura parcial
+BCO DO NORDESTE DO BRASIL S.A.,org-1h2csj5,emprestimo,PJ,parcial,0,,endpoint com cobertura parcial
+BCO DO NORDESTE DO BRASIL S.A.,org-1h2csj5,financiamento,PF,parcial,0,,endpoint com cobertura parcial
+BCO DO NORDESTE DO BRASIL S.A.,org-1h2csj5,tarifa_avulsa,PJ,parcial,0,,endpoint com cobertura parcial
+PAGUEVELOZ INSTITUICAO DE PAGAMENTO LTDA,org-1ba22eh,conta,PJ,parcial,0,,endpoint com cobertura parcial
+PAGUEVELOZ INSTITUICAO DE PAGAMENTO LTDA,org-1ba22eh,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+PAGUEVELOZ INSTITUICAO DE PAGAMENTO LTDA,org-1ba22eh,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+PAGUEVELOZ INSTITUICAO DE PAGAMENTO LTDA,org-1ba22eh,emprestimo,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+PAGUEVELOZ INSTITUICAO DE PAGAMENTO LTDA,org-1ba22eh,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+PAGUEVELOZ INSTITUICAO DE PAGAMENTO LTDA,org-1ba22eh,tarifa_avulsa,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+ASA SOCIEDADE DE CREDITO FINANCIAMENTO E INVESTIMENTO S.A.,org-febsnq,conta,PJ,com_dado,0,,linha normalizada disponível
+ASA SOCIEDADE DE CREDITO FINANCIAMENTO E INVESTIMENTO S.A.,org-febsnq,cartao,PF,parcial,0,,endpoint com cobertura parcial
+ASA SOCIEDADE DE CREDITO FINANCIAMENTO E INVESTIMENTO S.A.,org-febsnq,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+ASA SOCIEDADE DE CREDITO FINANCIAMENTO E INVESTIMENTO S.A.,org-febsnq,emprestimo,PJ,parcial,0,,endpoint com cobertura parcial
+ASA SOCIEDADE DE CREDITO FINANCIAMENTO E INVESTIMENTO S.A.,org-febsnq,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+ASA SOCIEDADE DE CREDITO FINANCIAMENTO E INVESTIMENTO S.A.,org-febsnq,tarifa_avulsa,PF,parcial,0,,endpoint com cobertura parcial
+Nubank,nubank,conta,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Nubank,nubank,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Nubank,nubank,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Nubank,nubank,emprestimo,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Nubank,nubank,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Nubank,nubank,tarifa_avulsa,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Bradesco,bradesco,conta,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Bradesco,bradesco,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Bradesco,bradesco,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Bradesco,bradesco,emprestimo,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Bradesco,bradesco,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Bradesco,bradesco,tarifa_avulsa,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Banco Inter,inter,conta,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Banco Inter,inter,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Banco Inter,inter,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Banco Inter,inter,emprestimo,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Banco Inter,inter,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Banco Inter,inter,tarifa_avulsa,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+C6 Bank,c6,conta,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+C6 Bank,c6,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+C6 Bank,c6,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+C6 Bank,c6,emprestimo,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+C6 Bank,c6,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+C6 Bank,c6,tarifa_avulsa,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Caixa Econômica,caixa,conta,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Caixa Econômica,caixa,cartao,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Caixa Econômica,caixa,cheque_especial,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Caixa Econômica,caixa,emprestimo,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Caixa Econômica,caixa,financiamento,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Caixa Econômica,caixa,tarifa_avulsa,nao_informado,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Itaú Unibanco,itau,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+BTG Pactual,btg,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+Banco do Brasil,bb,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+Santander,santander,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+XP Investimentos,xp,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+NU PAGAMENTOS S.A. - INSTITUICAO DE PAGAMENTO,org-1c755v,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+PICPAY,org-sy7j1,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+MERCADO PAGO INSTITUICAO DE PAGAMENTO LTDA,org-8ep4d6,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+BCO DO ESTADO DO RS S.A.,org-10i3av6,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+BCO MERCANTIL DO BRASIL S.A.,org-1vqk2ub,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+BANCO PAN,org-lzoube,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+BCO SAFRA S.A.,org-1mij5ri,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+BCO GUANABARA S.A.,org-v0i0r7,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+STONE PAGAMENTOS S.A.,org-15sensb,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+CONFEDERACAO DAS COOPERATIVAS DO SICREDI - CONFEDERACAO SICREDI,org-hvie88,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+BCO VOTORANTIM S.A.,org-u8hdss,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+SISPRIME DO BRASIL - COOPERATIVA DE CREDITO,org-1p7egkj,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+COOPERATIVA CENTRAL DE CREDITO UNICRED DO BRASIL - UNICRED DO BRASIL,org-tu03y7,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+Neon Pagamentos,org-1l57c5t,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+BANCO DIGIO,org-15sq5zu,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+BCO CITIBANK S.A.,org-1kqtafy,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+BCO DO NORDESTE DO BRASIL S.A.,org-1h2csj5,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+ASA SOCIEDADE DE CREDITO FINANCIAMENTO E INVESTIMENTO S.A.,org-febsnq,investimento,nao_aplicavel,com_dado,0,,linha normalizada disponível
+Banco Sofisa,sofisa,investimento,nao_aplicavel,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Nubank,nubank,investimento,nao_aplicavel,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Bradesco,bradesco,investimento,nao_aplicavel,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Banco Inter,inter,investimento,nao_aplicavel,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+C6 Bank,c6,investimento,nao_aplicavel,sem_dado,0,,sem linha persistida; verificar catálogo elegível
+Caixa Econômica,caixa,investimento,nao_aplicavel,sem_dado,0,,sem linha persistida; verificar catálogo elegível

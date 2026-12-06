@@ -30,12 +30,15 @@ import {
   getVerticalLabel,
   type FinanceProduct,
   type Vertical,
+  type Segment,
 } from "@shared/openFinance";
 import { trpc } from "@/lib/trpc";
 import { annualizedCost, commercialAvailabilityLabel, commercialProductLabel, cn, exactUpdatedLabel, formatRange, formatUnit, formatValue, institutionsFromProducts, normalizeSearchText, pairProducts, technicalFamily, updatedLabel } from "@/lib/financeView";
+import { commercialMetric, CoveragePanel, DataStateBadge, GuidedSelector, RankingMetrica, ValueWithUnit } from "@/components/CommercialPanels";
 
 const LazyMiniBars = lazy(() => import("@/components/DeferredPanels").then(module => ({ default: module.MiniBars })));
 const LazyComparePanel = lazy(() => import("@/components/DeferredPanels").then(module => ({ default: module.ComparePanel })));
+const LazyClaimPanel = lazy(() => import("@/components/ClaimPanel"));
 
 type ViewMode = "overview" | "compare";
 type SortKey = "institution" | "product" | "rateAvg";
@@ -400,7 +403,7 @@ function OverviewPanel({
                     <div>
                       <div className="flex items-center gap-2 font-bold text-[#243b4d]">
                         {product.institution}
-                        {product.dataQuality === "illustrative" ? <span className="rounded-full bg-[#fef3c7] px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-[#713f12]">Ilustrativo</span> : null}
+                        <DataStateBadge product={product} />
                         {product.isSofisa ? (
                           <span className="rounded-full bg-[#d7f06b] px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-[#415320]">
                             Meu banco
@@ -433,7 +436,7 @@ function OverviewPanel({
                   {product.kind === "amount" ? formatValue(product.amountMin, product.unit) : formatValue(product.rateMin, product.unit)}
                 </td>
                 <td className="table-cell font-extrabold tabular-nums text-[#102236]">
-                  {product.kind === "amount" ? "Sem média" : formatValue(product.rateAvg, product.unit)}
+                  {product.kind === "amount" ? "Sem média" : <ValueWithUnit product={product} compact />}
                 </td>
                 <td className="table-cell font-semibold tabular-nums text-[#667875]">
                   {product.kind === "amount" ? formatValue(product.amountMax, product.unit) : formatValue(product.rateMax, product.unit)}
@@ -507,6 +510,11 @@ function OverviewPanel({
 
 export default function Home() {
   const [vertical, setVertical] = useState<Vertical>("conta");
+  const initialParams = typeof window === "undefined" ? new URLSearchParams() : new URLSearchParams(window.location.search);
+  const [analysisSegment, setAnalysisSegment] = useState<Segment>((initialParams.get("seg") as Segment) || "PF");
+  const [analysisCategory, setAnalysisCategory] = useState(initialParams.get("cat") || "");
+  const [analysisMetric, setAnalysisMetric] = useState(initialParams.get("metrica") || "");
+  const [analysisBank, setAnalysisBank] = useState(initialParams.get("banco") || "");
   const [view, setView] = useState<ViewMode>("overview");
   const [search, setSearch] = useState("");
   const [bankFilter, setBankFilter] = useState("Todos os bancos");
@@ -551,6 +559,20 @@ export default function Home() {
   }, [mobileNav]);
   const products = snapshotQuery.data?.products ?? [];
   const meta = snapshotQuery.data?.meta;
+  const analysisProducts = products.filter(product => (product.segment ?? "nao_informado") === analysisSegment);
+  const categoryOrder = ["conta", "cartao", "cheque_especial", "emprestimo", "financiamento", "tarifa_avulsa"];
+  const firstAnalysisCategory = analysisCategory || categoryOrder.find(category => analysisProducts.some(product => String(product.category) === category && product.dataState !== "sem_dado")) || String(analysisProducts.find(product => product.dataState !== "sem_dado")?.category ?? "");
+  const firstAnalysisMetric = analysisMetric || commercialMetric(analysisProducts.find(product => String(product.category) === firstAnalysisCategory) ?? analysisProducts[0] ?? ({ metricLabel: "" } as FinanceProduct));
+  const firstAnalysisBank = analysisBank || analysisProducts.find(product => !product.isSofisa && String(product.category) === firstAnalysisCategory && commercialMetric(product) === firstAnalysisMetric && product.dataState !== "sem_dado")?.institutionCode || "";
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    params.set("seg", analysisSegment);
+    if (firstAnalysisCategory) params.set("cat", firstAnalysisCategory); else params.delete("cat");
+    if (firstAnalysisMetric) params.set("metrica", firstAnalysisMetric); else params.delete("metrica");
+    if (firstAnalysisBank) params.set("banco", firstAnalysisBank); else params.delete("banco");
+    window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}`);
+  }, [analysisSegment, firstAnalysisCategory, firstAnalysisMetric, firstAnalysisBank]);
   const availableInstitutions = institutionsFromProducts(products);
   useEffect(() => {
     const sofisa = products.filter(product => product.institutionCode === "sofisa");
@@ -734,6 +756,24 @@ export default function Home() {
               </div>
             </div>
           </section>
+          <div className="mt-6 space-y-4">
+            <GuidedSelector
+              products={products}
+              segment={analysisSegment}
+              category={firstAnalysisCategory}
+              metric={firstAnalysisMetric}
+              bank={firstAnalysisBank}
+              onChange={next => {
+                if (next.segment) { setAnalysisSegment(next.segment); setAnalysisCategory(""); setAnalysisMetric(""); setAnalysisBank(""); }
+                if (next.category) { setAnalysisCategory(next.category); setAnalysisMetric(""); setAnalysisBank(""); }
+                if (next.metric) { setAnalysisMetric(next.metric); setAnalysisBank(""); }
+                if (next.bank) setAnalysisBank(next.bank);
+              }}
+            />
+            <CoveragePanel entries={meta?.coverageMatrix} />
+            <RankingMetrica products={products} segment={analysisSegment} category={firstAnalysisCategory} metric={firstAnalysisMetric} />
+            <Suspense fallback={<div className="h-32 animate-pulse rounded-2xl border border-[#dce5df] bg-white" />}><LazyClaimPanel products={products} /></Suspense>
+          </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
               icon={<Building2 size={17} />}
@@ -787,8 +827,8 @@ export default function Home() {
             <div className="panel-card">
               <div className="panel-header">
                 <div>
-                  <div className="section-kicker">Leitura rápida</div>
-                  <h2 className="panel-title">Pulso do mercado</h2>
+                  <div className="section-kicker">Contexto da análise</div>
+                  <h2 className="panel-title">Dados públicos por categoria</h2>
                 </div>
                 <SourcePill
                   source={meta?.source}
@@ -798,9 +838,7 @@ export default function Home() {
               <div className="mt-5 grid gap-5 md:grid-cols-[1fr_220px] md:items-end">
                 <div>
                   <p className="max-w-md text-sm leading-6 text-[#647874]">
-                    Uma visão de referência para identificar dispersão de preço
-                    entre participantes monitorados. O Sofisa aparece em marinho
-                    como linha de base.
+                    Selecione segmento, categoria e métrica para comparar apenas linhas com unidade, base e periodicidade confirmadas.
                   </p>
                   <Suspense fallback={<div className="mt-5 h-44 animate-pulse rounded-xl border border-[#e3ebe4] bg-[#edf2ed]" />}><LazyMiniBars products={products} vertical={vertical} isLoading={snapshotQuery.isLoading} /></Suspense>
                 </div>
@@ -831,16 +869,15 @@ export default function Home() {
               <div>
                 <div className="flex items-center justify-between">
                   <div className="section-kicker !text-[#4b5e2d]">
-                    Próximo movimento
+                    Próxima ação
                   </div>
                   <Sparkles size={18} className="text-[#34441e]" />
                 </div>
                 <h2 className="mt-5 max-w-xs text-2xl font-black leading-tight tracking-[-0.04em] text-[#102236]">
-                  Compare antes de decidir.
+                  Compare condições públicas antes de decidir.
                 </h2>
                 <p className="mt-3 max-w-sm text-sm leading-6 text-[#34441e]">
-                  Escolha um concorrente e veja o ranking de custo/benefício por
-                  produto, sem perder o contexto do mercado.
+                  Escolha um concorrente e veja a diferença entre condições públicas, sem misturar PF e PJ.
                 </p>
               </div>
               <button
