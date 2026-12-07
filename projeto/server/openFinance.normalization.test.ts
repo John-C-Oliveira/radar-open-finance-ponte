@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { normalizePayload } from "./openFinance";
-import { checkClientClaim, getFallbackProducts, type FinanceProduct } from "../shared/openFinance";
+import { checkClientClaim, type FinanceProduct } from "../shared/openFinance";
 
 const fixtureDir = resolve(import.meta.dirname, "__fixtures__");
 function fixture(name: string) {
@@ -21,7 +21,10 @@ describe("normalização explícita por família com fixtures reais", () => {
     expect(packageRows.length).toBeGreaterThan(0);
     expect(packageRows[0].rateMin).toBe(0);
     expect(packageRows[0].rateMax).toBe(57.5);
-    expect(packageRows[0].periodicity).toBe("mensal");
+    expect(packageRows[0].unit).toBe("—");
+    expect(packageRows[0].periodicity).toBe("não informada");
+    expect(packageRows[0].dataState).toBe("parcial");
+    expect(packageRows[0].comparable).toBe(false);
     expect(packageRows[0].valueMethod).toBe("median");
   });
 
@@ -34,6 +37,33 @@ describe("normalização explícita por família com fixtures reais", () => {
     expect(overdraft?.rateMin).toBeCloseTo(0.28, 2);
     expect(overdraft?.rateMax).toBeCloseTo(15.69, 2);
     expect(overdraft?.indexerMultiplier).toBe(0);
+    expect(overdraft?.base).toBe("taxa efetiva");
+    expect(overdraft?.periodicity).toBe("referência mensal; incidência não especificada");
+    expect(overdraft?.technical?.official?.jsonPath).toContain("applications[].indexer.rate");
+    expect(overdraft?.technical?.official?.meaning).toContain("mediana da taxa efetiva");
+    expect(overdraft?.tier).toBeNull();
+    expect(overdraft?.tierCount).toBe(3);
+    expect(overdraft?.dataState).toBe("parcial");
+    expect(overdraft?.comparable).toBe(false);
+    expect(overdraft?.coverageReason).toContain("OAS exige 4 faixas");
+  });
+
+  it("usa mediana efetiva por faixa e pondera apenas quando as quatro faixas OAS estão completas", () => {
+    const payload = { data: [{ type: "EMPRESTIMO_PESSOAL", interestRates: [{ referentialRateIndexer: "PRE_FIXADO", rate: "0.000000", minimumRate: "0.015000", maximumRate: "0.045000", applications: [
+      { interval: "1_FAIXA", indexer: { rate: "0.015000" }, customers: { rate: "0.250000" } },
+      { interval: "2_FAIXA", indexer: { rate: "0.025000" }, customers: { rate: "0.250000" } },
+      { interval: "3_FAIXA", indexer: { rate: "0.035000" }, customers: { rate: "0.250000" } },
+      { interval: "4_FAIXA", indexer: { rate: "0.045000" }, customers: { rate: "0.250000" } },
+    ] }] }] };
+    const rate = normalizePayload(payload, endpoint("opendata-loans_personal-loans", "itau", "Itaú"), "2026-12-06T23:00:00-03:00").find(product => product.kind === "rate");
+    expect(rate?.rateMin).toBeCloseTo(1.5, 2);
+    expect(rate?.rateAvg).toBeCloseTo(3, 2);
+    expect(rate?.rateMax).toBeCloseTo(4.5, 2);
+    expect(rate?.valueMethod).toBe("weighted");
+    expect(rate?.tierCount).toBe(4);
+    expect(rate?.tier).toBeNull();
+    expect(rate?.dataState).toBe("confirmado");
+    expect(rate?.comparable).toBe(true);
   });
 
   it("mapeia cartão, anuidade e juros sem usar operaçãoRate ou códigos como preço", () => {
@@ -43,7 +73,14 @@ describe("normalização explícita por família com fixtures reais", () => {
     expect(annual).toBeDefined();
     expect(annual?.rateMin).toBe(0);
     expect(annual?.rateMax).toBeCloseTo(238.92, 2);
+    expect(annual?.periodicity).toBe("anual");
+    expect(annual?.technical?.official?.jsonPath).toContain("fees.services");
     expect(products.some(product => product.metricLabel === "Juros rotativo")).toBe(true);
+    const revolving = products.find(product => product.metricLabel === "Juros rotativo");
+    expect(revolving?.base).toBe("taxa efetiva");
+    expect(revolving?.periodicity).toBe("referência mensal; incidência não especificada");
+    const hyphenFamilyProducts = normalizePayload(payload, endpoint("opendata-credit-cards_personal-credit-cards", "bb", "Banco do Brasil"), "2026-12-05T00:00:00.000Z");
+    expect(hyphenFamilyProducts.some(product => product.metricLabel === "Juros rotativo" && product.category === "cartao" && product.technical?.official?.jsonPath.includes("interest.rates"))).toBe(true);
     expect(products.every(product => product.technical?.sourcePath !== "operationRate" && !Object.prototype.hasOwnProperty.call(product, "sourceEndpoint"))).toBe(true);
   });
 
@@ -55,6 +92,9 @@ describe("normalização explícita por família com fixtures reais", () => {
     expect(remuneration?.indexer).toBe("IPCA");
     expect(remuneration?.rateMin).toBeCloseTo(6.8, 1);
     expect(remuneration?.rateMax).toBeCloseTo(7.0, 1);
+    expect(remuneration?.base).toBe("IPCA + cupom");
+    expect(remuneration?.periodicity).toBe("periodicidade não informada no OAS");
+    expect(remuneration?.technical?.official?.jsonPath).toContain("issueRemunerationRate.prices[].value");
     expect(products.some(product => product.kind === "amount")).toBe(true);
     expect(products.every(product => product.indexerMultiplier !== 1 || product.base !== "%" )).toBe(true);
   });
@@ -74,11 +114,13 @@ describe("normalização explícita por família com fixtures reais", () => {
     expect(overdraft[0]?.category).toBe("cheque_especial");
   });
 
-  it("marca base não confirmada como não comparável e fallback como ilustrativo", () => {
+  it("marca base não confirmada como não comparável e não cria perfil ilustrativo", () => {
     const rows = normalizePayload({ data: [{ interestRates: [{ applications: [{ indexer: { rate: 0.1 }, customers: { rate: 1 } }] }] }] }, endpoint("opendata-loans_personal-loans", "itau", "Itaú"), "2026-12-06T00:00:00.000Z");
     expect(rows[0]?.dataState).not.toBe("confirmado");
     expect(rows[0]?.comparable).toBe(false);
-    expect(getFallbackProducts("conta").every(row => row.dataState === "ilustrativo" && row.comparable === false)).toBe(true);
+    const sharedTypes = readFileSync(resolve(import.meta.dirname, "../shared/openFinance.ts"), "utf8");
+    expect(sharedTypes).not.toContain(["account", "Profiles"].join(""));
+    expect(sharedTypes).not.toContain(["getFallback", "Products"].join(""));
   });
 
   it("propaga a coleta parcial para todas as linhas do endpoint", () => {

@@ -1,5 +1,5 @@
-import { desc, eq } from "drizzle-orm";
-import { commercialLabelForFamily, getFallbackProducts, getInstitution, institutions, type DataSource, type FinanceProduct, type ProductCategory, type SnapshotMeta, type Vertical } from "@shared/openFinance";
+import { and, desc, eq } from "drizzle-orm";
+import { commercialLabelForFamily, getInstitution, institutions, type FinanceProduct, type OfficialFieldMapping, type ProductCategory, type SnapshotMeta, type Vertical } from "@shared/openFinance";
 import { getDb } from "./db";
 import { endpointInventory, marketSnapshots, openDataPayloads, openFinanceEndpointAttempts, openFinanceEndpointCatalog, openFinanceParticipants } from "../drizzle/schema";
 
@@ -56,15 +56,16 @@ type RefreshResult = { products: FinanceProduct[]; meta: SnapshotMeta; cooldown?
 type RefreshOptions = { rediscover?: boolean };
 const SUPPORTED_ENDPOINT_PATH = /\/opendata-(?:accounts|creditcards|credit-cards|loans|financings|unarranged|investments)\//i;
 
-function defaultMeta(): SnapshotMeta {
+function defaultMeta(vertical: Vertical): SnapshotMeta {
   return {
-    source: "fallback",
-    sourceLabel: "Aguardando primeira sincronização",
+    source: "unavailable",
+    sourceLabel: "Nenhuma coleta pública confirmada",
     fetchedAt: "1970-01-01T00:00:00.000Z",
     participantsCount: null,
     endpointsDiscovered: 0,
     endpointsSucceeded: 0,
     endpointsFailed: 0,
+    coverageMatrix: buildCoverageMatrix([], vertical),
   };
 }
 
@@ -167,9 +168,11 @@ function extractDirectoryParticipant(participant: unknown): DirectoryParticipant
   return { organisationId, organisationName, registrationNumber, status, families, authorisationServers: servers };
 }
 
+function isCreditCardFamily(family: string) { return /credit-?cards/i.test(family); }
+
 function categoryLabelForFamily(family: string) {
   if (family.includes("accounts")) return "Conta";
-  if (family.includes("creditcards")) return "Cartões";
+  if (isCreditCardFamily(family)) return "Cartões";
   if (family.includes("loans")) return "Empréstimos";
   if (family.includes("financings")) return "Financiamentos";
   if (family.includes("unarranged")) return "Cheque especial";
@@ -297,7 +300,7 @@ function verticalForPhase(phase: Phase): Vertical {
 
 function categoryForFamily(family: string): ProductCategory {
   if (family.includes("accounts")) return "conta";
-  if (family.includes("creditcards")) return "cartao";
+  if (isCreditCardFamily(family)) return "cartao";
   if (family.includes("loans")) return "emprestimo";
   if (family.includes("financings")) return "financiamento";
   if (family.includes("unarranged")) return "cheque_especial";
@@ -344,13 +347,14 @@ type NormalizedMetric = {
   metricLabel: string;
   metricKey?: string;
   offerName: string;
-  unit: "R$" | "%";
+  unit: "R$" | "%" | "—";
   base: string;
   periodicity: string;
   values: number[];
   average: number | null;
   sourcePath: string;
   tierCount: number;
+  requiredTierCount?: number;
   trigger: string | null;
   tier: string | null;
   valueMethod: "weighted" | "median" | "direct" | "not_applicable";
@@ -366,6 +370,7 @@ type NormalizedMetric = {
   termText?: string | null;
   minimumAmount?: number | null;
   maximumAmount?: number | null;
+  official?: Omit<OfficialFieldMapping, "schemaVersion">;
 };
 
 function median(values: number[]) {
@@ -398,12 +403,25 @@ function labelForType(value: unknown) {
 
 function periodicityFromTrigger(trigger: string | null, fieldName: string) {
   const text = `${trigger ?? ""} ${fieldName}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  if (fieldName.toLowerCase() === "monthlyfee") return "mensal";
   if (/\b(12 meses|anual|uma vez a cada 12 meses|anuidade)\b/.test(text)) return "anual";
   if (/\b(mensal|por mes|ao mes|cada mes)\b/.test(text)) return "mensal";
   if (/\b(contratacao|renovacao|abertura)\b/.test(text)) return "por contratação";
   if (/\b(evento|por unidade|emissao|saque|transferencia|ted|doc|cheque|ordem)\b/.test(text)) return "por evento";
   return "não informada";
+}
+
+function officialMapping(family: string, jsonPath: string, meaning: string, wireFormat: string, conversion: string): Omit<OfficialFieldMapping, "schemaVersion"> {
+  return { schemaFamily: family.replace(/^opendata-/, ""), jsonPath, meaning, wireFormat, conversion };
+}
+
+function officialRateMapping(family: string, jsonPath: string, indexer: string) {
+  const isCreditOpenData = /(?:creditcards|credit-cards|loans|financings|unarranged)/i.test(family);
+  if (!isCreditOpenData) return { base: "não confirmada", periodicity: "não informada", official: undefined };
+  return {
+    base: "taxa efetiva",
+    periodicity: "referência mensal; incidência não especificada",
+    official: officialMapping(family, jsonPath, `mediana da taxa efetiva cobrada no intervalo da faixa; indexador de composição ${indexer}`, "percentual em fração decimal", "valor × 100 para exibição percentual"),
+  };
 }
 
 function pointArray(value: unknown, valueKey: string, sourcePath: string): PricePoint[] {
@@ -429,7 +447,7 @@ function metricFromPoints(args: Omit<NormalizedMetric, "values" | "average" | "t
   const points = args.points; if (!points.length) return null;
   const scale = args.scale ?? 1;
   const calculated = calculate(points.map(point => ({ ...point, value: point.value * scale })));
-  return { ...args, values: points.map(point => point.value * scale), average: calculated.average, tierCount: points.length, valueMethod: calculated.method };
+  return { ...args, tier: points.length === 1 ? args.tier ?? points[0].tier : null, values: points.map(point => point.value * scale), average: calculated.average, tierCount: points.length, valueMethod: calculated.method };
 }
 
 function metricKeyFor(label: string, code?: string | null) {
@@ -472,7 +490,11 @@ function serviceMetrics(item: Record<string, unknown>, offerName: string, family
     const metricLabel = serviceLabel(code, textValue(service.name));
     const trigger = textValue(service.chargingTriggerInfo);
     const prices = pointArray(service.prices, "value", `${sourcePrefix}.fees.services[${index}].prices`);
-    const metric = metricFromPoints({ kind: "fee", metricLabel, metricKey: metricKeyFor(metricLabel, code), offerName, unit: "R$", base: "R$", periodicity: periodicityFromTrigger(trigger, "value"), points: prices, sourcePath: `${sourcePrefix}.fees.services[${index}].prices[].value`, tier: prices[0]?.tier ?? null, trigger, indexer: null, indexerMultiplier: null });
+    const sourcePath = `${sourcePrefix}.fees.services[${index}].prices[].value`;
+    const schemaKnown = /(?:creditcards|credit-cards|loans|financings|unarranged)/i.test(family);
+    const currencies = [...new Set(recordArray({ prices: service.prices }, "prices").map(price => textValue(price.currency)).filter((value): value is string => Boolean(value)))];
+    const unit = schemaKnown && currencies.length === 1 && currencies[0] === "BRL" ? "R$" : "—";
+    const metric = metricFromPoints({ kind: "fee", metricLabel, metricKey: metricKeyFor(metricLabel, code), offerName, unit, base: unit === "R$" ? "R$" : "não confirmada", periodicity: schemaKnown ? periodicityFromTrigger(trigger, "value") : "não informada", points: prices, requiredTierCount: schemaKnown ? 4 : undefined, sourcePath, tier: prices[0]?.tier ?? null, trigger, indexer: null, indexerMultiplier: null, official: schemaKnown && unit === "R$" ? officialMapping(family, sourcePath, "preço da tarifa de serviço conforme moeda e faixa declaradas", "valor monetário em BRL", "valor monetário preservado") : undefined });
     if (metric) output.push(metric);
   }
   return output;
@@ -493,17 +515,27 @@ function normalizeInvestment(item: Record<string, unknown>, offerName: string, f
   const liquidityBucket = redemptionTerm?.toUpperCase().includes("VENCIMENTO") ? "no_vencimento" : graceText ? "com_carencia" : termText?.toLowerCase().includes("diari") ? "diaria" : "nao_informada";
   const minimumAmount = parseNumber(conditions?.minimumAmount);
   const maximumAmount = parseNumber(conditions?.maximumAmount ?? conditions?.maximumInvestmentAmount ?? conditions?.maximumValue);
-  const rate = metricFromPoints({ kind: "rate", metricLabel: "Remuneração", metricKey: metricKeyFor("Remuneração", indexer), offerName: `${offerName} · ${indexer}`, unit: "%", base: indexer === "CDI" ? "% do CDI" : indexer === "IPCA" ? "IPCA + % a.a." : "% a.a.", periodicity: indexer === "CDI" ? "do CDI" : "a.a.", points: prices, scale: 100, rangeMin: declaredMin === null ? (prices[0]?.value == null ? null : prices[0].value * 100) : declaredMin * 100, rangeMax: declaredMax === null ? (prices.at(-1)?.value == null ? null : prices.at(-1)!.value * 100) : declaredMax * 100, termBucket: termText, graceBucket: graceText, redemptionTerm, liquidityBucket, graceText, termText, minimumAmount, maximumAmount, sourcePath: `${sourcePrefix}.index.issueRemunerationRate.prices[].value`, tier: prices[0]?.tier ?? null, trigger: null, indexer, indexerMultiplier: null });
+  const ratePath = `${sourcePrefix}.index.issueRemunerationRate.prices[].value`;
+  const indexerKey = indexer.toUpperCase();
+  const base = ["CDI", "DI", "SELIC"].includes(indexerKey)
+    ? `% do ${indexerKey}`
+    : indexerKey === "PRE_FIXADO"
+      ? "cupom prefixado"
+      : indexerKey === "OUTROS"
+        ? "indexador + cupom (detalhe não informado)"
+        : `${indexerKey} + cupom`;
+  const rate = metricFromPoints({ kind: "rate", metricLabel: "Remuneração", metricKey: metricKeyFor("Remuneração", indexer), offerName: `${offerName} · ${indexer}`, unit: "%", base, periodicity: "periodicidade não informada no OAS", points: prices, scale: 100, rangeMin: declaredMin === null ? (prices[0]?.value == null ? null : prices[0].value * 100) : declaredMin * 100, rangeMax: declaredMax === null ? (prices.at(-1)?.value == null ? null : prices.at(-1)!.value * 100) : declaredMax * 100, termBucket: termText, graceBucket: graceText, redemptionTerm, liquidityBucket, graceText, termText, minimumAmount, maximumAmount, sourcePath: ratePath, tier: prices[0]?.tier ?? null, trigger: null, indexer, indexerMultiplier: null, official: officialMapping(family, ratePath, `remuneração de renda fixa conforme a regra do indexador ${indexerKey}`, "percentual em fração decimal", "valor × 100 para exibição percentual") });
   if (rate) output.push(rate);
   const min = minimumAmount;
   if (min !== null) {
-    output.push({ kind: "amount", metricLabel: "Aplicação mínima", offerName, unit: "R$", base: "R$", periodicity: "não se aplica", values: [min], average: null, minimumAmount, maximumAmount, sourcePath: `${sourcePrefix}.investmentConditions.minimumAmount`, tierCount: 1, trigger: null, tier: null, valueMethod: "not_applicable" });
+    const amountPath = `${sourcePrefix}.investmentConditions.minimumAmount`;
+    output.push({ kind: "amount", metricLabel: "Aplicação mínima", offerName, unit: "R$", base: "R$", periodicity: "não se aplica", values: [min], average: null, minimumAmount, maximumAmount, sourcePath: amountPath, tierCount: 1, trigger: null, tier: null, valueMethod: "not_applicable", official: officialMapping(family, amountPath, "valor mínimo de aplicação no ativo", "valor monetário em BRL", "valor monetário preservado") });
   }
   return output;
 }
 
 function normalizeItem(item: Record<string, unknown>, family: string, sourcePrefix: string): NormalizedMetric[] {
-  const offerName = family.includes("creditcards")
+  const offerName = isCreditCardFamily(family)
     ? `${textValue(item.name) ?? "Cartão"} · ${textValue(asRecord(asRecord(item.identification)?.creditCard)?.network) ?? "rede não informada"}`
     : family.includes("investments") ? `${labelForType(item.investmentType)}`
       : labelForType(item.type ?? item.name);
@@ -513,14 +545,15 @@ function normalizeItem(item: Record<string, unknown>, family: string, sourcePref
     for (const [index, bundle] of recordArray(item, "serviceBundles").entries()) {
       const name = textValue(bundle.name) ?? "Pacote de serviços";
       const points = pointArray(bundle.prices, "monthlyFee", `${sourcePrefix}.serviceBundles[${index}].prices`);
-      const metric = metricFromPoints({ kind: "fee", metricLabel: "Mensalidade do pacote", metricKey: "PACOTE_MENSALIDADE", offerName: `${offerName} · ${name}`, unit: "R$", base: "R$", periodicity: "mensal", points, sourcePath: `${sourcePrefix}.serviceBundles[].prices[].monthlyFee`, tier: points[0]?.tier ?? null, trigger: null, indexer: null, indexerMultiplier: null });
+      const sourcePath = `${sourcePrefix}.serviceBundles[${index}].prices[].monthlyFee`;
+      const metric = metricFromPoints({ kind: "fee", metricLabel: "Mensalidade do pacote", metricKey: "PACOTE_MENSALIDADE", offerName: `${offerName} · ${name}`, unit: "—", base: "não confirmada", periodicity: "não informada", points, sourcePath, tier: points[0]?.tier ?? null, trigger: null, indexer: null, indexerMultiplier: null });
       if (metric) metrics.push(metric);
       metrics.push(...serviceMetrics({ fees: { services: recordArray(bundle, "services") } }, `${offerName} · ${name}`, family, `${sourcePrefix}.serviceBundles[${index}]`));
     }
   }
   metrics.push(...serviceMetrics(item, offerName, family, sourcePrefix));
   const interest = asRecord(item.interest);
-  const rateGroups = family.includes("creditcards") ? [...recordArray(interest, "rates").map(group => ({ ...group, __metricKey: "JUROS_ROTATIVO", __metricLabel: "Juros rotativo" })), ...recordArray(interest, "instalmentRates").map(group => ({ ...group, __metricKey: "JUROS_PARCELADO", __metricLabel: "Juros parcelado" }))] : recordArray(item, "interestRates");
+  const rateGroups = isCreditCardFamily(family) ? [...recordArray(interest, "rates").map(group => ({ ...group, __metricKey: "JUROS_ROTATIVO", __metricLabel: "Juros rotativo" })), ...recordArray(interest, "instalmentRates").map(group => ({ ...group, __metricKey: "JUROS_PARCELADO", __metricLabel: "Juros parcelado" }))] : recordArray(item, "interestRates");
   for (const [index, group] of rateGroups.entries()) {
     const groupRecord = group as Record<string, unknown>;
     const groupName = textValue(groupRecord.__metricLabel) ?? `Taxa de juros · ${textValue(groupRecord.referentialRateIndexer) ?? "indexador não confirmado"}`;
@@ -533,7 +566,11 @@ function normalizeItem(item: Record<string, unknown>, family: string, sourcePref
     });
     const min = parseNumber(groupRecord.minimumRate); const max = parseNumber(groupRecord.maximumRate);
     const points = applications;
-    const metric = metricFromPoints({ kind: "rate", metricLabel: groupName, metricKey: textValue(groupRecord.__metricKey) ?? metricKeyFor(groupName, indexer), offerName, unit: "%", base: "não confirmada", periodicity: "não informada", points, scale: 100, rangeMin: min === null ? null : min * 100, rangeMax: max === null ? null : max * 100, sourcePath: `${sourcePrefix}.interestRates[${index}]`, tier: points[0]?.tier ?? null, trigger: null, indexer, indexerMultiplier: parseNumber(groupRecord.rate) });
+    const sourcePath = `${sourcePrefix}.${isCreditCardFamily(family) ? (groupName === "Juros parcelado" ? "interest.instalmentRates" : "interest.rates") : "interestRates"}[${index}]`;
+    const rateMapping = textValue(groupRecord.referentialRateIndexer)
+      ? officialRateMapping(family, `${sourcePath}.applications[].indexer.rate`, indexer)
+      : { base: "não confirmada", periodicity: "não informada", official: undefined };
+    const metric = metricFromPoints({ kind: "rate", metricLabel: groupName, metricKey: textValue(groupRecord.__metricKey) ?? metricKeyFor(groupName, indexer), offerName, unit: "%", base: rateMapping.base, periodicity: rateMapping.periodicity, points, requiredTierCount: 4, scale: 100, rangeMin: min === null ? null : min * 100, rangeMax: max === null ? null : max * 100, sourcePath, tier: points[0]?.tier ?? null, trigger: null, indexer, indexerMultiplier: parseNumber(groupRecord.rate), official: rateMapping.official });
     if (metric) metrics.push(metric);
   }
   return metrics;
@@ -548,22 +585,24 @@ export function normalizePayload(payload: unknown, endpoint: DirectoryEndpoint, 
     return normalizeItem(item, endpoint.family.toLowerCase(), `data[${offerIndex}]`).map((metric, metricIndex) => {
       const values = metric.values; const min = metric.kind === "amount" ? null : metric.rangeMin ?? Math.min(...values); const max = metric.kind === "amount" ? null : metric.rangeMax ?? Math.max(...values);
       const missing = !values.length;
+      const incompleteTiers = metric.requiredTierCount !== undefined && metric.tierCount < metric.requiredTierCount;
+      const tierCoverageReason = incompleteTiers ? `OAS exige ${metric.requiredTierCount} faixas; foram normalizadas ${metric.tierCount}.` : undefined;
       const category = metric.kind === "fee" && metric.metricLabel !== "Mensalidade do pacote" && !endpoint.family.toLowerCase().includes("accounts") ? "tarifa_avulsa" : categoryForFamily(endpoint.family);
       const segment = segmentForFamily(endpoint.family);
       const ageDays = Math.max(0, (Date.now() - new Date(fetchedAt).getTime()) / 86_400_000);
       const endpointPartial = Boolean(endpoint.partial);
-      const isConfirmed = !missing && !endpointPartial && ageDays <= 7 && metric.base !== "não confirmada" && metric.periodicity !== "não informada" && segment !== "nao_informado";
-      const dataState = missing ? "sem_dado" as const : endpointPartial ? "parcial" as const : ageDays > 7 ? "desatualizado" as const : isConfirmed ? "confirmado" as const : "parcial" as const;
+      const isConfirmed = !missing && !incompleteTiers && !endpointPartial && ageDays <= 7 && metric.base !== "não confirmada" && metric.periodicity !== "não informada" && segment !== "nao_informado";
+      const dataState = missing ? "sem_dado" as const : endpointPartial || incompleteTiers ? "parcial" as const : ageDays > 7 ? "desatualizado" as const : isConfirmed ? "confirmado" as const : "parcial" as const;
       const comparable = dataState === "confirmado" && metric.kind !== "amount" && metric.base !== "não confirmada" && metric.periodicity !== "não informada" && segment !== "nao_informado" && !metric.indexerMultiplier;
       const offerName = metric.offerName;
       return {
         id: `${endpoint.institutionCode}-${endpoint.phase}-${endpoint.family}-${stableHash(`${endpoint.endpoint}-${offerIndex}-${metricIndex}`)}`.replace(/[^a-z0-9-]/gi, "-"),
         institution: institution.name, institutionCode: endpoint.institutionCode, isSofisa: institution.isSofisa, vertical: verticalForPhase(endpoint.phase), category,
-        product: `${offerName} · ${metric.metricLabel}`, offerName, metricLabel: metric.metricLabel, metricKey: metric.metricKey ?? metricKeyFor(metric.metricLabel), segment, investmentType: endpoint.family.toLowerCase().includes("investments") ? investmentTypeForFamily(endpoint.family, item.investmentType) : undefined, dataState, comparable, absenceReason: missing ? "nao_coletado" as const : undefined, absenceDetail: missing ? endpoint.coverageReason ?? "endpoint respondeu sem valor normalizável" : undefined, base: metric.base, indexer: metric.indexer ?? null, indexerMultiplier: metric.indexerMultiplier ?? null,
+        product: `${offerName} · ${metric.metricLabel}`, offerName, offerIndex, metricLabel: metric.metricLabel, metricKey: metric.metricKey ?? metricKeyFor(metric.metricLabel), segment, investmentType: endpoint.family.toLowerCase().includes("investments") ? investmentTypeForFamily(endpoint.family, item.investmentType) : undefined, dataState, comparable, absenceReason: missing ? "nao_coletado" as const : undefined, absenceDetail: missing ? endpoint.coverageReason ?? "endpoint respondeu sem valor normalizável" : undefined, base: metric.base, indexer: metric.indexer ?? null, indexerMultiplier: metric.indexerMultiplier ?? null,
         rateMin: min, rateAvg: metric.kind === "amount" ? null : metric.average, rateMax: max, amountMin: metric.kind === "amount" ? Math.min(...values) : null, amountMax: metric.kind === "amount" ? Math.max(...values) : null,
         kind: metric.kind, modality: modalityForFamily(endpoint.family),
-        tierCount: metric.tierCount, tier: metric.tier, termBucket: metric.termBucket ?? null, graceBucket: metric.graceBucket ?? null, redemptionTerm: metric.redemptionTerm ?? null, liquidityBucket: metric.liquidityBucket, graceText: metric.graceText, termText: metric.termText, minimumAmount: metric.minimumAmount ?? (metric.kind === "amount" ? min : null), maximumAmount: metric.maximumAmount ?? null, technical: { sourcePath: metric.sourcePath, sourceEndpoint: endpoint.endpoint, family: endpoint.family, serviceCode: metric.metricKey, trigger: metric.trigger }, valueMethod: metric.valueMethod, coverage: missing || endpointPartial ? "parcial" as const : "completo" as const, coverageReason: endpoint.coverageReason ?? (missing ? "endpoint respondeu sem valor normalizável" : undefined), recordsCollected: endpoint.recordsCollected, totalRecords: endpoint.totalRecords, unit: metric.unit, periodicity: metric.periodicity,
-        detail: `${metric.metricLabel} · ${metric.base}`, source: "public-directory" as const, lastUpdated: fetchedAt, isOutlier: false, dataQuality: missing ? "missing" : "valid",
+        tierCount: metric.tierCount, tier: metric.tier, termBucket: metric.termBucket ?? null, graceBucket: metric.graceBucket ?? null, redemptionTerm: metric.redemptionTerm ?? null, liquidityBucket: metric.liquidityBucket, graceText: metric.graceText, termText: metric.termText, minimumAmount: metric.minimumAmount ?? (metric.kind === "amount" ? min : null), maximumAmount: metric.maximumAmount ?? null, technical: { sourcePath: metric.sourcePath, sourceEndpoint: endpoint.endpoint, family: endpoint.family, serviceCode: metric.metricKey, trigger: metric.trigger, official: metric.official ? { ...metric.official, schemaVersion: endpoint.version } : undefined }, valueMethod: metric.valueMethod, coverage: missing || endpointPartial || incompleteTiers ? "parcial" as const : "completo" as const, coverageReason: endpoint.coverageReason ?? tierCoverageReason ?? (missing ? "endpoint respondeu sem valor normalizável" : undefined), recordsCollected: endpoint.recordsCollected, totalRecords: endpoint.totalRecords, unit: metric.unit, periodicity: metric.periodicity,
+        detail: `${metric.metricLabel} · ${metric.base}`, source: "public-directory" as const, lastUpdated: fetchedAt, isOutlier: false, dataQuality: missing || incompleteTiers ? "missing" : "valid",
       } satisfies FinanceProduct;
     });
   });
@@ -573,12 +612,13 @@ async function readPersistedSnapshot(vertical: Vertical) {
   const db = await getDb();
   if (!db) return null;
   try {
-    const rows = await db.select().from(marketSnapshots).where(eq(marketSnapshots.vertical, vertical)).orderBy(desc(marketSnapshots.fetchedAt)).limit(1);
+    const rows = await db.select().from(marketSnapshots).where(and(eq(marketSnapshots.vertical, vertical), eq(marketSnapshots.source, "public-directory"))).orderBy(desc(marketSnapshots.fetchedAt)).limit(1);
     const snapshot = rows[0];
     if (!snapshot) return null;
     const parsed = JSON.parse(snapshot.payload) as FinanceProduct[];
-    if (!Array.isArray(parsed) || parsed.length === 0) return null;
-    return { products: parsed, meta: { source: snapshot.source as DataSource, sourceLabel: snapshot.source === "public-directory" ? "Open Finance Brasil · cache normalizado" : "Base de referência · fallback local", fetchedAt: snapshot.fetchedAt.toISOString(), participantsCount: snapshot.participantsCount, endpointsDiscovered: snapshot.endpointsDiscovered ?? 0, endpointsSucceeded: snapshot.endpointsSucceeded ?? 0, endpointsFailed: snapshot.endpointsFailed ?? 0, coverageMatrix: buildCoverageMatrix(parsed, vertical), snapshotBytes: Buffer.byteLength(snapshot.payload, "utf8") } satisfies SnapshotMeta };
+    const trusted = Array.isArray(parsed) ? parsed.filter(product => product.source === "public-directory" && product.dataQuality !== "illustrative") : [];
+    if (!trusted.length) return null;
+    return { products: trusted, meta: { source: "public-directory", sourceLabel: "Open Finance Brasil · cache normalizado", fetchedAt: snapshot.fetchedAt.toISOString(), participantsCount: snapshot.participantsCount, endpointsDiscovered: snapshot.endpointsDiscovered ?? 0, endpointsSucceeded: snapshot.endpointsSucceeded ?? 0, endpointsFailed: snapshot.endpointsFailed ?? 0, coverageMatrix: buildCoverageMatrix(trusted, vertical), snapshotBytes: Buffer.byteLength(snapshot.payload, "utf8") } satisfies SnapshotMeta };
   } catch (error) {
     console.warn("[OpenFinance] Falha ao ler snapshot persistido:", error);
     return null;
@@ -626,26 +666,42 @@ function markIqrOutliers(products: FinanceProduct[]) {
   return products.map(product => outliers.has(product.id) ? { ...product, isOutlier: true, dataQuality: "atypical" as const } : product);
 }
 
-function buildCoverageMatrix(products: FinanceProduct[], vertical: Vertical) {
+function buildCoverageMatrix(products: FinanceProduct[], vertical: Vertical, endpointResults?: Array<{ endpoint: DirectoryEndpoint; success: boolean; products: FinanceProduct[]; reason?: string }>) {
   const categories = vertical === "conta" ? ["conta", "cartao", "cheque_especial", "emprestimo", "financiamento", "tarifa_avulsa"] : ["investimento"];
   const banks = new Map<string, { name: string; products: FinanceProduct[] }>();
   for (const product of products) banks.set(product.institutionCode, { name: product.institution, products: [...(banks.get(product.institutionCode)?.products ?? []), product] });
   for (const institution of institutions) if (!banks.has(institution.code)) banks.set(institution.code, { name: institution.name, products: [] });
-  return [...banks.entries()].flatMap(([institutionCode, bank]) => categories.map(category => {
-    const rows = bank.products.filter(product => product.category === category);
+  for (const result of endpointResults ?? []) {
+    if (!banks.has(result.endpoint.institutionCode)) banks.set(result.endpoint.institutionCode, { name: result.endpoint.organisationName, products: [] });
+  }
+  const segments = vertical === "investimentos" ? ["nao_aplicavel" as const] : ["PF" as const, "PJ" as const];
+  return [...banks.entries()].flatMap(([institutionCode, bank]) => categories.flatMap(category => segments.map(segment => {
+    const rows = bank.products.filter(product => product.category === category && (product.segment ?? "nao_informado") === segment);
     const partial = rows.some(product => product.dataState === "parcial" || product.coverage === "parcial");
-    const failed = rows.some(product => product.absenceReason === "falha_coleta");
+    const matchingResults = (endpointResults ?? []).filter(result => result.endpoint.institutionCode === institutionCode && categoryForFamily(result.endpoint.family) === category && segmentForFamily(result.endpoint.family) === segment);
+    const failedResults = matchingResults.filter(result => !result.success);
+    const emptyResults = matchingResults.filter(result => result.success && !result.products.length);
+    const failed = rows.some(product => product.absenceReason === "falha_coleta") || failedResults.length > 0;
+    const reason = rows.length
+      ? failedResults.length ? `Falha na coleta mais recente; dados públicos anteriores podem ter sido preservados. ${failedResults.map(result => result.reason ?? "erro sem detalhe").join("; ")}`
+        : emptyResults.length ? "Endpoint respondeu sem oferta normalizável; linhas anteriores válidas foram preservadas."
+          : partial ? rows.find(product => product.coverageReason)?.coverageReason ?? "Coleta parcial; parte dos registros ou campos está indisponível." : "Dados normalizados de endpoint público confirmado."
+      : failedResults.length ? `Falha na coleta: ${failedResults.map(result => result.reason ?? "erro sem detalhe").join("; ")}`
+        : emptyResults.length ? "Endpoint respondeu, mas não forneceu ofertas/campos que pudessem ser normalizados."
+          : endpointResults ? "Nenhum endpoint elegível desta família/segmento foi listado no diretório Open Finance Brasil."
+            : "Sem linha pública persistida; o estado do endpoint não foi revalidado nesta exibição.";
     return {
       institution: bank.name,
       institutionCode,
       category,
-      segment: vertical === "investimentos" ? "nao_aplicavel" as const : (rows[0]?.segment ?? "nao_informado" as const),
-      state: failed ? "falha" as const : rows.length ? partial ? "parcial" as const : "com_dado" as const : "sem_dado" as const,
+      segment,
+      state: rows.length ? partial || failed ? "parcial" as const : "com_dado" as const : failed ? "falha" as const : "sem_dado" as const,
       recordsCollected: rows.reduce((sum, row) => sum + (row.recordsCollected ?? 0), 0),
       totalRecords: rows.length ? rows.reduce((sum, row) => sum + (row.totalRecords ?? 0), 0) || null : null,
-      reason: rows.length ? partial ? "endpoint com cobertura parcial" : "linha normalizada disponível" : "sem linha persistida; verificar catálogo elegível",
+      reason,
+      absenceDetail: rows.length ? undefined : reason,
     };
-  }));
+  })));
 }
 
 function productsFromPersistedBanks(actualByBank: Record<string, FinanceProduct[]>, vertical: Vertical, fetchedAt: string): FinanceProduct[] {
@@ -804,7 +860,7 @@ async function fetchEndpoint(endpoint: DirectoryEndpoint, fetchedAt: Date) {
   const partial = Boolean(stopReason) || (officialTotalPages !== null && pages.length < officialTotalPages) || (officialTotalRecords !== null && recordsCollected < officialTotalRecords);
   if (!pages.length) {
     await persistEndpointResult(endpoint, { status: responseStatus, error: lastError ?? "limite de paginação/tempo excedido" }, fetchedAt);
-    return { endpoint, success: false, products: [] as FinanceProduct[] };
+    return { endpoint, success: false, products: [] as FinanceProduct[], reason: lastError ?? "limite de paginação/tempo excedido" };
   }
   const merged = pages.length === 1 ? { ...(asRecord(pages[0]) ?? {}), coverage: { totalRecords: officialTotalRecords, totalPages: officialTotalPages, pagesFetched: pages.length, recordsCollected, partial, reason: stopReason } } : (() => {
     const first = asRecord(pages[0]);
@@ -832,7 +888,7 @@ async function persistSnapshot(vertical: Vertical, products: FinanceProduct[], m
   const db = await getDb();
   if (!db) return;
   try {
-    await db.insert(marketSnapshots).values({ vertical, payload: JSON.stringify(products), source: meta.source, participantsCount: meta.participantsCount, endpointsDiscovered: meta.endpointsDiscovered ?? 0, endpointsSucceeded: meta.endpointsSucceeded ?? 0, endpointsFailed: meta.endpointsFailed ?? 0, fetchedAt: new Date(meta.fetchedAt) });
+    await db.insert(marketSnapshots).values({ vertical, payload: JSON.stringify(products), source: "public-directory", participantsCount: meta.participantsCount, endpointsDiscovered: meta.endpointsDiscovered ?? 0, endpointsSucceeded: meta.endpointsSucceeded ?? 0, endpointsFailed: meta.endpointsFailed ?? 0, fetchedAt: new Date(meta.fetchedAt) });
   } catch (error) {
     console.warn(`[OpenFinance] Falha ao persistir snapshot vertical=${vertical} produtos=${products.length} fonte=${meta.source}: ${error instanceof Error ? error.message : String(error)}`);
   }
@@ -847,8 +903,8 @@ export async function getMarketSnapshot(vertical: Vertical) {
     }
   }
   if (!cache[vertical]) {
-    cache[vertical] = getFallbackProducts(vertical);
-    metadata[vertical] = defaultMeta();
+    cache[vertical] = [];
+    metadata[vertical] = defaultMeta(vertical);
   }
   return { products: cache[vertical]!, meta: metadata[vertical]! };
 }
@@ -881,12 +937,16 @@ async function refreshMarketSnapshotInternal(vertical: Vertical, options: Refres
   const results = await mapConcurrent(endpoints, 3, endpoint => fetchEndpoint(endpoint, startedAt));
   const succeeded = results.filter(result => result.success).length;
   const failed = results.length - succeeded;
-  if (succeeded === 0) return { ...current, message: endpoints.length ? "Nenhum endpoint respondeu nesta tentativa; os últimos dados válidos foram preservados." : "Nenhum endpoint elegível foi encontrado para esta vertical." };
+  if (succeeded === 0) {
+    const meta = { ...current.meta, endpointsDiscovered: endpoints.length, endpointsSucceeded: 0, endpointsFailed: failed, failedEndpoints: failed, coverageMatrix: buildCoverageMatrix(current.products, vertical, results) };
+    metadata[vertical] = meta;
+    return { ...current, meta, message: endpoints.length ? "Nenhum endpoint respondeu nesta tentativa; os últimos dados válidos foram preservados." : "Nenhum endpoint elegível foi encontrado para esta vertical." };
+  }
   const actualByBank = await readPersistedActualProducts(vertical);
   for (const result of results) if (result.products.length) actualByBank[result.endpoint.institutionCode] = [...(actualByBank[result.endpoint.institutionCode] ?? []), ...result.products];
   const products = productsFromPersistedBanks(actualByBank, vertical, startedAt.toISOString());
-  const source: DataSource = succeeded > 0 ? "public-directory" : "fallback";
-  const meta: SnapshotMeta = { source, sourceLabel: source === "public-directory" ? "Open Finance Brasil · cache normalizado" : "Diretório consultado · últimos dados válidos preservados", fetchedAt: startedAt.toISOString(), participantsCount, endpointsDiscovered: endpoints.length, endpointsSucceeded: succeeded, endpointsFailed: failed, persistedEndpoints: succeeded, failedEndpoints: failed, coverageMatrix: buildCoverageMatrix(products, vertical), snapshotBytes: Buffer.byteLength(JSON.stringify(products), "utf8") };
+  const source = "public-directory" as const;
+  const meta: SnapshotMeta = { source, sourceLabel: "Open Finance Brasil · cache normalizado", fetchedAt: startedAt.toISOString(), participantsCount, endpointsDiscovered: endpoints.length, endpointsSucceeded: succeeded, endpointsFailed: failed, persistedEndpoints: succeeded, failedEndpoints: failed, coverageMatrix: buildCoverageMatrix(products, vertical, results), snapshotBytes: Buffer.byteLength(JSON.stringify(products), "utf8") };
   cache[vertical] = products.map(product => ({ ...product, lastUpdated: product.lastUpdated || startedAt.toISOString() }));
   metadata[vertical] = meta;
   await persistSnapshot(vertical, cache[vertical]!, meta);
