@@ -35,7 +35,7 @@ export type FinanceProductKind = "fee" | "rate" | "amount";
 export type Segment = "PF" | "PJ" | "nao_informado" | "nao_aplicavel";
 export type InvestmentType = "CDB" | "LCI" | "LCA" | "LC" | "tesouro" | "fundo" | "renda_variavel" | "outro";
 export type DataState = "confirmado" | "parcial" | "desatualizado" | "ilustrativo" | "sem_dado";
-export type AbsenceReason = "nao_publicado" | "falha_coleta" | "nao_aplicavel" | "nao_coletado";
+export type AbsenceReason = "nao_publicado" | "falha_coleta" | "nao_aplicavel" | "nao_coletado" | "taxa_nao_informada";
 export type CoverageState = "com_dado" | "parcial" | "sem_dado" | "falha";
 export type OfficialFieldMapping = {
   schemaFamily: string;
@@ -68,6 +68,7 @@ export type FinanceProduct = {
   base?: string;
   indexer?: string | null;
   indexerMultiplier?: number | null;
+  indexerComponentAvg?: number | null;
   tierCount?: number;
   tier?: string | null;
   trigger?: string | null;
