@@ -1,0 +1,477 @@
+{
+  "capturedAt": "2026-12-07T03:01:52.035663+00:00",
+  "pages": [
+    {
+      "data": [
+        {
+          "participant": {
+            "brand": "Banco do Brasil S/A",
+            "name": "Banco do Brasil S/A",
+            "cnpjNumber": "00000000000191"
+          },
+          "type": "EMPRESTIMO_CREDITO_PESSOAL_CONSIGNADO",
+          "fees": {},
+          "interestRates": [
+            {
+              "referentialRateIndexer": "SEM_INDEXADOR_TAXA",
+              "rate": "0.000000",
+              "applications": [
+                {
+                  "interval": "1_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                }
+              ],
+              "minimumRate": "0.000000",
+              "maximumRate": "0.000000"
+            }
+          ],
+          "requiredWarranties": [
+            "NAO_EXIGE_GARANTIA"
+          ],
+          "termsConditions": "\"Para contratar ou renovar seu empréstimo: https://www.bb.com.br/pbb/pagina-inicial/voce/produtos-e-servicos/emprestimo/emprestimo-pessoal/emprestimo-consignado#/ ; Para regularização de dívidas em atraso, saiba mais em soluções de dívidas PF https://www.bb.com.br/pbb/pagina-inicial/voce/produtos-e-servicos/solucao-de-dividas#/\""
+        }
+      ],
+      "links": {
+        "self": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=1&page-size=1",
+        "first": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=1&page-size=1",
+        "prev": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=1&page-size=1",
+        "next": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=2&page-size=1",
+        "last": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=5&page-size=1"
+      },
+      "meta": {
+        "totalRecords": 5,
+        "totalPages": 5
+      }
+    },
+    {
+      "data": [
+        {
+          "participant": {
+            "brand": "Banco do Brasil S/A",
+            "name": "Banco do Brasil S/A",
+            "cnpjNumber": "00000000000191"
+          },
+          "type": "EMPRESTIMO_CREDITO_PESSOAL_SEM_CONSIGNACAO",
+          "fees": {},
+          "interestRates": [
+            {
+              "referentialRateIndexer": "SEM_INDEXADOR_TAXA",
+              "rate": "0.000000",
+              "applications": [
+                {
+                  "interval": "1_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                }
+              ],
+              "minimumRate": "0.000000",
+              "maximumRate": "0.000000"
+            }
+          ],
+          "requiredWarranties": [
+            "CESSAO_DIREITOS_CREDITORIOS",
+            "ALIENACAO_FIDUCIARIA",
+            "GARANTIAS_INTERNACIONAIS"
+          ],
+          "termsConditions": "\"Para produtos comercializados no Brasil: https://www.bb.com.br/pbb/pagina-inicial/voce/produtos-e-servicos/emprestimo/emprestimo-pessoal#/ ; Para produtos comercializados no Exterior: https://www.bb.com.br/pbb/pagina-inicial/empresas/produtos-e-servicos/comercio-exterior/solucoes-internacionais#/ ; Para regularização de dívidas em atraso, saiba mais em soluções de dívidas PF https://www.bb.com.br/pbb/pagina-inicial/voce/produtos-e-servicos/solucao-de-dividas#/\""
+        }
+      ],
+      "links": {
+        "self": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=2&page-size=1",
+        "first": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=1&page-size=1",
+        "prev": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=1&page-size=1",
+        "next": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=3&page-size=1",
+        "last": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=5&page-size=1"
+      },
+      "meta": {
+        "totalRecords": 5,
+        "totalPages": 5
+      }
+    },
+    {
+      "data": [
+        {
+          "participant": {
+            "brand": "Banco do Brasil S/A",
+            "name": "Banco do Brasil S/A",
+            "cnpjNumber": "00000000000191"
+          },
+          "type": "EMPRESTIMO_HOME_EQUITY",
+          "fees": {
+            "services": [
+              {
+                "name": "AVALIACAO_DE_IMOVEL",
+                "code": "AVALIAC_IMOVEL",
+                "chargingTriggerInfo": "Gerado por prestacao de servico referente a: AVALIACAO_DE_IMOVEL",
+                "prices": [
+                  {
+                    "interval": "1_FAIXA",
+                    "value": "810.33",
+                    "currency": "BRL",
+                    "customers": {
+                      "rate": "0.005682"
+                    }
+                  },
+                  {
+                    "interval": "2_FAIXA",
+                    "value": "0.00",
+                    "currency": "BRL",
+                    "customers": {
+                      "rate": "0.000000"
+                    }
+                  },
+                  {
+                    "interval": "3_FAIXA",
+                    "value": "0.00",
+                    "currency": "BRL",
+                    "customers": {
+                      "rate": "0.000000"
+                    }
+                  },
+                  {
+                    "interval": "4_FAIXA",
+                    "value": "1246.67",
+                    "currency": "BRL",
+                    "customers": {
+                      "rate": "0.994318"
+                    }
+                  }
+                ],
+                "minimum": {
+                  "value": "810.33",
+                  "currency": "BRL"
+                },
+                "maximum": {
+                  "value": "1246.67",
+                  "currency": "BRL"
+                }
+              }
+            ]
+          },
+          "interestRates": [
+            {
+              "referentialRateIndexer": "PRE_FIXADO",
+              "rate": "0.000000",
+              "applications": [
+                {
+                  "interval": "1_FAIXA",
+                  "indexer": {
+                    "rate": "0.015600"
+                  },
+                  "customers": {
+                    "rate": "0.272728"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "indexer": {
+                    "rate": "0.016200"
+                  },
+                  "customers": {
+                    "rate": "0.272727"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "indexer": {
+                    "rate": "0.016550"
+                  },
+                  "customers": {
+                    "rate": "0.181818"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "indexer": {
+                    "rate": "0.017200"
+                  },
+                  "customers": {
+                    "rate": "0.272727"
+                  }
+                }
+              ],
+              "minimumRate": "0.015600",
+              "maximumRate": "0.017300"
+            }
+          ],
+          "requiredWarranties": [
+            "ALIENACAO_FIDUCIARIA"
+          ],
+          "termsConditions": "\"Para contratar ou renovar seu empréstimo: https://www.bb.com.br/pbb/pagina-inicial/voce/produtos-e-servicos/financiamentos/emprestimo-com-garantia-de-imovel#/ ; Para regularização de dívidas em atraso, saiba mais em Soluções de dívidas PF https://www.bb.com.br/pbb/pagina-inicial/voce/produtos-e-servicos/solucao-de-dividas#/\""
+        }
+      ],
+      "links": {
+        "self": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=3&page-size=1",
+        "first": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=1&page-size=1",
+        "prev": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=2&page-size=1",
+        "next": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=4&page-size=1",
+        "last": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=5&page-size=1"
+      },
+      "meta": {
+        "totalRecords": 5,
+        "totalPages": 5
+      }
+    },
+    {
+      "data": [
+        {
+          "participant": {
+            "brand": "Banco do Brasil S/A",
+            "name": "Banco do Brasil S/A",
+            "cnpjNumber": "00000000000191"
+          },
+          "type": "EMPRESTIMO_MICROCREDITO_PRODUTIVO_ORIENTADO",
+          "fees": {
+            "services": [
+              {
+                "name": "TARIFA_ABERTURA_DE_CREDITO",
+                "code": "TARIF_AB_CREDIT",
+                "chargingTriggerInfo": "Gerado por prestacao de servico referente a: TARIFA_ABERTURA_DE_CREDITO",
+                "prices": [
+                  {
+                    "interval": "1_FAIXA",
+                    "value": "78.00",
+                    "currency": "BRL",
+                    "customers": {
+                      "rate": "0.613210"
+                    }
+                  },
+                  {
+                    "interval": "2_FAIXA",
+                    "value": "161.25",
+                    "currency": "BRL",
+                    "customers": {
+                      "rate": "0.301886"
+                    }
+                  },
+                  {
+                    "interval": "3_FAIXA",
+                    "value": "300.00",
+                    "currency": "BRL",
+                    "customers": {
+                      "rate": "0.028301"
+                    }
+                  },
+                  {
+                    "interval": "4_FAIXA",
+                    "value": "420.00",
+                    "currency": "BRL",
+                    "customers": {
+                      "rate": "0.056603"
+                    }
+                  }
+                ],
+                "minimum": {
+                  "value": "30.00",
+                  "currency": "BRL"
+                },
+                "maximum": {
+                  "value": "480.00",
+                  "currency": "BRL"
+                }
+              }
+            ]
+          },
+          "interestRates": [
+            {
+              "referentialRateIndexer": "SEM_INDEXADOR_TAXA",
+              "rate": "0.000000",
+              "applications": [
+                {
+                  "interval": "1_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "indexer": {
+                    "rate": "0.000000"
+                  },
+                  "customers": {
+                    "rate": "0.000000"
+                  }
+                }
+              ],
+              "minimumRate": "0.000000",
+              "maximumRate": "0.000000"
+            }
+          ],
+          "requiredWarranties": [
+            "GARANTIA_FIDEJUSSORIA"
+          ],
+          "termsConditions": "https://www.bb.com.br/pbb/pagina-inicial/empresas/produtos-e-servicos/credito/financiar-um-investimento/microcredito-produtivo-orientado#/"
+        }
+      ],
+      "links": {
+        "self": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=4&page-size=1",
+        "first": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=1&page-size=1",
+        "prev": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=3&page-size=1",
+        "next": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=5&page-size=1",
+        "last": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=5&page-size=1"
+      },
+      "meta": {
+        "totalRecords": 5,
+        "totalPages": 5
+      }
+    },
+    {
+      "data": [
+        {
+          "participant": {
+            "brand": "Banco do Brasil S/A",
+            "name": "Banco do Brasil S/A",
+            "cnpjNumber": "00000000000191"
+          },
+          "type": "EMPRESTIMO_CHEQUE_ESPECIAL",
+          "fees": {},
+          "interestRates": [
+            {
+              "referentialRateIndexer": "PRE_FIXADO",
+              "rate": "0.000000",
+              "applications": [
+                {
+                  "interval": "1_FAIXA",
+                  "indexer": {
+                    "rate": "0.025900"
+                  },
+                  "customers": {
+                    "rate": "0.004338"
+                  }
+                },
+                {
+                  "interval": "2_FAIXA",
+                  "indexer": {
+                    "rate": "0.052500"
+                  },
+                  "customers": {
+                    "rate": "0.000009"
+                  }
+                },
+                {
+                  "interval": "3_FAIXA",
+                  "indexer": {
+                    "rate": "0.062400"
+                  },
+                  "customers": {
+                    "rate": "0.008858"
+                  }
+                },
+                {
+                  "interval": "4_FAIXA",
+                  "indexer": {
+                    "rate": "0.080000"
+                  },
+                  "customers": {
+                    "rate": "0.986795"
+                  }
+                }
+              ],
+              "minimumRate": "0.025900",
+              "maximumRate": "0.080000"
+            }
+          ],
+          "requiredWarranties": [
+            "NAO_EXIGE_GARANTIA"
+          ],
+          "termsConditions": "https://www.bb.com.br/pbb/pagina-inicial/voce/produtos-e-servicos/emprestimo/emprestimo-pessoal/cheque-especial#/"
+        }
+      ],
+      "links": {
+        "self": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=5&page-size=1",
+        "first": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=1&page-size=1",
+        "prev": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=4&page-size=1",
+        "next": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=5&page-size=1",
+        "last": "https://opendata.api.bb.com.br/open-banking/opendata-loans/v1/personal-loans?page=5&page-size=1"
+      },
+      "meta": {
+        "totalRecords": 5,
+        "totalPages": 5
+      }
+    }
+  ]
+}

@@ -33,7 +33,7 @@ import {
   type Segment,
 } from "@shared/openFinance";
 import { trpc } from "@/lib/trpc";
-import { annualizedCost, commercialAvailabilityLabel, commercialProductLabel, cn, exactUpdatedLabel, formatRange, formatUnit, formatValue, institutionsFromProducts, normalizeSearchText, pairProducts, technicalFamily, updatedLabel } from "@/lib/financeView";
+import { annualizedCost, commercialAvailabilityLabel, commercialProductLabel, comparableProduct, cn, exactUpdatedLabel, formatRange, formatUnit, formatValue, institutionsFromProducts, normalizeSearchText, pairProducts, technicalFamily, updatedLabel } from "@/lib/financeView";
 import { commercialMetric, CoveragePanel, DataStateBadge, GuidedSelector, RankingMetrica, ValueWithUnit } from "@/components/CommercialPanels";
 
 const LazyMiniBars = lazy(() => import("@/components/DeferredPanels").then(module => ({ default: module.MiniBars })));
@@ -101,15 +101,16 @@ function SourcePill({
   participants?: number | null;
 }) {
   const isPublic = source === "public-directory";
+  const sourceLabel = isPublic ? "Diretório oficial" : source === "unavailable" ? "Sem coleta confirmada" : source === "fallback" ? "Dado legado não confiável" : "Carregando fonte";
   return (
     <div className="inline-flex items-center gap-2 rounded-full border border-[#dce4df] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#59706d] shadow-sm">
       <span
         className={cn(
           "h-2 w-2 rounded-full",
-          isPublic ? "bg-[#16a34a]" : "bg-[#f1b84b]"
+          isPublic ? "bg-[#16a34a]" : source === "unavailable" ? "bg-[#f1b84b]" : "bg-[#9aa9a5]"
         )}
       />
-      {isPublic ? "Diretório oficial" : "Fallback monitorado"}
+      {sourceLabel}
       {participants ? (
         <span className="text-[#91a19d]">
           · {participants.toLocaleString("pt-BR")} participantes
@@ -495,8 +496,8 @@ function OverviewPanel({
       {!isLoading && filteredProducts.length === 0 ? (
         <div className="border-t border-[#e6ece8] p-10 text-center">
           <Search className="mx-auto text-[#7b928b]" size={28} aria-hidden="true" />
-          <p className="mt-3 text-sm font-bold text-[#405a58]">Nenhum resultado para “{search || "os filtros aplicados"}”</p>
-          <button type="button" onClick={clearFilters} className="mt-4 rounded-xl bg-[#102236] px-4 py-2.5 text-xs font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9bb64a]">Limpar busca e filtros</button>
+          <p className="mt-3 text-sm font-bold text-[#405a58]">{products.length ? `Nenhum resultado para “${search || "os filtros aplicados"}”` : "Nenhum dado público confirmado para esta vertical. Não usamos estimativas para preencher a tela."}</p>
+          {products.length ? <button type="button" onClick={clearFilters} className="mt-4 rounded-xl bg-[#102236] px-4 py-2.5 text-xs font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9bb64a]">Limpar busca e filtros</button> : null}
         </div>
       ) : null}
       {!isLoading && visibleCount < filteredProducts.length ? (
@@ -609,7 +610,7 @@ export default function Home() {
       ? left.rateAvg < right.rateAvg
       : left.rateAvg > right.rateAvg;
   }).length;
-  const comparableProducts = products.filter(product => product.rateAvg !== null && !["missing", "unavailable", "illustrative"].includes(product.dataQuality ?? ""));
+  const comparableProducts = products.filter(comparableProduct);
   const monitoredBanks = new Set(comparableProducts.map(product => product.institutionCode)).size;
   const categoriesForComparison = new Set(
     comparisonRows.map(row => row.left.category)
@@ -712,7 +713,7 @@ export default function Home() {
               </select>
             </label>
           </div>
-          {meta?.source === "fallback" ? <div role="alert" className="mb-5 rounded-xl border border-[#d6a323] bg-[#fef3c7] px-4 py-3 text-sm font-extrabold text-[#3f2a08]">Dados ilustrativos — coleta pública indisponível. Não use com clientes.</div> : null}
+          {meta?.source === "unavailable" ? <div role="status" className="mb-5 rounded-xl border border-[#d6a323] bg-[#fef3c7] px-4 py-3 text-sm font-extrabold text-[#3f2a08]">Ainda não há coleta pública confirmada neste ambiente. Valores estimados ou ilustrativos não serão exibidos. Abra “Dados e cobertura” para ver os motivos registrados.</div> : null}
           <section className="relative overflow-hidden rounded-[28px] bg-[#102236] px-6 py-7 text-white shadow-[0_24px_50px_rgba(16,34,54,0.16)] sm:px-9 sm:py-9 lg:px-12 lg:py-11">
             <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border-[40px] border-[#d7f06b]/10" />
             <div className="pointer-events-none absolute -bottom-28 right-40 h-56 w-56 rounded-full border-[24px] border-[#d7f06b]/10" />
@@ -750,8 +751,8 @@ export default function Home() {
                   Fonte: Open Finance Brasil
                 </div>
                 <div className="mt-4 flex items-center gap-2 text-[11px] font-bold text-[#d7f06b]">
-                  <span className="h-2 w-2 rounded-full bg-[#d7f06b]" />{" "}
-                  Monitoramento ativo
+                  <span className={cn("h-2 w-2 rounded-full", meta?.source === "public-directory" ? "bg-[#d7f06b]" : "bg-[#f1b84b]")} />{" "}
+                  {meta?.source === "public-directory" ? "Monitoramento ativo" : "Aguardando coleta pública"}
                 </div>
               </div>
             </div>
@@ -816,7 +817,7 @@ export default function Home() {
               icon={<CircleDollarSign size={17} />}
               label="Fonte do snapshot"
               value={
-                meta?.source === "public-directory" ? "Público" : "Fallback"
+                meta?.source === "public-directory" ? "Público" : meta?.source === "unavailable" ? "Sem coleta" : "Dado legado"
               }
               foot={updatedLabel(meta?.fetchedAt)}
               tone="bg-[#f1eafa] text-[#7b43b4]"
@@ -877,14 +878,14 @@ export default function Home() {
                   Compare condições públicas antes de decidir.
                 </h2>
                 <p className="mt-3 max-w-sm text-sm leading-6 text-[#34441e]">
-                  Escolha um concorrente e veja a diferença entre condições públicas, sem misturar PF e PJ.
+                  Selecione até três concorrentes e compare condições públicas sem misturar PF e PJ.
                 </p>
               </div>
               <button
                 onClick={() => setView("compare")}
                 className="mt-8 inline-flex w-fit items-center gap-2 rounded-xl bg-[#102236] px-4 py-3 text-xs font-extrabold text-white transition hover:bg-[#1b344d]"
               >
-                Comparar com um concorrente <ArrowUpRight size={15} />
+                Comparar bancos <ArrowUpRight size={15} />
               </button>
             </div>
           </section>
@@ -902,12 +903,12 @@ export default function Home() {
                 <h2 className="mt-1 text-2xl font-black tracking-[-0.035em] text-[#102236]">
                   {view === "overview"
                     ? "Todos os bancos"
-                    : "Sofisa vs. concorrente"}
+                    : "Sofisa vs. mercado"}
                 </h2>
                 <p className="mt-2 text-sm text-[#71837e]">
                   {view === "overview"
                     ? "Varredura consolidada de taxas, tarifas e condições públicas."
-                    : "Head-to-head por modalidade, com destaque automático para a melhor condição."}
+                    : "Comparação lado a lado de até três concorrentes, com condições incompatíveis fora do ranking."}
                 </p>
               </div>
               <div className="flex items-center gap-1 rounded-xl border border-[#dce5df] bg-white p-1 shadow-sm">
